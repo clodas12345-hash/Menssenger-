@@ -11,14 +11,15 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
+        injectRegister: null,
         includeAssets: ['favicon.ico', 'logo.png', 'logo.jpg'],
         manifest: {
           id: '/',
           name: 'Mensseger • Soluções em Mensagens',
           short_name: 'Mensseger',
           description: 'Plataforma de disparo e agendamento de mensagens personalizadas no WhatsApp, suporte VCF e modelos inteligentes.',
-          theme_color: '#0A0C10',
-          background_color: '#0A0C10',
+          theme_color: '#2D2F35',
+          background_color: '#2D2F35',
           display: 'standalone',
           orientation: 'portrait',
           start_url: '/',

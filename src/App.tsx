@@ -100,13 +100,13 @@ export default function App() {
 
   // Auto-lock persistent storage memory & initialize native notifications on startup
   useEffect(() => {
+    let cleanupNotifications: (() => void) | undefined;
     try {
       testFirestoreConnection().catch(() => {});
       requestPersistentStorage().catch(() => {});
       ensureNotificationChannel().catch(() => {});
       initializePushNotifications().catch(() => {});
-      registerNotificationListeners((campaignId: string) => {
-        // Handle notification click if needed
+      cleanupNotifications = registerNotificationListeners((campaignId: string) => {
         console.log('Opened campaign from notification:', campaignId);
       });
       getNotificationPermissionStatus().then(status => {
@@ -120,6 +120,9 @@ export default function App() {
     } catch (err) {
       console.error('Erro na inicialização:', err);
     }
+    return () => {
+      if (cleanupNotifications) cleanupNotifications();
+    };
   }, []);
 
   // Application Data States - Synchronously initialized with in-memory caching to avoid layout thrashing
@@ -608,11 +611,15 @@ export default function App() {
   // Plugin nativo @capacitor/app: intercepta o botão voltar físico com segurança
   useEffect(() => {
     let handle: any = null;
-    CapApp.addListener('backButton', () => {
-      handleAppBackButton();
-    }).then((h) => {
-      handle = h;
-    }).catch(() => {});
+    if (Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('App')) {
+      try {
+        CapApp.addListener('backButton', () => {
+          handleAppBackButton();
+        }).then((h) => {
+          handle = h;
+        }).catch(() => {});
+      } catch (_) {}
+    }
 
     const handleWindowMessage = (e: MessageEvent) => {
       if (e.data && e.data.type === 'CLOSE_REPORT_PREVIEW') {

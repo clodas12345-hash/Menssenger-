@@ -18,8 +18,16 @@ export interface PermissionItem {
 
 export const NOTIFICATION_CHANNEL_ID = 'high_priority_notifications';
 
+function isNativePluginReady(pluginName: string): boolean {
+  try {
+    return Capacitor.isNativePlatform() && Capacitor.isPluginAvailable(pluginName);
+  } catch {
+    return false;
+  }
+}
+
 export async function ensureNotificationChannel(): Promise<void> {
-  if (Capacitor.getPlatform() !== 'android') return;
+  if (Capacitor.getPlatform() !== 'android' || !isNativePluginReady('LocalNotifications')) return;
   
   try {
     await LocalNotifications.createChannel({
@@ -50,7 +58,7 @@ export async function requestExactAlarmPermission(): Promise<boolean> {
 }
 
 export async function getNotificationPermissionStatus(): Promise<'granted' | 'denied' | 'prompt' | 'unsupported'> {
-  if (Capacitor.isNativePlatform()) {
+  if (isNativePluginReady('LocalNotifications')) {
     try {
       const perm = await LocalNotifications.checkPermissions();
       if (perm.display === 'granted') return 'granted';
@@ -70,7 +78,7 @@ export async function getNotificationPermissionStatus(): Promise<'granted' | 'de
 }
 
 export async function requestNotificationPermission(): Promise<'granted' | 'denied'> {
-  if (Capacitor.isNativePlatform()) {
+  if (isNativePluginReady('LocalNotifications')) {
     try {
       const perm = await LocalNotifications.requestPermissions();
       return perm.display === 'granted' ? 'granted' : 'denied';
@@ -98,7 +106,7 @@ export async function sendAppNotification(
   // Always trigger vibration feedback
   triggerVibration([250, 100, 250, 100, 300]);
 
-  if (Capacitor.isNativePlatform()) {
+  if (isNativePluginReady('LocalNotifications')) {
     try {
       await ensureNotificationChannel();
       await LocalNotifications.schedule({
@@ -110,7 +118,7 @@ export async function sendAppNotification(
             schedule: { at: new Date(Date.now() + 100) }, // Schedule almost immediately
             channelId: NOTIFICATION_CHANNEL_ID,
             extra: options?.extra,
-            smallIcon: 'res://ic_stat_name', // Default Capacitor icon if available
+            smallIcon: 'ic_stat_icon',
             actionTypeId: options?.type,
           }
         ]
@@ -180,34 +188,35 @@ export async function triggerPushMessageNotification(payload: any): Promise<void
 }
 
 export async function initializePushNotifications(onOpenConversation?: any) {
-  if (!Capacitor.isNativePlatform()) return;
+  // No Android, PushNotifications.register() exige google-services.json; sem ele,
+  // FirebaseMessaging.getInstance() lança IllegalStateException nativa fatal na inicialização.
+  if (!isNativePluginReady('PushNotifications') || Capacitor.getPlatform() === 'android') {
+    return;
+  }
 
   try {
-    // Request permission to use push notifications
     let perm = await PushNotifications.checkPermissions();
     if (perm.receive !== 'granted') {
       perm = await PushNotifications.requestPermissions();
     }
 
     if (perm.receive === 'granted') {
-      // Register with Apple / Google to receive push via APNS/FCM
       await PushNotifications.register();
     }
 
-    // On success, we should be able to receive notifications
-    PushNotifications.addListener('registration', (token) => {
+    await PushNotifications.addListener('registration', (token) => {
       registerFcmTokenOnBackend(token.value);
     });
 
-    PushNotifications.addListener('registrationError', (error) => {
+    await PushNotifications.addListener('registrationError', (error) => {
       console.error('Push registration error:', error);
     });
 
-    PushNotifications.addListener('pushNotificationReceived', (notification) => {
+    await PushNotifications.addListener('pushNotificationReceived', (notification) => {
       console.log('Push received:', notification);
     });
 
-    PushNotifications.addListener('pushNotificationActionPerformed', (notification) => {
+    await PushNotifications.addListener('pushNotificationActionPerformed', (notification) => {
       console.log('Push action performed:', notification);
       if (onOpenConversation) {
         onOpenConversation(notification.notification.data);
@@ -218,14 +227,39 @@ export async function initializePushNotifications(onOpenConversation?: any) {
   }
 }
 
-export function registerNotificationListeners(onOpenCampaign?: any): void {
-  if (!Capacitor.isNativePlatform()) return;
+export function registerNotificationListeners(onOpenCampaign?: any): () => void {
+  if (!isNativePluginReady('LocalNotifications')) return () => {};
 
-  LocalNotifications.addListener('localNotificationActionPerformed', (action) => {
-    if (onOpenCampaign && action.notification.extra?.campaignId) {
-      onOpenCampaign(action.notification.extra.campaignId);
-    }
-  });
+  let listenerHandle: { remove?: () => Promise<void> } | null = null;
+  try {
+    Promise.resolve(
+      LocalNotifications.addListener('localNotificationActionPerformed', (action) => {
+        try {
+          if (onOpenCampaign && action?.notification?.extra?.campaignId) {
+            onOpenCampaign(action.notification.extra.campaignId);
+          }
+        } catch (err) {
+          console.warn('Error handling notification action:', err);
+        }
+      })
+    )
+      .then((handle) => {
+        listenerHandle = handle;
+      })
+      .catch((err) => {
+        console.warn('LocalNotifications listener error:', err);
+      });
+  } catch (err) {
+    console.warn('Failed to attach LocalNotifications listener:', err);
+  }
+
+  return () => {
+    try {
+      if (listenerHandle && typeof listenerHandle.remove === 'function') {
+        void listenerHandle.remove().catch(() => {});
+      }
+    } catch (_) {}
+  };
 }
 
 export function triggerVibration(pattern: number[] = [200, 100, 200, 100, 300]): void {
@@ -237,7 +271,7 @@ export function triggerVibration(pattern: number[] = [200, 100, 200, 100, 300]):
 }
 
 export async function getCameraPermissionStatus(): Promise<'granted' | 'denied' | 'prompt' | 'unsupported'> {
-  if (!Capacitor.isNativePlatform()) return 'unsupported';
+  if (!isNativePluginReady('Camera')) return 'unsupported';
   try {
     const status = await Camera.checkPermissions();
     if (status.camera === 'granted') return 'granted';
@@ -249,7 +283,7 @@ export async function getCameraPermissionStatus(): Promise<'granted' | 'denied' 
 }
 
 export async function requestCameraPermission(): Promise<boolean> {
-  if (!Capacitor.isNativePlatform()) return false;
+  if (!isNativePluginReady('Camera')) return false;
   try {
     const status = await Camera.requestPermissions({ permissions: ['camera'] });
     return status.camera === 'granted';
@@ -268,7 +302,7 @@ export async function requestMicrophonePermission(): Promise<boolean> {
 }
 
 export async function getContactsPermissionStatus(): Promise<'granted' | 'denied' | 'prompt' | 'unsupported'> {
-  if (!Capacitor.isNativePlatform()) return 'unsupported';
+  if (!isNativePluginReady('Contacts')) return 'unsupported';
   try {
     const status = await Contacts.checkPermissions();
     if (status.contacts === 'granted') return 'granted';
@@ -280,7 +314,7 @@ export async function getContactsPermissionStatus(): Promise<'granted' | 'denied
 }
 
 export async function requestNativeContacts(): Promise<any[]> {
-  if (!Capacitor.isNativePlatform()) return [];
+  if (!isNativePluginReady('Contacts')) return [];
   try {
     const perm = await Contacts.requestPermissions();
     if (perm.contacts === 'granted') {
@@ -334,7 +368,7 @@ export async function getClipboardPermissionStatus(): Promise<'granted' | 'denie
 }
 
 export async function getGeolocationPermissionStatus(): Promise<'granted' | 'denied' | 'prompt' | 'unsupported'> {
-  if (!Capacitor.isNativePlatform()) return 'unsupported';
+  if (!isNativePluginReady('Geolocation')) return 'unsupported';
   try {
     const status = await Geolocation.checkPermissions();
     if (status.location === 'granted') return 'granted';
@@ -346,7 +380,7 @@ export async function getGeolocationPermissionStatus(): Promise<'granted' | 'den
 }
 
 export async function requestGeolocationPermission(): Promise<boolean> {
-  if (!Capacitor.isNativePlatform()) return false;
+  if (!isNativePluginReady('Geolocation')) return false;
   try {
     const status = await Geolocation.requestPermissions();
     return status.location === 'granted';
@@ -371,7 +405,7 @@ export async function requestAllPermissions(): Promise<any> {
 }
 
 export async function isBatteryOptimizationExempt(): Promise<boolean> {
-  if (Capacitor.getPlatform() !== 'android') return true;
+  if (Capacitor.getPlatform() !== 'android' || !isNativePluginReady('BatteryOptimization')) return true;
   try {
     const { enabled } = await BatteryOptimization.isBatteryOptimizationEnabled();
     // In this plugin, enabled: true means optimization is ON (bad for us), 
@@ -383,7 +417,7 @@ export async function isBatteryOptimizationExempt(): Promise<boolean> {
 }
 
 export async function requestIgnoreBatteryOptimization(): Promise<void> {
-  if (Capacitor.getPlatform() !== 'android') return;
+  if (Capacitor.getPlatform() !== 'android' || !isNativePluginReady('BatteryOptimization')) return;
   try {
     await BatteryOptimization.requestIgnoreBatteryOptimization();
   } catch (err) {
@@ -392,7 +426,7 @@ export async function requestIgnoreBatteryOptimization(): Promise<void> {
 }
 
 export async function openBatteryOptimizationSettings(): Promise<void> {
-  if (Capacitor.getPlatform() !== 'android') return;
+  if (Capacitor.getPlatform() !== 'android' || !isNativePluginReady('BatteryOptimization')) return;
   try {
     // There isn't a direct "open settings" in this plugin, it usually requests it
     await BatteryOptimization.requestIgnoreBatteryOptimization();

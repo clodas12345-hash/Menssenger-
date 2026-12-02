@@ -32,7 +32,7 @@ var import_firebase_admin = __toESM(require("firebase-admin"), 1);
 var import_dotenv = __toESM(require("dotenv"), 1);
 import_dotenv.default.config();
 try {
-  if (!import_firebase_admin.default.apps.length) {
+  if (!import_firebase_admin.default.apps || !Array.isArray(import_firebase_admin.default.apps) || import_firebase_admin.default.apps.length === 0) {
     let projectId = process.env.FIREBASE_PROJECT_ID;
     const configPath = import_path.default.join(process.cwd(), "firebase-applet-config.json");
     if (!projectId && import_fs.default.existsSync(configPath)) {
@@ -91,8 +91,54 @@ var callGemini = async (prompt, config = {}) => {
   }
   return null;
 };
+function ensureCorraEGanhePreserved(text, originalText) {
+  if (!text) return "";
+  let res = text;
+  res = res.replace(/(corra|corre)\s+e\s+(garanta|receba|fature|conquiste|assegure|ganhar|ganho)/gi, (match) => {
+    const isCorre = match.toLowerCase().startsWith("corre");
+    const isUpper = match[0] === match[0].toUpperCase();
+    if (isCorre) {
+      return isUpper ? "Corre e Ganhe" : "corre e ganhe";
+    }
+    return isUpper ? "Corra e Ganhe" : "corra e ganhe";
+  });
+  if (originalText && /(corra|corre)\s+e\s+ganhe/i.test(originalText)) {
+    const origMatch = originalText.match(/(corra|corre)\s+e\s+ganhe/i)?.[0] || "Corra e Ganhe";
+    if (!/(corra|corre)\s+e\s+ganhe/i.test(res)) {
+      if (/(acelere|participe|campanha)\s+(para|e)\s+(ganhar|garantir|fature|receba|ganhe)/i.test(res)) {
+        res = res.replace(/(acelere|participe|campanha)\s+(para|e)\s+(ganhar|garantir|fature|receba|ganhe)/i, origMatch);
+      }
+    }
+  }
+  return res;
+}
+function cleanServerMessagePhrasing(content, topicName) {
+  if (!content) return "";
+  let res = content.trim();
+  if (topicName && topicName.trim() && topicName.trim().length <= 60) {
+    const escapedTopic = topicName.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const topicPrefixRegex = new RegExp(`^[\u2728\u{1F4CC}\u{1F4A1}\u{1F449}\u26A1]*\\s*\\*?${escapedTopic}\\*?\\s*[:\\-\u2013\u2014]\\s*`, "gi");
+    res = res.replace(topicPrefixRegex, "");
+  }
+  res = res.replace(/^[✨📌💡👉⚡]*\s*\*?(tópico|assunto|categoria)\*?\s*[:\-–—]\s*/gi, "");
+  res = res.replace(/\btenho uma not[íi]cia para? (voc[êe]|vc)\b/gi, "passando para te avisar").replace(/\btenho uma not[íi]cia\b/gi, "passando para te avisar").replace(/\btenho uma novidade para? (voc[êe]|vc)\b/gi, "passando r\xE1pido por aqui").replace(/\btenho uma novidade\b/gi, "passando por aqui").replace(/\brecado r[áa]pido para? (voc[êe]|vc)[:\s]*/gi, "passando para te avisar: ").replace(/\bnot[íi]cia importante[:\s]*/gi, "aviso importante: ").replace(/\bminha casa\b/gi, "meu canal").replace(/\bnossa casa\b/gi, "nosso suporte");
+  const hasEmoji = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u.test(res);
+  if (!hasEmoji) {
+    if (res.includes("!")) {
+      res = res.replace("!", "! \u{1F680}");
+    } else {
+      res = `${res} \u{1F44D}`;
+    }
+  }
+  return ensureCorraEGanhePreserved(res, topicName);
+}
 function rephraseServerBodyText(text, idx) {
   let res = text.trim();
+  const protections = [];
+  res = res.replace(/(corra|corre)\s+e\s+ganhe/gi, (match) => {
+    protections.push(match);
+    return `___PROTECTED_CORRA_E_GANHE_${protections.length - 1}___`;
+  });
   const rules = [
     [/\bvocê tem\b/gi, ["voc\xEA conta com", "est\xE1 dispon\xEDvel para voc\xEA", "j\xE1 est\xE1 liberado no seu perfil", "voc\xEA possui", "est\xE1 liberado para voc\xEA"]],
     [/\baproveite\b/gi, ["garanta j\xE1", "n\xE3o deixe passar", "aproveite ao m\xE1ximo", "tire proveito", "vem garantir"]],
@@ -113,7 +159,10 @@ function rephraseServerBodyText(text, idx) {
       });
     });
   }
-  return res;
+  protections.forEach((p, pIdx) => {
+    res = res.replace(`___PROTECTED_CORRA_E_GANHE_${pIdx}___`, p);
+  });
+  return cleanServerMessagePhrasing(res);
 }
 function generateFallbackTopicTemplates(topicName, hook, presentation, quantity = 5) {
   const cleanTopic = topicName?.trim() || "T\xF3pico Estrat\xE9gico";
@@ -124,21 +173,21 @@ function generateFallbackTopicTemplates(topicName, hook, presentation, quantity 
   const b = (i) => rephraseServerBodyText(cleanBody, i);
   const firstOption = {
     title: `${cleanTopic} - Op\xE7\xE3o 1 (Original e Direta)`,
-    content: `{saudacao}, {primeiro_nome}!${introLine}
+    content: cleanServerMessagePhrasing(`{saudacao}, {primeiro_nome}! \u{1F680}${introLine}
 
 ${b(0)}
 
-Se precisar de suporte com isso, conta comigo!`,
+Se precisar de suporte com isso, conta comigo! \u{1F44D}`, cleanTopic),
     category: cleanTopic
   };
   const diversePool = [
     {
       tag: "Pergunta Engajadora",
-      content: `{saudacao}, {primeiro_nome}! Tudo certo por a\xED?${introLine}
+      content: `{saudacao}, {primeiro_nome}! Tudo certo por a\xED? \u{1F4AC}${introLine}
 
 ${b(1)}
 
-Qualquer d\xFAvida, me d\xE1 um al\xF4!`
+Qualquer d\xFAvida, me d\xE1 um al\xF4! \u{1F4F2}`
     },
     {
       tag: "Destaque R\xE1pido",
@@ -146,103 +195,31 @@ Qualquer d\xFAvida, me d\xE1 um al\xF4!`
 
 ${b(2)}
 
-Se precisar de suporte com isso, conta comigo.`
+Se precisar de suporte com isso, conta comigo. \u{1F44D}`
     },
     {
       tag: "Formato em T\xF3pico",
-      content: `Ol\xE1, {primeiro_nome}! {saudacao}!${introLine}
+      content: `Ol\xE1, {primeiro_nome}! {saudacao}! \u{1F4CC}${introLine}
 
-\u{1F4CC} ${b(3)}
+${b(3)}
 
-Bora aproveitar? Estou por aqui se precisar!`
+Bora aproveitar? Estou por aqui se precisar! \u{1F4A1}`
     },
     {
       tag: "Parceria e Pr\xF3xima",
-      content: `Fala, {primeiro_nome}! {saudacao}! Como est\xE3o os trabalhos hoje?${introLine}
+      content: `Fala, {primeiro_nome}! {saudacao}! Como est\xE3o as corridas hoje? \u{1F697}${introLine}
 
 ${b(4)}
 
-Tamo junto, qualquer coisa me chama!`
+Tamo junto, qualquer coisa me chama! \u{1F44A}`
     },
     {
       tag: "Foco no Resultado",
-      content: `{saudacao}, {primeiro_nome}!${introLine}
+      content: `{saudacao}, {primeiro_nome}! \u{1F4B0}${introLine}
 
 ${b(5)}
 
-Aproveite para impulsionar seus ganhos! Conta comigo.`
-    },
-    {
-      tag: "Lembrete Pr\xE1tico",
-      content: `Oi, {primeiro_nome}! \u{1F44B} {saudacao}!${introLine}
-
-${b(6)}
-
-Precisando de orienta\xE7\xE3o, \xE9 s\xF3 me chamar.`
-    },
-    {
-      tag: "Exclusiva VIP",
-      content: `{saudacao}, {primeiro_nome}!${introLine}
-
-\u2728 *${cleanTopic}:* ${b(7)}
-
-Fico \xE0 disposi\xE7\xE3o se quiser saber mais!`
-    },
-    {
-      tag: "Curta e Sem Rodeios",
-      content: `{saudacao}, {primeiro_nome}!${introLine}
-
-Recado r\xE1pido para voc\xEA: ${b(8)}
-
-Qualquer coisa, me chama!`
-    },
-    {
-      tag: "Consultiva e Atenciosa",
-      content: `{saudacao}, {primeiro_nome}! Espero que seu dia esteja \xF3timo!${introLine}
-
-${b(9)}
-
-Pode contar comigo no que precisar!`
-    },
-    {
-      tag: "Alerta de Oportunidade",
-      content: `{saudacao}, {primeiro_nome}! \u26A1${introLine}
-
-${b(10)}
-
-Qualquer d\xFAvida estou online por aqui!`
-    },
-    {
-      tag: "Conversa Natural",
-      content: `Oi, {primeiro_nome}, tudo bem? {saudacao}!${introLine}
-
-${b(11)}
-
-Depois me conta se deu tudo certo!`
-    },
-    {
-      tag: "Motivacional",
-      content: `{saudacao}, {primeiro_nome}! Excelente jornada hoje!${introLine}
-
-${b(12)}
-
-\xD3timas corridas e pode contar comigo!`
-    },
-    {
-      tag: "Check-in R\xE1pido",
-      content: `Ol\xE1, {primeiro_nome}! {saudacao}!${introLine}
-
-\u{1F449} ${b(13)}
-
-Estou \xE0 disposi\xE7\xE3o para te ajudar!`
-    },
-    {
-      tag: "Fechamento de Meta",
-      content: `{saudacao}, {primeiro_nome}! Bora fechar a meta com chave de ouro? \u{1F3AF}${introLine}
-
-${b(14)}
-
-Se precisar de apoio, fala comigo!`
+Aproveite para impulsionar seus ganhos! Conta comigo. \u26A1`
     }
   ];
   const shuffled = [...diversePool].sort(() => Math.random() - 0.5);
@@ -250,11 +227,11 @@ Se precisar de apoio, fala comigo!`
     firstOption,
     ...shuffled.map((item, idx) => ({
       title: `${cleanTopic} - Op\xE7\xE3o ${idx + 2} (${item.tag})`,
-      content: item.content,
+      content: cleanServerMessagePhrasing(item.content, cleanTopic),
       category: cleanTopic
     }))
   ];
-  return fullList.slice(0, Math.max(1, Math.min(quantity, fullList.length)));
+  return fullList.slice(0, Math.max(1, Math.min(15, quantity)));
 }
 function generateFallbackTemplates(category, _businessType) {
   const cat = category || "Geral";
@@ -438,7 +415,11 @@ DIRETRIZES OBRIGAT\xD3RIAS:
 1. Mantenha 100% fiel ao assunto, sentido, tempo verbal e informa\xE7\xF5es que o usu\xE1rio escreveu. N\xC3O invente novos brindes, valores ou prazos que n\xE3o estavam no original.
 2. Mantenha a sauda\xE7\xE3o e o nome ({saudacao}, {primeiro_nome}!) sempre no IN\xCDCIO da mensagem (nunca jogue a sauda\xE7\xE3o para o final).
 3. O remetente trabalha SOZINHO. Escreva SEMPRE na 1\xAA pessoa do singular ("eu", "comigo", "estou \xE0 disposi\xE7\xE3o", "me chama"). NUNCA use plural como "nosso time", "nossa equipe", "estamos", "conosco" ou "separamos".
-4. Estilos das varia\xE7\xF5es:
+4. REGRA ABSOLUTA DA EXPRESS\xC3O "Corra e Ganhe" / "Corre e Ganhe": A palavra/termo "Corra e Ganhe" (ou "Corre e Ganhe") JAMAIS pode ser substitu\xEDda, alterada ou trocada por nenhum sin\xF4nimo! Se o usu\xE1rio escreveu "Corra e Ganhe" ou "Corre e Ganhe", mantenha EXATAMENTE este termo em todas as varia\xE7\xF5es sem nenhuma mudan\xE7a.
+5. REQUISITOS DE VARIA\xC7\xC3O:
+   - Use vocabul\xE1rio e estrutura de frases MUITO DISTINTOS entre as 3 varia\xE7\xF5es. N\xC3O use palavras ou constru\xE7\xF5es semelhantes.
+   - Adicione OBRIGATORIAMENTE pelo menos 2 emojis pertinentes em cada varia\xE7\xE3o.
+6. Estilos das varia\xE7\xF5es:
    - Varia\xE7\xE3o 1: Tom direto, \xE1gil e claro.
    - Varia\xE7\xE3o 2: Tom cordial, emp\xE1tico e prestativo.
    - Varia\xE7\xE3o 3: Tom conversacional e din\xE2mico, focado em parceria individual.
@@ -446,46 +427,53 @@ DIRETRIZES OBRIGAT\xD3RIAS:
 Responda EXCLUSIVAMENTE no formato JSON:
 {
   "variations": [
-    "Varia\xE7\xE3o 1...",
-    "Varia\xE7\xE3o 2...",
-    "Varia\xE7\xE3o 3..."
+    "Texto da varia\xE7\xE3o 1 (com 2+ emojis)...",
+    "Texto da varia\xE7\xE3o 2 (com 2+ emojis)...",
+    "Texto da varia\xE7\xE3o 3 (com 2+ emojis)..."
   ]
 }`;
     const text = await callGemini(prompt, { responseMimeType: "application/json" });
     if (text) {
       const data = JSON.parse(text);
       if (data.variations && Array.isArray(data.variations) && data.variations.length > 0) {
-        return res.json(data);
+        const cleaned = data.variations.map((v) => ensureCorraEGanhePreserved(v, originalMessage));
+        return res.json({ variations: cleaned });
       }
     }
-    return res.json({ variations: generateFallbackVariations(originalMessage) });
+    const fallback = generateFallbackVariations(originalMessage).map((v) => ensureCorraEGanhePreserved(v, originalMessage));
+    return res.json({ variations: fallback });
   } catch (error) {
     console.warn("Usando fallback de varia\xE7\xF5es devido a erro na IA:", error?.message || error);
-    return res.json({ variations: generateFallbackVariations(originalMessage) });
+    const fallback = generateFallbackVariations(originalMessage).map((v) => ensureCorraEGanhePreserved(v, originalMessage));
+    return res.json({ variations: fallback });
   }
 });
 app.post("/api/ai/generate-topic-templates", async (req, res) => {
   const { topicName, hook, presentation, quantity = 5 } = req.body;
   try {
     const prompt = `Voc\xEA \xE9 um consultor e redator profissional de comunica\xE7\xE3o estrat\xE9gica para WhatsApp.
-O usu\xE1rio informou o t\xF3pico da campanha e uma mensagem/frase de impacto. Sua tarefa \xE9 gerar EXATAMENTE ${quantity} op\xE7\xF5es de mensagens prontas para envio.
+O usu\xE1rio informou o t\xF3pico da campanha e o TEXTO COMPLETO DA MENSAGEM DO USU\xC1RIO. Sua tarefa \xE9 gerar EXATAMENTE ${quantity} op\xE7\xF5es de mensagens prontas para envio.
 
 CONTEXTO:
 - T\xF3pico / Campanha: "${topicName}"
-- Texto Original do Usu\xE1rio: "${hook}"
+- TEXTO COMPLETO DO USU\xC1RIO: "${hook}"
 - Apresenta\xE7\xE3o do Remetente: "${presentation || "N\xE3o informada"}"
 
 DIRETRIZES RIGOROSAS:
 1. GERE EXATAMENTE ${quantity} OP\xC7\xD5ES DE MENSAGENS!
-2. ESTRUTURA OBRIGAT\xD3RIA DE CADA MENSAGEM:
-   - In\xEDcio: SEMPRE comece com a sauda\xE7\xE3o e o nome ({saudacao}, {primeiro_nome}!). NUNCA coloque a sauda\xE7\xE3o no final da mensagem!
-   - Meio: Se houver apresenta\xE7\xE3o do remetente, coloque-a logo ap\xF3s a sauda\xE7\xE3o inicial, seguida da mensagem/frase de impacto conectada ao t\xF3pico "${topicName}".
-   - Final: Encerre colocando-se \xE0 disposi\xE7\xE3o no SINGULAR.
-3. TRABALHO INDIVIDUAL (1\xAA PESSOA DO SINGULAR):
-   - O remetente trabalha SOZINHO. Use SEMPRE o singular ("eu", "conta comigo", "me chama", "estou \xE0 disposi\xE7\xE3o", "vou te ajudar").
-   - \xC9 PROIBIDO usar plural como "nosso time", "nossa equipe", "estamos", "conosco", "separamos".
-4. FIDELIDADE E COER\xCANCIA:
-   - Mantenha 100% a fidelidade aos fatos, valores, datas e tempos verbais que o usu\xE1rio escreveu (N\xC3O troque "corridas nas pr\xF3ximas semanas" por "viagens realizadas").
+2. PROIBIDO RESUMIR OU CORTAR O TEXTO DO USU\xC1RIO! CADA UMA das op\xE7\xF5es geradas DEVE MANTER O TEXTO COMPLETO DO USU\xC1RIO ("${hook}"), preservando todas as frases, detalhes e quebras de linha.
+3. PERSONALIZA\xC7\xC3O E RIQUEZA (TONALIDADE ROBUSTA):
+   - Adicione varia\xE7\xF5es ricas de vocabul\xE1rio, tornando as mensagens mais profissionais, persuasivas e envolventes.
+   - Use emojis relevantes no in\xEDcio, meio e fim das frases para tornar a leitura din\xE2mica e visual, garantindo que os emojis sejam espec\xEDficos ao contexto da frase (ex: \u{1F680} para velocidade/sucesso, \u{1F697}/\u{1F695} para transporte, \u{1F4B0}/\u{1F4B3} para financeiro, \u26A1/\u26A1 para aten\xE7\xE3o).
+4. ESTRUTURA OBRIGAT\xD3RIA DE CADA MENSAGEM:
+   - In\xEDcio: {saudacao}, {primeiro_nome}!
+   - Meio: O TEXTO COMPLETO DO USU\xC1RIO na \xEDntegra.
+   - Final: Encerramento amig\xE1vel no singular (ex: "Se precisar de suporte com isso, conta comigo! \u{1F44D}").
+5. TRABALHO INDIVIDUAL (1\xAA PESSOA DO SINGULAR):
+   - O remetente trabalha SOZINHO. Use SEMPRE o singular ("eu", "conta comigo", "me chama", "estou \xE0 disposi\xE7\xE3o").
+   - \xC9 PROIBIDO usar plural ("nosso time", "nossa equipe", "estamos", "conosco").
+6. REGRA ABSOLUTA DA EXPRESS\xC3O "Corra e Ganhe" / "Corre e Ganhe":
+   - Mantenha EXATAMENTE a express\xE3o "Corra e Ganhe" (ou "Corre e Ganhe") em 100% das op\xE7\xF5es!
 
 Responda EXCLUSIVAMENTE no formato JSON:
 {
@@ -501,14 +489,24 @@ Responda EXCLUSIVAMENTE no formato JSON:
     if (text) {
       const data = JSON.parse(text);
       if (data.templates && Array.isArray(data.templates) && data.templates.length > 0) {
-        return res.json(data);
+        const cleanedTemplates = data.templates.map((t) => ({
+          ...t,
+          content: ensureCorraEGanhePreserved(t.content, hook)
+        }));
+        return res.json({ templates: cleanedTemplates });
       }
     }
-    const fallbackTemplates = generateFallbackTopicTemplates(topicName, hook, presentation, quantity);
+    const fallbackTemplates = generateFallbackTopicTemplates(topicName, hook, presentation, quantity).map((t) => ({
+      ...t,
+      content: ensureCorraEGanhePreserved(t.content, hook)
+    }));
     return res.json({ templates: fallbackTemplates });
   } catch (error) {
     console.warn("Usando fallback de t\xF3picos estrat\xE9gicos devido a erro na IA:", error?.message || error);
-    const fallbackTemplates = generateFallbackTopicTemplates(topicName, hook, presentation, quantity);
+    const fallbackTemplates = generateFallbackTopicTemplates(topicName, hook, presentation, quantity).map((t) => ({
+      ...t,
+      content: ensureCorraEGanhePreserved(t.content, hook)
+    }));
     return res.json({ templates: fallbackTemplates });
   }
 });

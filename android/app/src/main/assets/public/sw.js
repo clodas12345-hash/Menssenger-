@@ -77,25 +77,31 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
-    "url": "registerSW.js",
-    "revision": "1872c500de691dce40960bb85481de07"
-  }, {
     "url": "index.html",
-    "revision": "bf2b8dde3eff4c7d37bded0e59e0c5af"
+    "revision": "c9647b39eb93413272108216ecaa60ce"
   }, {
-    "url": "assets/web-Dm-W_U4M.js",
+    "url": "assets/web-Dy8LZcxL.js",
     "revision": null
   }, {
-    "url": "assets/web-CyiUMamy.js",
+    "url": "assets/web-DQ71UqT5.js",
     "revision": null
   }, {
-    "url": "assets/web-B1n6ZH4D.js",
+    "url": "assets/web-D4Uz3e2t.js",
     "revision": null
   }, {
-    "url": "assets/index-OxCeKHEi.css",
+    "url": "assets/web-CZTGmFq_.js",
     "revision": null
   }, {
-    "url": "assets/index-B4-njbrn.js",
+    "url": "assets/web-CB5Wh7dA.js",
+    "revision": null
+  }, {
+    "url": "assets/web--yOKMEkC.js",
+    "revision": null
+  }, {
+    "url": "assets/index-aauAeNZ9.js",
+    "revision": null
+  }, {
+    "url": "assets/index-BNvAFjjg.css",
     "revision": null
   }, {
     "url": "logo.jpg",
@@ -105,7 +111,7 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "cc08e3a435a0d12465ced16cc0f61bb4"
   }, {
     "url": "manifest.webmanifest",
-    "revision": "ae2d47d607c8c6c7d7403bfc654876be"
+    "revision": "c1e2f213f12f28be5ca7fa586d8f3b16"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html")));
