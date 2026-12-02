@@ -239,11 +239,11 @@ export const HelpModal: React.FC<HelpModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
-      <div className="bg-[#12151C] border border-[#1F2229] rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4">
+      <div className="bg-[#33373F] border border-[#3E424A] rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[#1F2229] bg-[#0F1115] shrink-0">
+        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[#3E424A] bg-[#313339] shrink-0">
           <div className="flex items-center space-x-3">
             <div className="bg-[#A88B4B]/10 p-2.5 rounded-xl border border-[#A88B4B]/30 text-[#A88B4B]">
               <HelpCircle className="w-6 h-6" />
@@ -255,14 +255,14 @@ export const HelpModal: React.FC<HelpModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#1A1D23] transition-colors"
+            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#3A3D45] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Action Bar: Salvar Tudo / Backup Geral */}
-        <div className="bg-[#181B22] border-b border-[#1F2229] p-3 sm:p-4 shrink-0">
+        <div className="bg-[#383C44] border-b border-[#3E424A] p-3 sm:p-4 shrink-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center space-x-2 text-[#A88B4B] text-xs font-bold uppercase tracking-wider">
@@ -285,7 +285,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="bg-[#15181E] hover:bg-[#1F2229] text-gray-200 border border-[#2A2E39] px-3 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
+                className="bg-[#363940] hover:bg-[#3E424A] text-gray-200 border border-[#474C57] px-3 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
                 title="Importa um arquivo de backup JSON salvo anteriormente"
               >
                 <Upload className="w-3.5 h-3.5 text-[#A88B4B] shrink-0" />
@@ -305,7 +305,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="bg-[#15181E] hover:bg-[#1F2229] text-gray-200 border border-[#2A2E39] px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
+                className="bg-[#363940] hover:bg-[#3E424A] text-gray-200 border border-[#474C57] px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
                 title="Exporta dados em planilha CSV"
               >
                 <FileText className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -315,7 +315,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
               <button
                 type="button"
                 onClick={handlePrintPdf}
-                className="bg-[#15181E] hover:bg-[#1F2229] text-gray-200 border border-[#2A2E39] px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
+                className="bg-[#363940] hover:bg-[#3E424A] text-gray-200 border border-[#474C57] px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
                 title="Gera relatório para imprimir ou salvar em PDF"
               >
                 <Printer className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -348,24 +348,24 @@ export const HelpModal: React.FC<HelpModalProps> = ({
           )}
 
           {/* Realtime Stats Pills */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-3 pt-2.5 border-t border-[#1F2229]/60 text-[11px]">
-            <div className="bg-[#0A0C10] p-2 rounded-lg border border-[#1F2229]">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-3 pt-2.5 border-t border-[#3E424A]/60 text-[11px]">
+            <div className="bg-[#2D2F35] p-2 rounded-lg border border-[#3E424A]">
               <span className="text-gray-400 block text-[10px]">Contatos Totais:</span>
               <strong className="text-white text-xs">{contacts.length}</strong>
             </div>
-            <div className="bg-[#0A0C10] p-2 rounded-lg border border-pink-500/20">
+            <div className="bg-[#2D2F35] p-2 rounded-lg border border-pink-500/20">
               <span className="text-pink-300 block text-[10px]">👩 Mulheres (Suave):</span>
               <strong className="text-pink-400 text-xs">{womenCount}</strong>
             </div>
-            <div className="bg-[#0A0C10] p-2 rounded-lg border border-sky-500/20">
+            <div className="bg-[#2D2F35] p-2 rounded-lg border border-sky-500/20">
               <span className="text-sky-300 block text-[10px]">👨 Homens:</span>
               <strong className="text-sky-400 text-xs">{menCount}</strong>
             </div>
-            <div className="bg-[#0A0C10] p-2 rounded-lg border border-[#1F2229]">
+            <div className="bg-[#2D2F35] p-2 rounded-lg border border-[#3E424A]">
               <span className="text-gray-400 block text-[10px]">Histórico de Envios:</span>
               <strong className="text-emerald-400 text-xs">{logs.length}</strong>
             </div>
-            <div className="bg-[#0A0C10] p-2 rounded-lg border border-[#1F2229]">
+            <div className="bg-[#2D2F35] p-2 rounded-lg border border-[#3E424A]">
               <span className="text-gray-400 block text-[10px]">Campanhas / Modelos:</span>
               <strong className="text-amber-400 text-xs">{campaigns.length} / {templates.length}</strong>
             </div>
@@ -376,7 +376,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
         <div className="p-4 sm:p-6 overflow-y-auto space-y-6 text-gray-300 text-xs sm:text-sm">
           
           {/* Section: Abordagem Inteligente por Gênero & Suavização de Tom */}
-          <div className="space-y-3 bg-[#181B22] p-4.5 rounded-xl border border-pink-500/30 shadow-sm">
+          <div className="space-y-3 bg-[#383C44] p-4.5 rounded-xl border border-pink-500/30 shadow-sm">
             <div className="flex items-center space-x-2 text-pink-400 font-bold uppercase tracking-wider text-xs">
               <Heart className="w-4 h-4 text-pink-400" />
               <span>1. Abordagem Inteligente por Gênero & Suavização Automática de Tom</span>
@@ -401,7 +401,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
           </div>
 
           {/* Section: Como Salvar Tudo e Manter Seus Dados Seguros */}
-          <div className="space-y-3 bg-[#181B22] p-4.5 rounded-xl border border-[#A88B4B]/30">
+          <div className="space-y-3 bg-[#383C44] p-4.5 rounded-xl border border-[#A88B4B]/30">
             <div className="flex items-center space-x-2 text-[#A88B4B] font-bold uppercase tracking-wider text-xs">
               <Save className="w-4 h-4" />
               <span>2. Como Salvar Tudo & Segurança Permanente dos Seus Dados</span>
@@ -423,7 +423,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
           </div>
 
           {/* Section: Regras de Envio & Segurança */}
-          <div className="space-y-3 bg-[#181B22] p-4.5 rounded-xl border border-[#1F2229]">
+          <div className="space-y-3 bg-[#383C44] p-4.5 rounded-xl border border-[#3E424A]">
             <div className="flex items-center space-x-2 text-[#A88B4B] font-bold uppercase tracking-wider text-xs">
               <ShieldAlert className="w-4 h-4" />
               <span>3. Regras Inteligentes de Envio e Proteção Anti-Ban</span>
@@ -440,7 +440,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
           </div>
 
           {/* Section: Gestão de Múltiplos Chips & Memória */}
-          <div className="space-y-3 bg-[#181B22] p-4.5 rounded-xl border border-[#1F2229]">
+          <div className="space-y-3 bg-[#383C44] p-4.5 rounded-xl border border-[#3E424A]">
             <div className="flex items-center space-x-2 text-[#A88B4B] font-bold uppercase tracking-wider text-xs">
               <Smartphone className="w-4 h-4" />
               <span>4. Gestão de Chips (Business vs Suporte) e Campanhas CG</span>
@@ -456,7 +456,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
           </div>
 
           {/* Section: Gestão de Contatos, Importação & Auditoria */}
-          <div className="space-y-3 bg-[#181B22] p-4.5 rounded-xl border border-[#1F2229]">
+          <div className="space-y-3 bg-[#383C44] p-4.5 rounded-xl border border-[#3E424A]">
             <div className="flex items-center space-x-2 text-[#A88B4B] font-bold uppercase tracking-wider text-xs">
               <Users className="w-4 h-4" />
               <span>5. Gestão de Contatos, Importação VCF e Auditoria</span>
@@ -468,7 +468,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
           </div>
 
           {/* Section: Assistente de Inteligência Artificial */}
-          <div className="space-y-3 bg-[#181B22] p-4.5 rounded-xl border border-[#1F2229]">
+          <div className="space-y-3 bg-[#383C44] p-4.5 rounded-xl border border-[#3E424A]">
             <div className="flex items-center space-x-2 text-[#A88B4B] font-bold uppercase tracking-wider text-xs">
               <Bot className="w-4 h-4" />
               <span>6. Assistente de Inteligência Artificial (Chat)</span>
@@ -481,7 +481,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-[#1F2229] bg-[#0F1115] flex flex-wrap justify-between items-center gap-2 shrink-0">
+        <div className="p-4 border-t border-[#3E424A] bg-[#313339] flex flex-wrap justify-between items-center gap-2 shrink-0">
           <div className="flex items-center space-x-2 text-[11px] text-gray-400">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>GKD Messenger • Sistema de Disparos e Gestão v2.5</span>
@@ -490,7 +490,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
             <button
               type="button"
               onClick={handleSaveAllJson}
-              className="bg-[#1F2229] hover:bg-gray-800 text-gray-200 px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer"
+              className="bg-[#3E424A] hover:bg-[#464B59] text-gray-200 px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#A88B4B]" />
               <span>Salvar Backup</span>

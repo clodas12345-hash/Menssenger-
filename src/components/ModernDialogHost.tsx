@@ -129,14 +129,14 @@ export const ModernDialogHost: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+      className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modern-dialog-title"
       onClick={() => resolveActiveDialog(dialog.mode === 'alert')}
     >
       <div
-        className={`relative w-full max-w-md rounded-2xl bg-gradient-to-b from-[#1A1E28] via-[#141720] to-[#0E1016] border ${style.borderGlow} shadow-[0_28px_80px_rgba(0,0,0,0.85)] overflow-hidden transition-all`}
+        className={`relative w-full max-w-md rounded-2xl bg-gradient-to-b from-[#3A3E49] via-[#353842] to-[#30333A] border ${style.borderGlow} shadow-[0_28px_80px_rgba(0,0,0,0.85)] overflow-hidden transition-all`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Accent Line */}
@@ -177,7 +177,7 @@ export const ModernDialogHost: React.FC = () => {
 
         {/* Body */}
         <div className="px-6 py-3">
-          <div className="bg-[#0A0C10]/70 border border-[#232834] rounded-xl p-4 space-y-2.5">
+          <div className="bg-[#2D2F35]/70 border border-[#424753] rounded-xl p-4 space-y-2.5">
             {headline && (
               <p className="text-sm font-semibold text-white leading-snug whitespace-pre-line">
                 {headline}
@@ -199,7 +199,7 @@ export const ModernDialogHost: React.FC = () => {
             <button
               type="button"
               onClick={() => resolveActiveDialog(false)}
-              className="px-4 py-2.5 rounded-xl bg-[#1A1E27] hover:bg-[#232834] text-gray-300 hover:text-white border border-[#2C3240] text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer active:scale-95"
+              className="px-4 py-2.5 rounded-xl bg-[#3A3E48] hover:bg-[#424753] text-gray-300 hover:text-white border border-[#494F5D] text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer active:scale-95"
             >
               {dialog.cancelText}
             </button>

@@ -338,22 +338,22 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0C10]/95 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-3xl text-gray-100 shadow-2xl overflow-hidden my-auto flex flex-col">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2D2F35]/95 backdrop-blur-md p-4 overflow-y-auto">
+      <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-3xl text-gray-100 shadow-2xl overflow-hidden my-auto flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#1F2229] flex items-center justify-between bg-[#0F1115] shrink-0">
+        <div className="px-6 py-4 border-b border-[#3E424A] flex items-center justify-between bg-[#313339] shrink-0">
           <div className="flex items-center space-x-3">
             <div className="bg-purple-500/10 text-purple-400 p-2 rounded-xl border border-purple-500/30">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-white">Gerador Estratégico</h2>
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest">IA GKD Mobility</p>
+              <p className="text-[10px] text-gray-400 uppercase tracking-widest">IA GKD Mobility</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-white p-2 rounded-lg hover:bg-[#1F2229] transition-colors"
+            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#3E424A] transition-colors"
           >
             <X className="w-6 h-6" />
           </button>
@@ -373,7 +373,7 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
                   value={topicName}
                   onChange={(e) => setTopicName(e.target.value)}
                   placeholder="Ex: Promoção 150"
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 transition-all font-medium"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 transition-all font-medium"
                 />
               </div>
 
@@ -387,7 +387,7 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
                   value={hook}
                   onChange={(e) => setHook(e.target.value)}
                   placeholder="Ex: Corra e ganhe 150..."
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 transition-all resize-y min-h-[110px] leading-relaxed font-sans"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 transition-all resize-y min-h-[110px] leading-relaxed font-sans"
                 />
               </div>
 
@@ -401,11 +401,11 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
                   value={presentation}
                   onChange={(e) => setPresentation(e.target.value)}
                   placeholder="Ex: Consultor GKD"
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 transition-all font-medium"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 transition-all font-medium"
                 />
               </div>
 
-              <div className="flex items-center justify-between bg-[#0A0C10] p-3.5 rounded-xl border border-[#1F2229]">
+              <div className="flex items-center justify-between bg-[#2D2F35] p-3.5 rounded-xl border border-[#3E424A]">
                 <label className="text-xs font-bold text-gray-300 uppercase tracking-widest flex items-center space-x-2">
                   <Hash className="w-3.5 h-3.5 text-purple-400" />
                   <span>Quantidade</span>
@@ -413,12 +413,12 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
                 <div className="flex items-center space-x-3">
                   <button 
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="w-9 h-9 rounded-lg bg-[#1F2229] hover:bg-[#2A2D35] flex items-center justify-center text-white text-base font-bold cursor-pointer"
+                    className="w-9 h-9 rounded-lg bg-[#3E424A] hover:bg-[#474B54] flex items-center justify-center text-white text-base font-bold cursor-pointer"
                   >-</button>
                   <span className="text-base font-bold text-white w-6 text-center">{quantity}</span>
                   <button 
                     onClick={() => setQuantity(Math.min(15, quantity + 1))}
-                    className="w-9 h-9 rounded-lg bg-[#1F2229] hover:bg-[#2A2D35] flex items-center justify-center text-white text-base font-bold cursor-pointer"
+                    className="w-9 h-9 rounded-lg bg-[#3E424A] hover:bg-[#474B54] flex items-center justify-center text-white text-base font-bold cursor-pointer"
                   >+</button>
                 </div>
               </div>
@@ -427,9 +427,9 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
             <div className="bg-purple-500/5 border border-purple-500/10 rounded-xl p-3">
               <p className="text-[9px] text-purple-400 font-bold mb-2 uppercase">Automações Ativas:</p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-2 py-1 bg-[#0A0C10] rounded text-[9px] text-gray-400"># Saudação</span>
-                <span className="px-2 py-1 bg-[#0A0C10] rounded text-[9px] text-gray-400"># Nome</span>
-                <span className="px-2 py-1 bg-[#0A0C10] rounded text-[9px] text-gray-400"># Gênero</span>
+                <span className="px-2 py-1 bg-[#2D2F35] rounded text-[9px] text-gray-400"># Saudação</span>
+                <span className="px-2 py-1 bg-[#2D2F35] rounded text-[9px] text-gray-400"># Nome</span>
+                <span className="px-2 py-1 bg-[#2D2F35] rounded text-[9px] text-gray-400"># Gênero</span>
               </div>
             </div>
 
@@ -462,8 +462,8 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
           </div>
 
           {/* Results Side */}
-          <div className="bg-[#0A0C10]/50 rounded-2xl border border-[#1F2229] flex flex-col min-h-[500px]">
-            <div className="p-4 sm:p-5 border-b border-[#1F2229] flex items-center justify-between shrink-0">
+          <div className="bg-[#2D2F35]/50 rounded-2xl border border-[#3E424A] flex flex-col min-h-[500px]">
+            <div className="p-4 sm:p-5 border-b border-[#3E424A] flex items-center justify-between shrink-0">
               <div>
                 <span className="text-xs sm:text-sm font-bold text-gray-300 uppercase tracking-widest block">
                   Mensagens para Aprovação ({generatedResults.length})
@@ -517,10 +517,10 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
                   return (
                     <div
                       key={idx}
-                      className={`p-4 sm:p-5 bg-[#0A0C10] border rounded-2xl transition-all shadow-md ${
+                      className={`p-4 sm:p-5 bg-[#2D2F35] border rounded-2xl transition-all shadow-md ${
                         isSelected
                           ? 'border-purple-500/60 bg-purple-950/15 ring-1 ring-purple-500/30'
-                          : 'border-[#1F2229] opacity-70 hover:opacity-100'
+                          : 'border-[#3E424A] opacity-70 hover:opacity-100'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-3">
@@ -529,7 +529,7 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => toggleSelectIndex(idx)}
-                            className="w-5 h-5 rounded border-gray-700 bg-[#0A0C10] text-amber-500 focus:ring-amber-400 cursor-pointer"
+                            className="w-5 h-5 rounded border-gray-700 bg-[#2D2F35] text-amber-500 focus:ring-amber-400 cursor-pointer"
                           />
                           <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-purple-300">
                             Opção {idx + 1} (Variação IA)
@@ -553,7 +553,7 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
                         onChange={(e) => handleUpdateItemContent(idx, e.target.value)}
                         rows={6}
                         placeholder="Texto da mensagem..."
-                        className="w-full text-sm sm:text-base text-gray-100 leading-relaxed font-sans bg-[#15181E] border border-[#1F2229] rounded-xl p-3.5 sm:p-4 focus:outline-none focus:border-purple-500 resize-y min-h-[140px]"
+                        className="w-full text-sm sm:text-base text-gray-100 leading-relaxed font-sans bg-[#363940] border border-[#3E424A] rounded-xl p-3.5 sm:p-4 focus:outline-none focus:border-purple-500 resize-y min-h-[140px]"
                       />
                     </div>
                   );
@@ -562,7 +562,7 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
             </div>
 
             {generatedResults.length > 0 && (
-              <div className="p-4 border-t border-[#1F2229] bg-[#0F1115] flex flex-col gap-2.5">
+              <div className="p-4 border-t border-[#3E424A] bg-[#313339] flex flex-col gap-2.5">
                 <div className="flex flex-col sm:flex-row gap-2">
                   <button
                     type="button"
@@ -578,7 +578,7 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
                   <button
                     type="button"
                     onClick={handleSaveAll}
-                    className="w-full bg-[#1F2229] hover:bg-[#2A2D35] text-gray-300 font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-widest transition-all border border-[#2A2D35] flex items-center justify-center space-x-2 cursor-pointer"
+                    className="w-full bg-[#3E424A] hover:bg-[#474B54] text-gray-300 font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-widest transition-all border border-[#474B54] flex items-center justify-center space-x-2 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Salvar Todas ({generatedResults.length})</span>
@@ -589,13 +589,13 @@ export const TopicGeneratorModal: React.FC<TopicGeneratorModalProps> = ({
           </div>
         </div>
 
-        <div className="px-6 py-4 bg-[#0F1115] border-t border-[#1F2229] flex flex-col items-center space-y-4">
-          <p className="text-[10px] text-gray-500 italic text-center">
+        <div className="px-6 py-4 bg-[#313339] border-t border-[#3E424A] flex flex-col items-center space-y-4">
+          <p className="text-[10px] text-gray-400 italic text-center">
             A IA cria variações aleatórias para evitar bloqueios no WhatsApp, mantendo sua oferta principal.
           </p>
           <button
             onClick={onClose}
-            className="w-full sm:hidden py-3 bg-[#1F2229] text-gray-400 font-bold rounded-xl text-[10px] uppercase tracking-widest border border-[#2A2D35]"
+            className="w-full sm:hidden py-3 bg-[#3E424A] text-gray-400 font-bold rounded-xl text-[10px] uppercase tracking-widest border border-[#474B54]"
           >
             Voltar para o App
           </button>

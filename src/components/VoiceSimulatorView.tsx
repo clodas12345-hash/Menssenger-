@@ -400,7 +400,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Header Banner */}
-      <div className="bg-[#15181E] border border-[#1F2229] p-6 rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 border-t-4 border-t-[#A88B4B]">
+      <div className="bg-[#363940] border border-[#3E424A] p-6 rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 border-t-4 border-t-[#A88B4B]">
         <div>
           <div className="flex items-center space-x-2">
             <span className="text-[10px] font-bold text-[#A88B4B] uppercase tracking-widest flex items-center space-x-1">
@@ -418,7 +418,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
         </div>
 
         {/* SubTab Toggle */}
-        <div className="flex items-center bg-[#0A0C10] p-1 rounded-lg border border-[#1F2229] shrink-0">
+        <div className="flex items-center bg-[#2D2F35] p-1 rounded-lg border border-[#3E424A] shrink-0">
           <button
             type="button"
             onClick={() => setActiveSubTab('my_voice')}
@@ -451,9 +451,9 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
       {activeSubTab === 'my_voice' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Panel: Recording Studio */}
-          <div className="lg:col-span-5 bg-[#15181E] border border-[#1F2229] p-5 rounded-xl space-y-5 shadow-xl flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[#363940] border border-[#3E424A] p-5 rounded-xl space-y-5 shadow-xl flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#1F2229] pb-3">
+              <div className="flex items-center justify-between border-b border-[#3E424A] pb-3">
                 <h3 className="text-xs font-bold text-white uppercase tracking-widest flex items-center space-x-2">
                   <Radio className="w-4 h-4 text-purple-400" />
                   <span>Gravador de Frases (Voz Real)</span>
@@ -474,7 +474,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                       key={idx}
                       type="button"
                       onClick={() => handleSelectDefaultTraining(item)}
-                      className="p-2 bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-[#A88B4B]/50 rounded text-left transition-all"
+                      className="p-2 bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-[#A88B4B]/50 rounded text-left transition-all"
                     >
                       <span className="text-[10px] font-bold text-[#A88B4B] block">{item.title}</span>
                       <span className="text-[10px] text-gray-400 line-clamp-1">{item.text}</span>
@@ -493,7 +493,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                     type="text"
                     value={recordingTitle}
                     onChange={(e) => setRecordingTitle(e.target.value)}
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                     placeholder="Ex: Apresentação para Clientes VIP"
                   />
                 </div>
@@ -518,7 +518,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                         key={v.tag}
                         type="button"
                         onClick={() => setRecordingText((prev) => prev + ' ' + v.tag)}
-                        className="bg-[#15181E] hover:bg-[#A88B4B]/20 text-[#A88B4B] border border-[#A88B4B]/30 px-2 py-0.5 rounded text-[10px] font-mono transition-all"
+                        className="bg-[#363940] hover:bg-[#A88B4B]/20 text-[#A88B4B] border border-[#A88B4B]/30 px-2 py-0.5 rounded text-[10px] font-mono transition-all"
                         title={`Inserir ${v.tag}`}
                       >
                         + {v.tag}
@@ -530,7 +530,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                     rows={4}
                     value={recordingText}
                     onChange={(e) => setRecordingText(e.target.value)}
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] font-sans"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] font-sans"
                     placeholder="Digite a frase que você lerá em voz alta..."
                   />
                 </div>
@@ -544,7 +544,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                 <select
                   value={selectedContactId}
                   onChange={(e) => setSelectedContactId(e.target.value)}
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
                 >
                   <option value="">-- Exemplo Padrão (Guilherme, Carro, Homem) --</option>
                   {contacts.map((c) => (
@@ -556,7 +556,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
               </div>
 
               {/* Live Render Preview */}
-              <div className="bg-[#0A0C10] p-3 rounded-lg border border-[#1F2229] space-y-1">
+              <div className="bg-[#2D2F35] p-3 rounded-lg border border-[#3E424A] space-y-1">
                 <span className="text-[10px] text-[#A88B4B] font-bold uppercase tracking-widest block">
                   Roteiro com Variáveis Processadas Live:
                 </span>
@@ -567,10 +567,10 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
             </div>
 
             {/* Recording Controls & Visualizer */}
-            <div className="pt-4 border-t border-[#1F2229] space-y-4">
+            <div className="pt-4 border-t border-[#3E424A] space-y-4">
               {/* VU Meter Visualizer */}
               {isRecording && (
-                <div className="space-y-1 bg-[#0A0C10] p-3 rounded-lg border border-red-500/30">
+                <div className="space-y-1 bg-[#2D2F35] p-3 rounded-lg border border-red-500/30">
                   <div className="flex items-center justify-between text-[10px] text-red-400 font-mono font-bold">
                     <span className="flex items-center space-x-1.5 animate-pulse">
                       <span className="w-2 h-2 rounded-full bg-red-500"></span>
@@ -580,7 +580,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                   </div>
 
                   {/* Level Bar */}
-                  <div className="w-full bg-[#15181E] h-2.5 rounded-full overflow-hidden border border-[#1F2229]">
+                  <div className="w-full bg-[#363940] h-2.5 rounded-full overflow-hidden border border-[#3E424A]">
                     <div
                       className="bg-gradient-to-r from-purple-500 to-emerald-400 h-full transition-all duration-75"
                       style={{ width: `${audioLevel}%` }}
@@ -613,8 +613,8 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
           </div>
 
           {/* Right Panel: Voice Phrases Library */}
-          <div className="lg:col-span-7 bg-[#15181E] border border-[#1F2229] p-5 rounded-xl space-y-4 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#1F2229] pb-3">
+          <div className="lg:col-span-7 bg-[#363940] border border-[#3E424A] p-5 rounded-xl space-y-4 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[#3E424A] pb-3">
               <div>
                 <h3 className="text-xs font-bold text-white uppercase tracking-widest flex items-center space-x-2">
                   <FileAudio className="w-4 h-4 text-[#A88B4B]" />
@@ -632,10 +632,10 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
 
             {/* List of Phrases */}
             {myVoicePhrases.length === 0 ? (
-              <div className="p-12 text-center border-2 border-dashed border-[#1F2229] rounded-xl space-y-3">
-                <Mic className="w-10 h-10 text-gray-600 mx-auto" />
+              <div className="p-12 text-center border-2 border-dashed border-[#3E424A] rounded-xl space-y-3">
+                <Mic className="w-10 h-10 text-gray-400 mx-auto" />
                 <h4 className="text-sm font-semibold text-gray-300">Nenhum áudio gravado ainda</h4>
-                <p className="text-xs text-gray-500 max-w-sm mx-auto">
+                <p className="text-xs text-gray-400 max-w-sm mx-auto">
                   Utilize o painel ao lado para gravar suas frases em voz alta. Seus áudios ficarão salvos aqui no seu navegador!
                 </p>
               </div>
@@ -646,7 +646,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                   return (
                     <div
                       key={phrase.id}
-                      className="bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B]/30 p-4 rounded-xl transition-all space-y-3"
+                      className="bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B]/30 p-4 rounded-xl transition-all space-y-3"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start space-x-3">
@@ -667,7 +667,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                             <h4 className="text-sm font-bold text-white flex items-center space-x-2">
                               <span>{phrase.title}</span>
                               {phrase.durationSeconds !== undefined && (
-                                <span className="text-[10px] bg-[#15181E] text-[#A88B4B] border border-[#1F2229] px-2 py-0.5 rounded font-mono">
+                                <span className="text-[10px] bg-[#363940] text-[#A88B4B] border border-[#3E424A] px-2 py-0.5 rounded font-mono">
                                   {phrase.durationSeconds}s
                                 </span>
                               )}
@@ -675,7 +675,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                             <p className="text-xs text-gray-400 mt-1 italic font-sans leading-relaxed">
                               "{phrase.text}"
                             </p>
-                            <span className="text-[10px] text-gray-500 font-mono block mt-1">
+                            <span className="text-[10px] text-gray-400 font-mono block mt-1">
                               Gravado em {phrase.createdAt}
                             </span>
                           </div>
@@ -696,7 +696,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                           <a
                             href={phrase.audioDataUrl}
                             download={`${phrase.title.toLowerCase().replace(/[^a-z0-9]/gi, '_')}.webm`}
-                            className="p-2 text-gray-400 hover:text-[#A88B4B] hover:bg-[#15181E] rounded-lg transition-all border border-[#1F2229]"
+                            className="p-2 text-gray-400 hover:text-[#A88B4B] hover:bg-[#363940] rounded-lg transition-all border border-[#3E424A]"
                             title="Baixar Arquivo de Áudio (.webm)"
                           >
                             <Download className="w-4 h-4" />
@@ -705,7 +705,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                           <button
                             type="button"
                             onClick={() => handleDeletePhrase(phrase.id)}
-                            className="p-2 text-gray-500 hover:text-red-400 hover:bg-[#15181E] rounded-lg transition-all border border-[#1F2229]"
+                            className="p-2 text-gray-400 hover:text-red-400 hover:bg-[#363940] rounded-lg transition-all border border-[#3E424A]"
                             title="Excluir Áudio"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -725,8 +725,8 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
       {activeSubTab === 'neural_tts' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Controls */}
-          <div className="md:col-span-1 bg-[#15181E] border border-[#1F2229] p-5 rounded-xl space-y-5 shadow-xl">
-            <h3 className="text-xs font-bold text-gray-300 uppercase tracking-widest flex items-center space-x-1.5 border-b border-[#1F2229] pb-3">
+          <div className="md:col-span-1 bg-[#363940] border border-[#3E424A] p-5 rounded-xl space-y-5 shadow-xl">
+            <h3 className="text-xs font-bold text-gray-300 uppercase tracking-widest flex items-center space-x-1.5 border-b border-[#3E424A] pb-3">
               <Sliders className="w-4 h-4 text-[#A88B4B]" />
               <span>Ajustes da Voz Neural</span>
             </h3>
@@ -739,7 +739,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
               <select
                 value={selectedVoiceName}
                 onChange={(e) => setSelectedVoiceName(e.target.value)}
-                className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
               >
                 {availableVoices.length === 0 ? (
                   <option value="">Carregando vozes do sistema...</option>
@@ -768,7 +768,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                   className={`py-2.5 px-3 rounded border font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all ${
                     voiceGender === 'female'
                       ? 'bg-[#A88B4B] text-[#0A0C10] border-[#A88B4B]'
-                      : 'bg-[#0A0C10] text-gray-400 border-[#1F2229]'
+                      : 'bg-[#2D2F35] text-gray-400 border-[#3E424A]'
                   }`}
                 >
                   <span>👩 Agudo / Feminino</span>
@@ -783,7 +783,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                   className={`py-2.5 px-3 rounded border font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all ${
                     voiceGender === 'male'
                       ? 'bg-[#A88B4B] text-[#0A0C10] border-[#A88B4B]'
-                      : 'bg-[#0A0C10] text-gray-400 border-[#1F2229]'
+                      : 'bg-[#2D2F35] text-gray-400 border-[#3E424A]'
                   }`}
                 >
                   <span>👨 Grave / Masculino</span>
@@ -792,7 +792,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
             </div>
 
             {/* Speed Slider */}
-            <div className="space-y-1.5 pt-2 border-t border-[#1F2229]">
+            <div className="space-y-1.5 pt-2 border-t border-[#3E424A]">
               <div className="flex justify-between text-xs">
                 <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">
                   Velocidade da Fala:
@@ -806,12 +806,12 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                 step="0.1"
                 value={rate}
                 onChange={(e) => setRate(parseFloat(e.target.value))}
-                className="w-full accent-[#A88B4B] cursor-pointer bg-[#0A0C10]"
+                className="w-full accent-[#A88B4B] cursor-pointer bg-[#2D2F35]"
               />
             </div>
 
             {/* Pitch Slider */}
-            <div className="space-y-1.5 pt-2 border-t border-[#1F2229]">
+            <div className="space-y-1.5 pt-2 border-t border-[#3E424A]">
               <div className="flex justify-between text-xs">
                 <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">
                   Grave / Agudo (Pitch):
@@ -825,19 +825,19 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                 step="0.1"
                 value={pitch}
                 onChange={(e) => setPitch(parseFloat(e.target.value))}
-                className="w-full accent-[#A88B4B] cursor-pointer bg-[#0A0C10]"
+                className="w-full accent-[#A88B4B] cursor-pointer bg-[#2D2F35]"
               />
             </div>
 
             {/* Contact Selector */}
-            <div className="pt-2 border-t border-[#1F2229]">
+            <div className="pt-2 border-t border-[#3E424A]">
               <label className="block text-[10px] font-semibold text-gray-400 uppercase tracking-widest mb-1">
                 Simular Variáveis do Contato:
               </label>
               <select
                 value={selectedContactId}
                 onChange={(e) => setSelectedContactId(e.target.value)}
-                className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
+                className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
               >
                 <option value="">-- Exemplo: Guilherme --</option>
                 {contacts.map((c) => (
@@ -850,7 +850,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
           </div>
 
           {/* Player & Text Area */}
-          <div className="md:col-span-2 bg-[#15181E] border border-[#1F2229] p-5 rounded-xl space-y-5 shadow-xl flex flex-col justify-between">
+          <div className="md:col-span-2 bg-[#363940] border border-[#3E424A] p-5 rounded-xl space-y-5 shadow-xl flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-gray-300 uppercase tracking-widest flex items-center space-x-1.5">
@@ -867,7 +867,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                       const tmpl = templates.find((t) => t.id === id);
                       if (tmpl) setTextToRead(tmpl.content);
                     }}
-                    className="bg-[#0A0C10] border border-[#1F2229] rounded px-3 py-1.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] max-w-[220px]"
+                    className="bg-[#2D2F35] border border-[#3E424A] rounded px-3 py-1.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] max-w-[220px]"
                   >
                     <option value="">-- Selecionar da lista --</option>
                     {templates.map((t) => (
@@ -899,7 +899,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                       key={v.tag}
                       type="button"
                       onClick={() => setTextToRead((prev) => prev + ' ' + v.tag)}
-                      className="bg-[#0A0C10] hover:bg-[#A88B4B]/20 text-[#A88B4B] border border-[#A88B4B]/30 px-2 py-0.5 rounded text-[10px] font-mono transition-all"
+                      className="bg-[#2D2F35] hover:bg-[#A88B4B]/20 text-[#A88B4B] border border-[#A88B4B]/30 px-2 py-0.5 rounded text-[10px] font-mono transition-all"
                       title={`Inserir ${v.tag}`}
                     >
                       + {v.tag}
@@ -911,7 +911,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
                   rows={5}
                   value={textToRead}
                   onChange={(e) => setTextToRead(e.target.value)}
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-lg p-3.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] leading-relaxed font-sans"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-lg p-3.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] leading-relaxed font-sans"
                 />
               </div>
 
@@ -927,7 +927,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
             </div>
 
             {/* Play Button */}
-            <div className="pt-4 border-t border-[#1F2229]">
+            <div className="pt-4 border-t border-[#3E424A]">
               {isPlayingTTS ? (
                 <button
                   type="button"
@@ -954,8 +954,8 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
 
       {/* AUDIO SEND INSTRUCTIONS MODAL */}
       {audioSendInfoModal?.isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#15181E] border border-emerald-500/40 rounded-2xl p-6 max-w-lg w-full space-y-4 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="bg-[#363940] border border-emerald-500/40 rounded-2xl p-6 max-w-lg w-full space-y-4 shadow-2xl relative">
             <div className="flex items-center space-x-3 text-emerald-400">
               <div className="p-3 bg-emerald-500/20 rounded-xl">
                 <Volume2 className="w-6 h-6 text-emerald-400" />
@@ -968,7 +968,7 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
               </div>
             </div>
 
-            <div className="bg-[#0A0C10] border border-[#1F2229] p-4 rounded-xl space-y-3 text-xs text-gray-300">
+            <div className="bg-[#2D2F35] border border-[#3E424A] p-4 rounded-xl space-y-3 text-xs text-gray-300">
               <p className="font-bold text-amber-400 flex items-center space-x-1.5">
                 <span>⚠️ Por que o navegador abre a conversa com o áudio salvo?</span>
               </p>
@@ -978,16 +978,16 @@ export const VoiceSimulatorView: React.FC<VoiceSimulatorViewProps> = React.memo(
 
               <div className="space-y-2 pt-1">
                 <p className="font-bold text-white uppercase text-[10px] tracking-wider">Formas de Envio Direto Disponíveis:</p>
-                <ul className="space-y-3 text-gray-200 font-medium bg-[#15181E] p-3.5 rounded-lg border border-[#1F2229] overflow-hidden">
+                <ul className="space-y-3 text-gray-200 font-medium bg-[#363940] p-3.5 rounded-lg border border-[#3E424A] overflow-hidden">
                   <li className="flex flex-col sm:flex-row sm:items-start space-y-1 sm:space-y-0 sm:space-x-2">
                     <span className="text-emerald-400 font-bold shrink-0">📱 1. No Celular / Tablet:</span>
                     <span className="text-gray-300 break-words flex-1">O sistema usa o <strong>Compartilhamento Nativo (Web Share)</strong> — o WhatsApp abre direto com o áudio anexado sem salvar na galeria!</span>
                   </li>
-                  <li className="flex flex-col sm:flex-row sm:items-start space-y-1 sm:space-y-0 sm:space-x-2 pt-2 border-t border-[#1F2229]/50">
+                  <li className="flex flex-col sm:flex-row sm:items-start space-y-1 sm:space-y-0 sm:space-x-2 pt-2 border-t border-[#3E424A]/50">
                     <span className="text-amber-400 font-bold shrink-0">💻 2. No Computador:</span>
                     <span className="text-gray-300 break-words flex-1">O áudio é baixado instantaneamente e a conversa é aberta. Basta <strong>arrastar o arquivo para o WhatsApp</strong> ou clicar no clipe 📎 {'>'} Áudio.</span>
                   </li>
-                  <li className="flex flex-col sm:flex-row sm:items-start space-y-1 sm:space-y-0 sm:space-x-2 pt-2 border-t border-[#1F2229]/50">
+                  <li className="flex flex-col sm:flex-row sm:items-start space-y-1 sm:space-y-0 sm:space-x-2 pt-2 border-t border-[#3E424A]/50">
                     <span className="text-cyan-400 font-bold shrink-0">🤖 3. Envio Automático (Webhook):</span>
                     <span className="text-gray-300 break-words flex-1">Nas <strong>Configurações</strong>, conecte uma API de WhatsApp (Ex: Z-API / Evolution). O áudio é enviado sozinho direto para o contato!</span>
                   </li>

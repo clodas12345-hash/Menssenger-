@@ -106,10 +106,10 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[#15181E] border border-[#A88B4B]/40 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5 text-gray-100 relative overflow-hidden max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
+      <div className="bg-[#363940] border border-[#A88B4B]/40 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5 text-gray-100 relative overflow-hidden max-h-[92vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#1F2229] shrink-0">
+        <div className="flex items-center justify-between pb-4 border-b border-[#3E424A] shrink-0">
           <div className="flex items-center space-x-3">
             <div className="p-2.5 bg-[#A88B4B]/10 border border-[#A88B4B]/30 rounded-xl text-[#A88B4B]">
               <ShieldCheck className="w-6 h-6" />
@@ -128,14 +128,14 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#1F2229] transition-colors"
+            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#3E424A] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Quick Summary Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0 bg-[#0A0C10] border border-[#1F2229] p-3 rounded-xl">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0 bg-[#2D2F35] border border-[#3E424A] p-3 rounded-xl">
           <div>
             <span className="text-[10px] uppercase font-bold text-gray-400 block">Total Disparos</span>
             <span className="text-base font-extrabold font-mono text-white">{logs.length} regs</span>
@@ -163,21 +163,21 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
           <button
             type="button"
             onClick={() => handleApplyPreset('cycle15')}
-            className="text-xs font-bold px-3 py-1 bg-[#1A1D24] hover:bg-[#252830] border border-[#2A2E39] text-[#A88B4B] rounded-lg transition-all"
+            className="text-xs font-bold px-3 py-1 bg-[#3A3D45] hover:bg-[#434750] border border-[#474C57] text-[#A88B4B] rounded-lg transition-all"
           >
             🔄 Ciclo 15 Dias
           </button>
           <button
             type="button"
             onClick={() => handleApplyPreset('all')}
-            className="text-xs font-bold px-3 py-1 bg-[#1A1D24] hover:bg-[#252830] border border-[#2A2E39] text-gray-300 rounded-lg transition-all"
+            className="text-xs font-bold px-3 py-1 bg-[#3A3D45] hover:bg-[#434750] border border-[#474C57] text-gray-300 rounded-lg transition-all"
           >
             🏁 Encerramento Geral
           </button>
           <button
             type="button"
             onClick={() => handleApplyPreset('safe')}
-            className="text-xs font-bold px-3 py-1 bg-[#1A1D24] hover:bg-[#252830] border border-[#2A2E39] text-emerald-400 rounded-lg transition-all"
+            className="text-xs font-bold px-3 py-1 bg-[#3A3D45] hover:bg-[#434750] border border-[#474C57] text-emerald-400 rounded-lg transition-all"
           >
             🛡️ Apenas Salvar (Sem Limpar)
           </button>
@@ -194,15 +194,15 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
               value={archiveName}
               onChange={(e) => setArchiveName(e.target.value)}
               placeholder="Ex: Campanha de Vendas - 15 Dias"
-              className="w-full bg-[#0A0C10] border border-[#2A2E39] rounded-xl px-4 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-[#A88B4B]"
+              className="w-full bg-[#2D2F35] border border-[#474C57] rounded-xl px-4 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-[#A88B4B]"
               required
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {/* O que Salvar / Arquivar */}
-            <div className="bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 space-y-2.5">
-              <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs uppercase tracking-wider border-b border-[#1F2229] pb-2">
+            <div className="bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 space-y-2.5">
+              <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs uppercase tracking-wider border-b border-[#3E424A] pb-2">
                 <Save className="w-4 h-4" />
                 <span>O que Deseja Salvar na Pasta?</span>
               </div>
@@ -213,7 +213,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                     type="checkbox"
                     checked={saveLogs}
                     onChange={(e) => setSaveLogs(e.target.checked)}
-                    className="w-4 h-4 rounded border-gray-700 bg-gray-900 text-[#A88B4B] focus:ring-[#A88B4B]"
+                    className="w-4 h-4 rounded border-gray-700 bg-[#383D4A] text-[#A88B4B] focus:ring-[#A88B4B]"
                   />
                   <span>Histórico de Disparos ({logs.length} registros)</span>
                 </label>
@@ -222,7 +222,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                     type="checkbox"
                     checked={saveCampaigns}
                     onChange={(e) => setSaveCampaigns(e.target.checked)}
-                    className="w-4 h-4 rounded border-gray-700 bg-gray-900 text-[#A88B4B] focus:ring-[#A88B4B]"
+                    className="w-4 h-4 rounded border-gray-700 bg-[#383D4A] text-[#A88B4B] focus:ring-[#A88B4B]"
                   />
                   <span>Campanhas / Agendamentos ({campaigns.length} itens)</span>
                 </label>
@@ -231,7 +231,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                     type="checkbox"
                     checked={saveContacts}
                     onChange={(e) => setSaveContacts(e.target.checked)}
-                    className="w-4 h-4 rounded border-gray-700 bg-gray-900 text-[#A88B4B] focus:ring-[#A88B4B]"
+                    className="w-4 h-4 rounded border-gray-700 bg-[#383D4A] text-[#A88B4B] focus:ring-[#A88B4B]"
                   />
                   <span>Contatos Cadastrados ({contacts.length} contatos)</span>
                 </label>
@@ -239,8 +239,8 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
             </div>
 
             {/* O que Zerar / Limpar */}
-            <div className="bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 space-y-2.5">
-              <div className="flex items-center space-x-2 text-rose-400 font-bold text-xs uppercase tracking-wider border-b border-[#1F2229] pb-2">
+            <div className="bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 space-y-2.5">
+              <div className="flex items-center space-x-2 text-rose-400 font-bold text-xs uppercase tracking-wider border-b border-[#3E424A] pb-2">
                 <Trash2 className="w-4 h-4" />
                 <span>O que Deseja Zerar da Tela Ativa?</span>
               </div>
@@ -251,7 +251,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                     type="checkbox"
                     checked={resetLogs}
                     onChange={(e) => setResetLogs(e.target.checked)}
-                    className="w-4 h-4 rounded border-gray-700 bg-gray-900 text-rose-500 focus:ring-rose-500"
+                    className="w-4 h-4 rounded border-gray-700 bg-[#383D4A] text-rose-500 focus:ring-rose-500"
                   />
                   <span className={resetLogs ? 'text-rose-300 font-bold' : 'text-gray-400'}>
                     Limpar Histórico Ativo (Próximo Ciclo)
@@ -262,7 +262,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                     type="checkbox"
                     checked={resetCampaigns}
                     onChange={(e) => setResetCampaigns(e.target.checked)}
-                    className="w-4 h-4 rounded border-gray-700 bg-gray-900 text-rose-500 focus:ring-rose-500"
+                    className="w-4 h-4 rounded border-gray-700 bg-[#383D4A] text-rose-500 focus:ring-rose-500"
                   />
                   <span className={resetCampaigns ? 'text-rose-300 font-bold' : 'text-gray-400'}>
                     Zerar Campanhas Concluídas
@@ -273,7 +273,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                     type="checkbox"
                     checked={resetContacts}
                     onChange={(e) => setResetContacts(e.target.checked)}
-                    className="w-4 h-4 rounded border-gray-700 bg-gray-900 text-rose-500 focus:ring-rose-500"
+                    className="w-4 h-4 rounded border-gray-700 bg-[#383D4A] text-rose-500 focus:ring-rose-500"
                   />
                   <span className={resetContacts ? 'text-rose-300 font-bold' : 'text-gray-400'}>
                     Zerar Lista de Contatos
@@ -293,12 +293,12 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ex: Ciclo concluído com 98% de entrega, turma 1 finalizada com sucesso."
-              className="w-full bg-[#0A0C10] border border-[#2A2E39] rounded-xl px-4 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
+              className="w-full bg-[#2D2F35] border border-[#474C57] rounded-xl px-4 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
             />
           </div>
 
           {/* Opções de Exportação */}
-          <div className="bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 space-y-2.5">
+          <div className="bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 space-y-2.5">
             <label className="block text-xs font-bold uppercase tracking-wider text-gray-300">
               Deseja Baixar Cópia Externa Imediata?
             </label>
@@ -309,7 +309,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                 className={`py-2 px-2.5 rounded-lg text-xs font-bold border transition-all flex items-center justify-center space-x-1.5 ${
                   exportChoice === 'pdf'
                     ? 'bg-[#A88B4B]/20 border-[#A88B4B] text-[#A88B4B] shadow-md'
-                    : 'bg-[#15181E] border-[#2A2E39] text-gray-400 hover:text-white'
+                    : 'bg-[#363940] border-[#474C57] text-gray-400 hover:text-white'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -321,7 +321,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                 className={`py-2 px-2.5 rounded-lg text-xs font-bold border transition-all flex items-center justify-center space-x-1.5 ${
                   exportChoice === 'csv'
                     ? 'bg-[#A88B4B]/20 border-[#A88B4B] text-[#A88B4B] shadow-md'
-                    : 'bg-[#15181E] border-[#2A2E39] text-gray-400 hover:text-white'
+                    : 'bg-[#363940] border-[#474C57] text-gray-400 hover:text-white'
                 }`}
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -333,7 +333,7 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                 className={`py-2 px-2.5 rounded-lg text-xs font-bold border transition-all flex items-center justify-center space-x-1.5 ${
                   exportChoice === 'json'
                     ? 'bg-[#A88B4B]/20 border-[#A88B4B] text-[#A88B4B] shadow-md'
-                    : 'bg-[#15181E] border-[#2A2E39] text-gray-400 hover:text-white'
+                    : 'bg-[#363940] border-[#474C57] text-gray-400 hover:text-white'
                 }`}
               >
                 <Database className="w-3.5 h-3.5" />
@@ -344,8 +344,8 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
                 onClick={() => setExportChoice('none')}
                 className={`py-2 px-2.5 rounded-lg text-xs font-bold border transition-all flex items-center justify-center space-x-1.5 ${
                   exportChoice === 'none'
-                    ? 'bg-gray-800 border-gray-600 text-white'
-                    : 'bg-[#15181E] border-[#2A2E39] text-gray-400 hover:text-white'
+                    ? 'bg-[#464B59] border-gray-600 text-white'
+                    : 'bg-[#363940] border-[#474C57] text-gray-400 hover:text-white'
                 }`}
               >
                 <span>Apenas Pasta</span>
@@ -362,11 +362,11 @@ export const SaveAndResetModal: React.FC<SaveAndResetModalProps> = ({
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-[#1F2229]">
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-[#3E424A]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#1F2229] hover:bg-gray-800 text-gray-300 transition-colors"
+              className="px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#3E424A] hover:bg-[#464B59] text-gray-300 transition-colors"
             >
               Cancelar
             </button>

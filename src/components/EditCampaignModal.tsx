@@ -599,13 +599,13 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
   const targetContacts = contacts.filter((c) => campaign.contactIds.includes(c.id));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-2 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2 sm:p-4">
       <div 
-        className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-[calc(100vw-1rem)] sm:max-w-2xl min-w-0 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden"
+        className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-[calc(100vw-1rem)] sm:max-w-2xl min-w-0 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#1F2229] bg-[#0A0C10] rounded-t-2xl flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-[#3E424A] bg-[#2D2F35] rounded-t-2xl flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
             <div className="p-2 sm:p-2.5 bg-[#A88B4B]/10 text-[#A88B4B] rounded-xl border border-[#A88B4B]/30">
               <Edit3 className="w-5 h-5" />
@@ -626,7 +626,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#15181E] transition-colors"
+            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#363940] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -636,7 +636,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
         <form onSubmit={handleSave} className="p-4 sm:p-6 space-y-5 overflow-y-auto overflow-x-hidden flex-1 relative custom-scrollbar rounded-b-2xl">
           {/* Related Parts Banner if multi-part campaign exists */}
           {relatedParts.length > 1 ? (
-            <div className="p-4 bg-[#0A0C10] border border-[#A88B4B]/40 rounded-xl space-y-3">
+            <div className="p-4 bg-[#2D2F35] border border-[#A88B4B]/40 rounded-xl space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#A88B4B] uppercase tracking-wider">
                   <Layers className="w-4 h-4 text-[#A88B4B]" />
@@ -672,7 +672,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
               </div>
 
               {/* Sync Toggle */}
-              <label className="flex items-center space-x-2.5 cursor-pointer text-xs text-gray-200 select-none bg-[#15181E] p-2.5 rounded-lg border border-[#1F2229]">
+              <label className="flex items-center space-x-2.5 cursor-pointer text-xs text-gray-200 select-none bg-[#363940] p-2.5 rounded-lg border border-[#3E424A]">
                 <input
                   type="checkbox"
                   checked={applyToAllParts}
@@ -696,7 +696,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                         className={`p-2 rounded-lg border text-xs flex flex-col justify-between gap-1 ${
                           isCurrent 
                             ? 'bg-[#A88B4B]/10 border-[#A88B4B]/50 text-white' 
-                            : 'bg-[#15181E] border-[#1F2229] text-gray-300'
+                            : 'bg-[#363940] border-[#3E424A] text-gray-300'
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -719,7 +719,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                               setPartScheduleMap((prev) => ({ ...prev, [part.id]: val }));
                               if (isCurrent) setScheduledAtLocal(val);
                             }}
-                            className="w-full sm:w-3/5 bg-[#0A0C10] border border-[#1F2229] rounded px-1.5 py-1 text-white text-[11px] font-mono focus:outline-none focus:border-[#A88B4B]"
+                            className="w-full sm:w-3/5 bg-[#2D2F35] border border-[#3E424A] rounded px-1.5 py-1 text-white text-[11px] font-mono focus:outline-none focus:border-[#A88B4B]"
                           />
                           <TimeSelect
                             value={(partScheduleMap[part.id] || toDatetimeLocal(part.scheduledAt)).split('T')[1] || '09:00'}
@@ -750,7 +750,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#A88B4B] transition-colors"
+              className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#A88B4B] transition-colors"
               placeholder="Ex: Oferta Exclusiva de Sexta"
               required
             />
@@ -782,7 +782,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                       }
                     }
                   }}
-                  className="w-full sm:w-3/5 bg-[#0A0C10] border border-[#1F2229] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#A88B4B] transition-colors font-mono"
+                  className="w-full sm:w-3/5 bg-[#2D2F35] border border-[#3E424A] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#A88B4B] transition-colors font-mono"
                   required
                 />
                 <TimeSelect
@@ -848,7 +848,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
           {/* Message Topic & Content Selection */}
           <div className="space-y-3">
             {/* Tópico de Mensagem Dropdown/Selector */}
-            <div className="bg-[#0A0C10] border border-[#1F2229] p-3.5 rounded-xl space-y-2.5">
+            <div className="bg-[#2D2F35] border border-[#3E424A] p-3.5 rounded-xl space-y-2.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <label className="text-xs font-bold text-white uppercase tracking-wider flex items-center space-x-1.5">
                   <BookOpen className="w-4 h-4 text-[#A88B4B]" />
@@ -866,7 +866,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
 
               {/* Grouping Mode Controls & Quick Search */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-0.5">
-                <div className="flex flex-wrap items-center gap-1 text-[10px] bg-[#15181E] p-1 rounded-lg border border-[#1F2229]">
+                <div className="flex flex-wrap items-center gap-1 text-[10px] bg-[#363940] p-1 rounded-lg border border-[#3E424A]">
                   <button
                     type="button"
                     onClick={() => setDropdownGroupingMode('family')}
@@ -919,13 +919,13 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
 
                 {/* Quick Search */}
                 <div className="relative flex-1 min-w-[140px] max-w-full sm:max-w-[200px]">
-                  <Search className="w-3 h-3 text-gray-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3 h-3 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={selectFilterQuery}
                     onChange={(e) => setSelectFilterQuery(e.target.value)}
                     placeholder="Filtrar tópicos..."
-                    className="w-full bg-[#15181E] border border-[#1F2229] rounded-lg pl-7 pr-6 py-1 text-[11px] text-white placeholder-gray-500 focus:outline-none focus:border-[#A88B4B]"
+                    className="w-full bg-[#363940] border border-[#3E424A] rounded-lg pl-7 pr-6 py-1 text-[11px] text-white placeholder-gray-400 focus:outline-none focus:border-[#A88B4B]"
                   />
                   {selectFilterQuery && (
                     <button
@@ -960,7 +960,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                       }
                     }
                   }}
-                  className="w-full bg-[#15181E] border border-[#1F2229] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#A88B4B] transition-colors"
+                  className="w-full bg-[#363940] border border-[#3E424A] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#A88B4B] transition-colors"
                 >
                   <option value="">✏️ [Texto Livre / Mantido Personalizado]</option>
 
@@ -1140,25 +1140,25 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                   <span>Texto da Mensagem</span>
                 </label>
                 <div className="flex flex-wrap items-center gap-1 text-[11px]">
-                  <span className="text-gray-500 mr-1">Variáveis:</span>
+                  <span className="text-gray-400 mr-1">Variáveis:</span>
                   <button
                     type="button"
                     onClick={() => handleInsertVariable('nome')}
-                    className="bg-[#0A0C10] hover:bg-[#A88B4B]/20 text-[#A88B4B] px-1.5 py-0.5 rounded border border-[#1F2229] transition-colors font-mono"
+                    className="bg-[#2D2F35] hover:bg-[#A88B4B]/20 text-[#A88B4B] px-1.5 py-0.5 rounded border border-[#3E424A] transition-colors font-mono"
                   >
                     {'{nome}'}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertVariable('primeiro_nome')}
-                    className="bg-[#0A0C10] hover:bg-[#A88B4B]/20 text-[#A88B4B] px-1.5 py-0.5 rounded border border-[#1F2229] transition-colors font-mono"
+                    className="bg-[#2D2F35] hover:bg-[#A88B4B]/20 text-[#A88B4B] px-1.5 py-0.5 rounded border border-[#3E424A] transition-colors font-mono"
                   >
                     {'{primeiro_nome}'}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertVariable('telefone')}
-                    className="bg-[#0A0C10] hover:bg-[#A88B4B]/20 text-[#A88B4B] px-1.5 py-0.5 rounded border border-[#1F2229] transition-colors font-mono"
+                    className="bg-[#2D2F35] hover:bg-[#A88B4B]/20 text-[#A88B4B] px-1.5 py-0.5 rounded border border-[#3E424A] transition-colors font-mono"
                   >
                     {'{telefone}'}
                   </button>
@@ -1168,7 +1168,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                 value={templateContent}
                 onChange={(e) => setTemplateContent(e.target.value)}
                 rows={4}
-                className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-[#A88B4B] transition-colors leading-relaxed"
+                className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-[#A88B4B] transition-colors leading-relaxed"
                 placeholder="Digite o texto da mensagem que será enviada aos contatos..."
                 required
               />
@@ -1176,7 +1176,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
           </div>
 
           {/* Card Selection */}
-          <div className="bg-[#0A0C10] border border-[#1F2229] p-4 rounded-xl space-y-3">
+          <div className="bg-[#2D2F35] border border-[#3E424A] p-4 rounded-xl space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center space-x-2">
                 <Sparkles className="w-4 h-4 text-[#A88B4B]" />
@@ -1207,7 +1207,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                     setSelectedCardIds([val]);
                   }
                 }}
-                className="w-full bg-[#15181E] border border-[#1F2229] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#A88B4B] transition-colors"
+                className="w-full bg-[#363940] border border-[#3E424A] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#A88B4B] transition-colors"
               >
                 <option value="">🚫 Sem Card (Enviar apenas Texto)</option>
                 {savedCards.map((c) => (
@@ -1226,18 +1226,18 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
             {selectedCardIds.length === 0 ? (
               <div 
                 onClick={() => setShowCardPickerModal(true)}
-                className="border-2 border-dashed border-[#1F2229] hover:border-[#A88B4B]/50 p-3 rounded-lg text-center cursor-pointer transition-all bg-[#15181E]/50"
+                className="border-2 border-dashed border-[#3E424A] hover:border-[#A88B4B]/50 p-3 rounded-lg text-center cursor-pointer transition-all bg-[#363940]/50"
               >
                 <p className="text-xs text-gray-400 font-medium">Nenhum card selecionado. Clique aqui para anexar uma foto.</p>
               </div>
             ) : selectedCardIds.length === 1 ? (
-              <div className="flex items-center justify-between bg-[#15181E] p-2.5 rounded-lg border border-[#A88B4B]/40 gap-2">
+              <div className="flex items-center justify-between bg-[#363940] p-2.5 rounded-lg border border-[#A88B4B]/40 gap-2">
                 {(() => {
                   const c = savedCards.find(card => card.id === selectedCardIds[0]);
                   if (!c) return <span className="text-xs text-gray-400">Card ID: {selectedCardIds[0]}</span>;
                   return (
                     <div className="flex items-center space-x-3 min-w-0 flex-1">
-                      <img src={c.imageUrl} alt={c.title} className="w-12 h-12 object-cover rounded-lg border border-[#1F2229] shrink-0" />
+                      <img src={c.imageUrl} alt={c.title} className="w-12 h-12 object-cover rounded-lg border border-[#3E424A] shrink-0" />
                       <div className="text-xs min-w-0 flex-1">
                         <p className="font-bold text-white truncate">📸 {c.title}</p>
                         <p className="text-[10px] text-[#A88B4B] truncate">Categoria: {c.category || 'Geral'}</p>
@@ -1263,7 +1263,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="flex items-center justify-between bg-[#15181E] p-3 rounded-lg border border-[#A88B4B]">
+              <div className="flex items-center justify-between bg-[#363940] p-3 rounded-lg border border-[#A88B4B]">
                 <div className="flex items-center space-x-2 text-xs">
                   <span className="text-[#A88B4B] font-bold">🎲 Modo Envio Aleatório:</span>
                   <span className="text-white font-bold">{selectedCardIds.length} cards selecionados</span>
@@ -1280,7 +1280,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
           </div>
 
           {/* Contacts Summary */}
-          <div className="p-4 bg-[#0A0C10] border border-[#1F2229] rounded-xl flex items-center justify-between text-xs text-gray-400">
+          <div className="p-4 bg-[#2D2F35] border border-[#3E424A] rounded-xl flex items-center justify-between text-xs text-gray-400">
             <div className="flex items-center space-x-2">
               <Users className="w-4 h-4 text-[#A88B4B]" />
               <span>Contatos Selecionados: <strong className="text-white">{campaign.contactIds.length} destinatários</strong></span>
@@ -1309,7 +1309,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowDeleteConfirm(false)}
-                  className="px-3 py-1.5 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 rounded-lg border border-[#2A2D35] font-semibold transition-colors"
+                  className="px-3 py-1.5 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 rounded-lg border border-[#474B54] font-semibold transition-colors"
                 >
                   Cancelar
                 </button>
@@ -1326,7 +1326,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
           )}
 
           {/* Actions Footer */}
-          <div className="pt-4 border-t border-[#1F2229] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[#3E424A] flex flex-col sm:flex-row items-center justify-between gap-3">
             {!showDeleteConfirm ? (
               <div className="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
                 <button
@@ -1363,7 +1363,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2.5 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 border border-[#1F2229] rounded-xl text-xs font-semibold transition-colors"
+                className="px-5 py-2.5 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 border border-[#3E424A] rounded-xl text-xs font-semibold transition-colors"
               >
                 Fechar
               </button>
@@ -1381,9 +1381,9 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
 
       {/* Card Picker Modal */}
       {showCardPickerModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fadeIn">
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="p-5 border-b border-[#1F2229] bg-[#0A0C10] flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 animate-fadeIn">
+          <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="p-5 border-b border-[#3E424A] bg-[#2D2F35] flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="p-2.5 bg-[#A88B4B]/10 text-[#A88B4B] rounded-xl border border-[#A88B4B]/30">
                   <Sparkles className="w-5 h-5" />
@@ -1395,18 +1395,18 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
               </div>
               <button 
                 onClick={() => setShowCardPickerModal(false)}
-                className="p-2 text-gray-400 hover:text-white hover:bg-[#1A1D23] rounded-lg transition-colors"
+                className="p-2 text-gray-400 hover:text-white hover:bg-[#3A3D45] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-4 bg-[#0A0C10]/60 border-b border-[#1F2229] flex items-center justify-between flex-wrap gap-3">
+            <div className="p-4 bg-[#2D2F35]/60 border-b border-[#3E424A] flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center space-x-2">
                 <button
                   type="button"
                   onClick={handleSelectAllCards}
-                  className="bg-[#1A1D23] hover:bg-[#A88B4B]/20 text-[#A88B4B] px-3.5 py-1.5 rounded text-xs font-bold border border-[#2A2D35] transition-all"
+                  className="bg-[#3A3D45] hover:bg-[#A88B4B]/20 text-[#A88B4B] px-3.5 py-1.5 rounded text-xs font-bold border border-[#474B54] transition-all"
                 >
                   Selecionar Todos ({savedCards.length})
                 </button>
@@ -1433,7 +1433,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
 
             <div className="p-6 overflow-y-auto space-y-4 flex-1">
               {savedCards.length === 0 ? (
-                <div className="text-center py-12 text-gray-500">
+                <div className="text-center py-12 text-gray-400">
                   <p className="text-sm">Nenhum card cadastrado no álbum.</p>
                   <p className="text-xs mt-1">Cadastre seus cards na aba "Álbum de Cards" para utilizá-los aqui.</p>
                 </div>
@@ -1444,14 +1444,14 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                     className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col items-center justify-center text-center h-44 ${
                       selectedCardIds.length === 0 
                         ? 'bg-[#A88B4B]/20 border-[#A88B4B] ring-2 ring-[#A88B4B] text-white shadow-lg' 
-                        : 'bg-[#0A0C10] border-[#1F2229] hover:border-gray-700 text-gray-400'
+                        : 'bg-[#2D2F35] border-[#3E424A] hover:border-gray-700 text-gray-400'
                     }`}
                   >
-                    <div className="w-12 h-12 rounded-full bg-[#15181E] flex items-center justify-center mb-2 text-xl">
+                    <div className="w-12 h-12 rounded-full bg-[#363940] flex items-center justify-center mb-2 text-xl">
                       🚫
                     </div>
                     <span className="text-xs font-bold uppercase tracking-wider">Sem Card</span>
-                    <span className="text-[10px] text-gray-500 mt-1">Enviar apenas texto</span>
+                    <span className="text-[10px] text-gray-400 mt-1">Enviar apenas texto</span>
                   </div>
 
                   {savedCards.map((card) => {
@@ -1465,7 +1465,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                         className={`rounded-xl border cursor-pointer transition-all overflow-hidden flex flex-col group relative ${
                           isSelected
                             ? 'bg-[#A88B4B]/20 border-[#A88B4B] ring-2 ring-[#A88B4B] shadow-lg'
-                            : 'bg-[#0A0C10] border-[#1F2229] hover:border-[#A88B4B]/50'
+                            : 'bg-[#2D2F35] border-[#3E424A] hover:border-[#A88B4B]/50'
                         }`}
                       >
                         <div className="h-32 w-full overflow-hidden bg-black/40 relative">
@@ -1480,19 +1480,19 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                               <span>{selectedCardIds.length > 1 ? `#${selectedIndex + 1}` : 'SELECIONADO'}</span>
                             </div>
                           ) : (
-                            <div className="absolute top-2 right-2 bg-[#0A0C10]/80 text-gray-400 text-[10px] font-bold px-2 py-0.5 rounded border border-gray-700 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="absolute top-2 right-2 bg-[#2D2F35]/80 text-gray-400 text-[10px] font-bold px-2 py-0.5 rounded border border-gray-700 opacity-0 group-hover:opacity-100 transition-opacity">
                               Clique para Selecionar
                             </div>
                           )}
                         </div>
-                        <div className="p-3 flex-1 flex flex-col justify-between bg-[#15181E]">
+                        <div className="p-3 flex-1 flex flex-col justify-between bg-[#363940]">
                           <div>
                             <span className="text-[9px] font-bold text-[#A88B4B] uppercase tracking-widest block mb-0.5">
                               {card.category || 'Geral'}
                             </span>
                             <h4 className="font-serif italic text-xs text-white line-clamp-1">{card.title}</h4>
                           </div>
-                          <div className="mt-2 flex items-center justify-end pt-2 border-t border-[#1F2229]">
+                          <div className="mt-2 flex items-center justify-end pt-2 border-t border-[#3E424A]">
                             <button
                               type="button"
                               onClick={(e) => {
@@ -1500,7 +1500,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                                 setPreviewZoom(1);
                                 setPreviewModalCard(card);
                               }}
-                              className="text-[10px] bg-[#0A0C10] hover:bg-amber-950/70 border border-[#1F2229] hover:border-amber-500 text-amber-400 px-2 py-1 rounded flex items-center space-x-1 transition-all"
+                              className="text-[10px] bg-[#2D2F35] hover:bg-amber-950/70 border border-[#3E424A] hover:border-amber-500 text-amber-400 px-2 py-1 rounded flex items-center space-x-1 transition-all"
                               title="Usar Lupa (Ver por Inteiro)"
                             >
                               <Search className="w-3 h-3" />
@@ -1515,7 +1515,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
               )}
             </div>
 
-            <div className="p-4 bg-[#0A0C10] border-t border-[#1F2229] flex items-center justify-between">
+            <div className="p-4 bg-[#2D2F35] border-t border-[#3E424A] flex items-center justify-between">
               <span className="text-xs text-gray-400 font-medium">
                 {selectedCardIds.length === 0
                   ? 'Nenhum card selecionado (disparo apenas texto)'
@@ -1537,9 +1537,9 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
 
       {/* Preview Modal (Lupa) */}
       {previewModalCard && (
-        <div className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setPreviewModalCard(null)}>
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl flex flex-col max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1F2229] pb-3 shrink-0 relative z-10 bg-[#15181E] gap-3">
+        <div className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setPreviewModalCard(null)}>
+          <div className="bg-[#363940] border border-[#474B54] rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl flex flex-col max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#3E424A] pb-3 shrink-0 relative z-10 bg-[#363940] gap-3">
               <div className="flex items-center space-x-2 w-full sm:w-auto overflow-hidden">
                 <Search className="w-5 h-5 text-[#A88B4B] shrink-0" />
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider truncate">
@@ -1547,11 +1547,11 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                 </h3>
               </div>
               <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-2">
-                <div className="flex items-center bg-[#0A0C10] border border-[#1F2229] rounded p-1 space-x-1">
+                <div className="flex items-center bg-[#2D2F35] border border-[#3E424A] rounded p-1 space-x-1">
                   <button
                     type="button"
                     onClick={() => setPreviewZoom(Math.max(0.5, previewZoom - 0.25))}
-                    className="p-1 text-gray-300 hover:text-white hover:bg-[#15181E] rounded"
+                    className="p-1 text-gray-300 hover:text-white hover:bg-[#363940] rounded"
                     title="Diminuir Zoom"
                   >
                     <ZoomOut className="w-4 h-4" />
@@ -1562,7 +1562,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPreviewZoom(Math.min(3, previewZoom + 0.25))}
-                    className="p-1 text-gray-300 hover:text-white hover:bg-[#15181E] rounded"
+                    className="p-1 text-gray-300 hover:text-white hover:bg-[#363940] rounded"
                     title="Aumentar Zoom (Lupa)"
                   >
                     <ZoomIn className="w-4 h-4" />
@@ -1570,7 +1570,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPreviewZoom(1)}
-                    className="text-[10px] text-gray-400 hover:text-white px-2 py-0.5 border-l border-[#1F2229]"
+                    className="text-[10px] text-gray-400 hover:text-white px-2 py-0.5 border-l border-[#3E424A]"
                   >
                     Reset
                   </button>
@@ -1579,14 +1579,14 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPreviewModalCard(null)}
-                  className="text-gray-400 hover:text-white p-1 bg-[#0A0C10] rounded border border-[#1F2229]"
+                  className="text-gray-400 hover:text-white p-1 bg-[#2D2F35] rounded border border-[#3E424A]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
-            <div className="bg-[#0A0C10] p-4 rounded-xl flex items-center justify-center overflow-auto flex-1 min-h-[400px] relative">
+            <div className="bg-[#2D2F35] p-4 rounded-xl flex items-center justify-center overflow-auto flex-1 min-h-[400px] relative">
               <img
                 src={previewModalCard.imageUrl}
                 alt={previewModalCard.title}
@@ -1596,7 +1596,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 shrink-0 border-t border-[#1F2229] relative z-10 bg-[#15181E] gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 shrink-0 border-t border-[#3E424A] relative z-10 bg-[#363940] gap-3">
               <span className="text-[11px] text-gray-400 text-center sm:text-left leading-tight">
                 💡 Dica: Clique na imagem para zoom.
               </span>
@@ -1616,9 +1616,9 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
       )}
       {/* Topic Picker Modal */}
       {showTopicPickerModal && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 animate-fadeIn">
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#1F2229] bg-[#0A0C10] flex items-center justify-between">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fadeIn">
+          <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-[#3E424A] bg-[#2D2F35] flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="p-2.5 bg-[#A88B4B]/10 text-[#A88B4B] rounded-xl border border-[#A88B4B]/30">
                   <BookOpen className="w-5 h-5" />
@@ -1631,14 +1631,14 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
               <button 
                 type="button"
                 onClick={() => setShowTopicPickerModal(false)}
-                className="p-2 text-gray-400 hover:text-white hover:bg-[#1A1D23] rounded-lg transition-colors"
+                className="p-2 text-gray-400 hover:text-white hover:bg-[#3A3D45] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Filters & Search */}
-            <div className="p-4 bg-[#0A0C10]/60 border-b border-[#1F2229] flex flex-col sm:flex-row items-center gap-3">
+            <div className="p-4 bg-[#2D2F35]/60 border-b border-[#3E424A] flex flex-col sm:flex-row items-center gap-3">
               <div className="relative flex-1 w-full">
                 <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -1646,7 +1646,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                   value={topicSearchQuery}
                   onChange={(e) => setTopicSearchQuery(e.target.value)}
                   placeholder="Pesquisar tópico por título ou conteúdo..."
-                  className="w-full bg-[#15181E] border border-[#262629] rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#363940] border border-[#44454A] rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-[#A88B4B]"
                 />
               </div>
 
@@ -1654,7 +1654,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
               <select
                 value={topicCategoryFilter}
                 onChange={(e) => setTopicCategoryFilter(e.target.value)}
-                className="w-full sm:w-auto bg-[#15181E] border border-[#262629] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                className="w-full sm:w-auto bg-[#363940] border border-[#44454A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
               >
                 <option value="all">Todas as Categorias</option>
                 {familyGroupedTopics.map(([family, topicList]) => (
@@ -1707,7 +1707,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                       className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col gap-2 ${
                         isSelected
                           ? 'bg-[#A88B4B]/15 border-[#A88B4B] ring-1 ring-[#A88B4B]'
-                          : 'bg-[#0A0C10] border-[#1F2229] hover:border-[#A88B4B]/50'
+                          : 'bg-[#2D2F35] border-[#3E424A] hover:border-[#A88B4B]/50'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -1723,7 +1723,7 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-gray-300 whitespace-pre-wrap leading-relaxed line-clamp-3 bg-[#15181E] p-2.5 rounded-lg border border-[#1F2229]">
+                      <p className="text-xs text-gray-300 whitespace-pre-wrap leading-relaxed line-clamp-3 bg-[#363940] p-2.5 rounded-lg border border-[#3E424A]">
                         {tmpl.content}
                       </p>
                       <div className="flex items-center justify-end">
@@ -1736,11 +1736,11 @@ export const EditCampaignModal: React.FC<EditCampaignModalProps> = ({
                 })}
             </div>
 
-            <div className="p-4 bg-[#0A0C10] border-t border-[#1F2229] flex justify-end">
+            <div className="p-4 bg-[#2D2F35] border-t border-[#3E424A] flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowTopicPickerModal(false)}
-                className="bg-[#15181E] hover:bg-[#1A1D23] text-gray-300 border border-[#262629] px-5 py-2 rounded-xl text-xs font-semibold"
+                className="bg-[#363940] hover:bg-[#3A3D45] text-gray-300 border border-[#44454A] px-5 py-2 rounded-xl text-xs font-semibold"
               >
                 Fechar
               </button>

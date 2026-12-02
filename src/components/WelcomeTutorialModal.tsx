@@ -93,12 +93,12 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
   ] as const;
 
   return (
-    <div className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
       <div 
-        className="bg-[#0F1115] w-full max-w-3xl rounded-2xl border border-[#2A2D35] shadow-2xl flex flex-col overflow-hidden max-h-[92vh] animate-in fade-in zoom-in-95 duration-200 my-auto"
+        className="bg-[#313339] w-full max-w-3xl rounded-2xl border border-[#474B54] shadow-2xl flex flex-col overflow-hidden max-h-[92vh] animate-in fade-in zoom-in-95 duration-200 my-auto"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[#1F2229] bg-[#0A0C10] shrink-0">
+        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[#3E424A] bg-[#2D2F35] shrink-0">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#8C6D23] flex items-center justify-center text-black shadow-lg shadow-[#D4AF37]/20">
               <BookOpen className="w-5 h-5 stroke-[2.5]" />
@@ -123,7 +123,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsEditingName(true)}
-                className="hidden sm:flex items-center space-x-1.5 bg-[#15181E] hover:bg-[#1F2229] border border-[#2A2D35] px-2.5 py-1.5 rounded-lg text-xs text-gray-300 hover:text-white transition-all cursor-pointer"
+                className="hidden sm:flex items-center space-x-1.5 bg-[#363940] hover:bg-[#3E424A] border border-[#474B54] px-2.5 py-1.5 rounded-lg text-xs text-gray-300 hover:text-white transition-all cursor-pointer"
                 title="Alterar seu nome ou nome da empresa"
               >
                 <User className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -134,7 +134,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
             )}
             <button
               onClick={handleFinishOrClose}
-              className="p-2 text-gray-400 hover:text-white bg-[#15181E] hover:bg-[#1F2229] rounded-xl transition-all border border-[#1F2229] cursor-pointer"
+              className="p-2 text-gray-400 hover:text-white bg-[#363940] hover:bg-[#3E424A] rounded-xl transition-all border border-[#3E424A] cursor-pointer"
               title="Fechar guia"
             >
               <X className="w-5 h-5" />
@@ -144,7 +144,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
 
         {/* Tab Navigation Bar (only visible when not configuring name) */}
         {!isConfiguringName && !isEditingName && (
-          <div className="bg-[#12141A] border-b border-[#1F2229] px-2 sm:px-4 flex space-x-1 overflow-x-auto no-scrollbar py-2 shrink-0">
+          <div className="bg-[#33363D] border-b border-[#3E424A] px-2 sm:px-4 flex space-x-1 overflow-x-auto no-scrollbar py-2 shrink-0">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -155,7 +155,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     isActive
                       ? 'bg-[#A88B4B] text-black shadow-md shadow-[#A88B4B]/20 font-bold'
-                      : 'text-gray-400 hover:text-gray-200 hover:bg-[#1A1D24]'
+                      : 'text-gray-400 hover:text-gray-200 hover:bg-[#3A3D45]'
                   }`}
                 >
                   <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-black' : 'text-gray-400'}`} />
@@ -184,7 +184,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
               </p>
             </div>
 
-            <div className="bg-[#14171E] border border-[#232732] rounded-2xl p-5 space-y-3 text-left shadow-lg">
+            <div className="bg-[#353840] border border-[#424651] rounded-2xl p-5 space-y-3 text-left shadow-lg">
               <label className="block text-xs font-bold text-gray-200">
                 Seu Nome / Nome da Empresa ou Mentoria
               </label>
@@ -202,7 +202,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                     }
                   }}
                   placeholder="Ex: Cláudio ou Minha Empresa"
-                  className="w-full bg-[#0A0C10] border border-[#303644] focus:border-[#D4AF37] rounded-xl px-4 py-3 text-sm text-white font-semibold focus:outline-none transition-all shadow-inner"
+                  className="w-full bg-[#2D2F35] border border-[#4C5260] focus:border-[#D4AF37] rounded-xl px-4 py-3 text-sm text-white font-semibold focus:outline-none transition-all shadow-inner"
                 />
               </div>
               <p className="text-[11px] text-gray-400 leading-relaxed">
@@ -224,7 +224,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditingName(false)}
-                  className="w-full sm:w-auto bg-[#1A1D24] hover:bg-[#252932] text-gray-300 font-semibold py-3 px-6 rounded-xl text-xs transition-all border border-[#2A2D35] cursor-pointer"
+                  className="w-full sm:w-auto bg-[#3A3D45] hover:bg-[#434851] text-gray-300 font-semibold py-3 px-6 rounded-xl text-xs transition-all border border-[#474B54] cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -247,7 +247,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                   <div className="flex items-center space-x-2 text-[#D4AF37] font-bold text-xs">
                     <span className="w-6 h-6 rounded-full bg-[#A88B4B]/20 flex items-center justify-center font-mono">1</span>
                     <span>Importar Contatos</span>
@@ -257,7 +257,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                   <div className="flex items-center space-x-2 text-purple-400 font-bold text-xs">
                     <span className="w-6 h-6 rounded-full bg-purple-500/20 flex items-center justify-center font-mono">2</span>
                     <span>Criar Mensagens & IA</span>
@@ -267,7 +267,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                   <div className="flex items-center space-x-2 text-blue-400 font-bold text-xs">
                     <span className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center font-mono">3</span>
                     <span>Agendar Campanhas</span>
@@ -277,7 +277,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                   <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs">
                     <span className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center font-mono">4</span>
                     <span>Disparo Assistido</span>
@@ -288,7 +288,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                 </div>
               </div>
 
-              <div className="bg-[#0A0C10] border-l-4 border-amber-500 p-3.5 rounded-r-xl text-xs text-gray-300">
+              <div className="bg-[#2D2F35] border-l-4 border-amber-500 p-3.5 rounded-r-xl text-xs text-gray-300">
                 <span className="font-bold text-amber-400">💡 Por que esse modelo é o melhor?</span> Porque o WhatsApp reconhece que as ações partem do seu próprio dispositivo, garantindo <strong>taxa de entrega de 100%</strong> e sem risco de banimento por API pirata.
               </div>
             </div>
@@ -303,7 +303,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
               </h3>
 
               <div className="space-y-3">
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                   <h4 className="text-white font-bold text-xs">📋 Como importar seus contatos:</h4>
                   <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-xs">
                     <li>
@@ -318,7 +318,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   </ul>
                 </div>
 
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                   <h4 className="text-white font-bold text-xs">🏷️ Organização por Grupos e Segmentos:</h4>
                   <p className="text-gray-400 text-xs">
                     Agrupe seus clientes por tags como <em>"Compradores VIP"</em>, <em>"Novos Leads"</em> ou <em>"Orçamentos Pendentes"</em>. Ao agendar uma campanha, você pode disparar para um grupo inteiro com apenas um clique.
@@ -342,7 +342,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
               </div>
 
               <div className="space-y-3">
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                   <h4 className="text-white font-bold text-xs">🤖 Como usar o Gerador de Variações:</h4>
                   <ol className="list-decimal list-inside space-y-2 text-gray-400 text-xs">
                     <li>Vá na aba <strong>Mensagens</strong> e clique em <strong>Criar com IA</strong> ou <strong>Gerar Tópico</strong>.</li>
@@ -352,7 +352,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   </ol>
                 </div>
 
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                   <h4 className="text-white font-bold text-xs">🖼️ Cards e Encartes Visuais:</h4>
                   <p className="text-gray-400 text-xs">
                     Na aba <strong>Cards</strong>, cadastre fotos de produtos, banners de eventos ou encartes. No momento do disparo, você pode enviar o texto acompanhado da imagem perfeita.
@@ -370,12 +370,12 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                 <span>Estratégia de Agendamento Inteligente</span>
               </h3>
 
-              <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-3">
+              <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-3">
                 <h4 className="text-white font-bold text-xs">⏱️ Distribuição em Lotes e Intervalos:</h4>
                 <p className="text-gray-400 text-xs">
                   Para uma campanha com 60 clientes, nunca dispare tudo em 1 minuto. Utilize a divisão de horários:
                 </p>
-                <div className="bg-[#0A0C10] p-3 rounded-lg border border-[#1F2229] space-y-1.5 font-mono text-[11px] text-gray-300">
+                <div className="bg-[#2D2F35] p-3 rounded-lg border border-[#3E424A] space-y-1.5 font-mono text-[11px] text-gray-300">
                   <p className="text-[#D4AF37] font-bold">Exemplo recomendado:</p>
                   <p>• Lote 1: 20 contatos às 10:00 (Intervalo de 20s entre mensagens)</p>
                   <p>• Lote 2: 20 contatos às 14:00 (Intervalo de 20s entre mensagens)</p>
@@ -386,7 +386,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl space-y-2">
+              <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl space-y-2">
                 <h4 className="text-white font-bold text-xs">📱 Modo de Disparo (Desktop vs Web):</h4>
                 <p className="text-gray-400 text-xs">
                   Na tela de configurações (engrenagem), escolha entre abrir o <strong>WhatsApp Desktop</strong> (aplicativo instalado no computador) ou <strong>WhatsApp Web</strong> no navegador. Ambos funcionam perfeitamente.
@@ -409,7 +409,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="bg-[#15181E] border border-[#1F2229] p-3.5 rounded-xl space-y-1.5">
+                <div className="bg-[#363940] border border-[#3E424A] p-3.5 rounded-xl space-y-1.5">
                   <div className="flex items-center space-x-2 text-amber-400 font-bold text-xs">
                     <Clock className="w-4 h-4" />
                     <span>1. Horário Comercial Protegido</span>
@@ -419,7 +419,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#15181E] border border-[#1F2229] p-3.5 rounded-xl space-y-1.5">
+                <div className="bg-[#363940] border border-[#3E424A] p-3.5 rounded-xl space-y-1.5">
                   <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>2. Anti-Duplicidade</span>
@@ -429,7 +429,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#15181E] border border-[#1F2229] p-3.5 rounded-xl space-y-1.5">
+                <div className="bg-[#363940] border border-[#3E424A] p-3.5 rounded-xl space-y-1.5">
                   <div className="flex items-center space-x-2 text-blue-400 font-bold text-xs">
                     <Smartphone className="w-4 h-4" />
                     <span>3. Alternância de Chips</span>
@@ -439,7 +439,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#15181E] border border-[#1F2229] p-3.5 rounded-xl space-y-1.5">
+                <div className="bg-[#363940] border border-[#3E424A] p-3.5 rounded-xl space-y-1.5">
                   <div className="flex items-center space-x-2 text-purple-400 font-bold text-xs">
                     <Zap className="w-4 h-4" />
                     <span>4. Intervalo Mínimo</span>
@@ -495,16 +495,16 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                 ].map((item) => (
                   <div 
                     key={item.variable}
-                    className="bg-[#15181E] border border-[#1F2229] p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    className="bg-[#363940] border border-[#3E424A] p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
-                        <span className="font-mono font-bold text-amber-300 bg-[#0A0C10] px-2 py-0.5 rounded border border-[#A88B4B]/30 text-xs">
+                        <span className="font-mono font-bold text-amber-300 bg-[#2D2F35] px-2 py-0.5 rounded border border-[#A88B4B]/30 text-xs">
                           {item.variable}
                         </span>
                         <span className="text-gray-300 text-xs font-semibold">{item.desc}</span>
                       </div>
-                      <p className="text-gray-500 font-mono text-[11px] italic">
+                      <p className="text-gray-400 font-mono text-[11px] italic">
                         Exemplo: "{item.example}"
                       </p>
                     </div>
@@ -512,7 +512,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
                     <button
                       type="button"
                       onClick={() => copyVariable(item.variable)}
-                      className="shrink-0 bg-[#1A1D24] hover:bg-[#252932] text-gray-200 hover:text-white px-3 py-1.5 rounded-lg border border-[#2A2D35] text-xs font-semibold flex items-center space-x-1.5 transition-all self-start sm:self-center cursor-pointer"
+                      className="shrink-0 bg-[#3A3D45] hover:bg-[#434851] text-gray-200 hover:text-white px-3 py-1.5 rounded-lg border border-[#474B54] text-xs font-semibold flex items-center space-x-1.5 transition-all self-start sm:self-center cursor-pointer"
                     >
                       {copiedVar === item.variable ? (
                         <>
@@ -536,7 +536,7 @@ export const WelcomeTutorialModal: React.FC<WelcomeTutorialModalProps> = ({
 
         {/* Footer Controls (only visible when not configuring name) */}
         {!isConfiguringName && !isEditingName && (
-          <div className="p-4 border-t border-[#1F2229] bg-[#0A0C10] flex flex-col sm:flex-row justify-between items-center gap-3 shrink-0">
+          <div className="p-4 border-t border-[#3E424A] bg-[#2D2F35] flex flex-col sm:flex-row justify-between items-center gap-3 shrink-0">
             <div className="flex items-center space-x-2 text-xs text-gray-400">
               <HelpCircle className="w-4 h-4 text-[#A88B4B]" />
               <span>Você pode reabrir este manual e gerenciar o nome a qualquer momento na <strong>Engrenagem</strong>.</span>

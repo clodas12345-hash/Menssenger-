@@ -112,7 +112,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
   return (
     <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#15181E] border border-[#1F2229] p-6 rounded-xl shadow-lg">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#363940] border border-[#3E424A] p-6 rounded-xl shadow-lg">
         <div className="flex items-center space-x-4">
           <div className="p-3 bg-[#A88B4B]/10 border border-[#A88B4B]/30 rounded-xl text-[#A88B4B]">
             <BarChart3 className="w-8 h-8" />
@@ -130,17 +130,17 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
         </div>
 
         <div className="flex items-center space-x-3">
-          <div className="flex items-center space-x-1.5 bg-[#0A0C10] border border-[#1F2229] p-1 rounded-lg">
+          <div className="flex items-center space-x-1.5 bg-[#2D2F35] border border-[#3E424A] p-1 rounded-lg">
             <Calendar className="w-4 h-4 text-[#A88B4B] ml-2" />
             <select
               value={timeRangeDays}
               onChange={(e) => setTimeRangeDays(Number(e.target.value))}
               className="bg-transparent text-gray-200 text-xs px-2 py-1.5 focus:outline-none font-medium"
             >
-              <option value={7} className="bg-[#15181E]">Últimos 7 dias</option>
-              <option value={30} className="bg-[#15181E]">Últimos 30 dias</option>
-              <option value={90} className="bg-[#15181E]">Últimos 90 dias</option>
-              <option value={365} className="bg-[#15181E]">Último ano</option>
+              <option value={7} className="bg-[#363940]">Últimos 7 dias</option>
+              <option value={30} className="bg-[#363940]">Últimos 30 dias</option>
+              <option value={90} className="bg-[#363940]">Últimos 90 dias</option>
+              <option value={365} className="bg-[#363940]">Último ano</option>
             </select>
           </div>
         </div>
@@ -148,7 +148,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
 
       {/* Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-[#15181E] border border-[#1F2229] p-5 rounded-xl shadow-md flex items-center justify-between">
+        <div className="bg-[#363940] border border-[#3E424A] p-5 rounded-xl shadow-md flex items-center justify-between">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Total Disparos ({timeRangeDays}d)</span>
             <div className="text-2xl font-bold text-white font-serif">{totalFiltered}</div>
@@ -162,7 +162,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
           </div>
         </div>
 
-        <div className="bg-[#15181E] border border-[#1F2229] p-5 rounded-xl shadow-md flex items-center justify-between">
+        <div className="bg-[#363940] border border-[#3E424A] p-5 rounded-xl shadow-md flex items-center justify-between">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Taxa de Sucesso Global</span>
             <div className="text-2xl font-bold text-emerald-400 font-serif">{globalSuccessRate}%</div>
@@ -178,8 +178,8 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
       </div>
 
       {/* Main Chart Section */}
-      <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-6 shadow-xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1F2229] pb-4">
+      <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-6 shadow-xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#3E424A] pb-4">
           <div>
             <h2 className="text-lg font-bold text-white tracking-wide flex items-center space-x-2">
               <BarChart3 className="w-5 h-5 text-[#A88B4B]" />
@@ -203,10 +203,10 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
 
         <div className="h-80 w-full pt-4">
           {chipAnalyticsData.length === 0 || chipAnalyticsData.every(c => c.total === 0) ? (
-            <div className="h-full flex flex-col items-center justify-center text-gray-500 space-y-2">
+            <div className="h-full flex flex-col items-center justify-center text-gray-400 space-y-2">
               <AlertTriangle className="w-8 h-8 text-amber-500/60" />
               <p className="text-sm font-medium">Nenhum registro de envio encontrado para o período selecionado.</p>
-              <p className="text-xs text-gray-600">Realize disparos utilizando seus chips para visualizar as estatísticas aqui.</p>
+              <p className="text-xs text-gray-400">Realize disparos utilizando seus chips para visualizar as estatísticas aqui.</p>
             </div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
@@ -248,8 +248,8 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
       </div>
 
       {/* Detailed Table per Entity */}
-      <div className="bg-[#15181E] border border-[#1F2229] rounded-xl overflow-hidden shadow-xl">
-        <div className="p-5 border-b border-[#1F2229] flex items-center justify-between">
+      <div className="bg-[#363940] border border-[#3E424A] rounded-xl overflow-hidden shadow-xl">
+        <div className="p-5 border-b border-[#3E424A] flex items-center justify-between">
           <h3 className="font-bold text-white text-sm tracking-wide uppercase flex items-center space-x-2">
             <TrendingUp className="w-4 h-4 text-[#A88B4B]" />
             <span>Detalhamento por Conta/Canal</span>
@@ -260,7 +260,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#0A0C10] text-gray-400 border-b border-[#1F2229] uppercase tracking-wider text-[10px]">
+              <tr className="bg-[#2D2F35] text-gray-400 border-b border-[#3E424A] uppercase tracking-wider text-[10px]">
                 <th className="py-3 px-4">Canal / Identificador</th>
                 <th className="py-3 px-4 text-center">Total Envios</th>
                 <th className="py-3 px-4 text-center">Sucesso</th>
@@ -268,11 +268,11 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
                 <th className="py-3 px-4 text-right">Taxa de Sucesso</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F2229] text-gray-300">
+            <tbody className="divide-y divide-[#3E424A] text-gray-300">
               {chipAnalyticsData.map((chip) => {
                 const isBest = bestChip && bestChip.chipId === chip.chipId && chip.total > 0;
                 return (
-                  <tr key={chip.chipId} className="hover:bg-[#1A1D23] transition-colors">
+                  <tr key={chip.chipId} className="hover:bg-[#3A3D45] transition-colors">
                     <td className="py-3.5 px-4 font-medium flex items-center space-x-2">
                       <span className="text-base">📱</span>
                       <span className="text-white font-bold">{chip.name}</span>
@@ -287,7 +287,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = React.memo(({ logs, s
                     <td className="py-3.5 px-4 text-center text-rose-400 font-semibold">{chip.failed}</td>
                     <td className="py-3.5 px-4 text-right">
                       <div className="inline-flex items-center space-x-2">
-                        <div className="w-20 bg-[#0A0C10] rounded-full h-2 overflow-hidden border border-[#1F2229]">
+                        <div className="w-20 bg-[#2D2F35] rounded-full h-2 overflow-hidden border border-[#3E424A]">
                           <div 
                             className={`h-full ${chip.successRate >= 80 ? 'bg-emerald-500' : chip.successRate >= 50 ? 'bg-amber-500' : 'bg-rose-500'}`}
                             style={{ width: `${chip.successRate}%` }}

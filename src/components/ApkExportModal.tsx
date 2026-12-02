@@ -51,11 +51,11 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0C10]/80 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-2xl text-gray-100 shadow-2xl overflow-hidden my-8 p-6 space-y-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D2F35]/80 backdrop-blur-md p-4 overflow-y-auto">
+      <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-2xl text-gray-100 shadow-2xl overflow-hidden my-8 p-6 space-y-6">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#1F2229] pb-4">
+        <div className="flex items-center justify-between border-b border-[#3E424A] pb-4">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
               <Smartphone className="w-5 h-5" />
@@ -67,7 +67,7 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#1A1D23] transition-colors"
+            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#3A3D45] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -96,8 +96,8 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
         </div>
 
         {/* FAQ & Answers */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-[#0A0C10] border border-[#1F2229] rounded-xl p-4">
-          <div className="space-y-1 border-r border-[#1F2229] pr-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-[#2D2F35] border border-[#3E424A] rounded-xl p-4">
+          <div className="space-y-1 border-r border-[#3E424A] pr-3">
             <p className="font-bold text-[#A88B4B] uppercase tracking-wider">💰 É pago?</p>
             <p className="text-gray-300">
               O <strong>Capacitor é 100% gratuito e open-source</strong>. Você gera quantos APKs quiser sem pagar nada. A única taxa opcional é a da Google Play Console (taxa única de US$ 25 para abrir sua conta de desenvolvedor e publicar na loja oficial).
@@ -112,7 +112,7 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
         </div>
 
         {/* WhatsApp Photo sharing in Android APK note */}
-        <div className="bg-[#0A0C10] border border-blue-500/30 rounded-xl p-3.5 space-y-1 text-xs">
+        <div className="bg-[#2D2F35] border border-blue-500/30 rounded-xl p-3.5 space-y-1 text-xs">
           <p className="font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
             <span>📸 Como funciona o Envio de Fotos no APK Android:</span>
           </p>
@@ -130,7 +130,7 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
           <p className="text-xs text-amber-200/90 leading-relaxed">
             Para <strong>compilar o arquivo físico (.apk)</strong> usando o Android Studio, você precisa de um computador. No entanto, se o seu objetivo é apenas <strong>usar o aplicativo direto no seu celular Android</strong> como um app nativo (com ícone na tela, tela cheia e acesso rápido), você <strong>já pode fazer isso agora mesmo</strong>!
           </p>
-          <div className="bg-[#0A0C10] border border-amber-500/20 rounded-lg p-3 text-xs text-gray-300 space-y-1">
+          <div className="bg-[#2D2F35] border border-amber-500/20 rounded-lg p-3 text-xs text-gray-300 space-y-1">
             <p className="font-bold text-white">Como instalar agora mesmo no Android:</p>
             <ol className="list-decimal list-inside space-y-1 text-gray-300">
               <li>Procure pelo botão <strong className="text-[#A88B4B]">"INSTALAR"</strong> no topo do menu lateral ou no cabeçalho do app.</li>
@@ -150,7 +150,7 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
           <p className="text-xs text-blue-200/90 leading-relaxed">
             Na tela de compartilhamento que apareceu na foto, faça o seguinte para liberar o acesso sem erro:
           </p>
-          <ol className="list-decimal list-inside space-y-1 text-xs text-blue-100/90 bg-[#0A0C10] border border-blue-500/20 rounded-lg p-3">
+          <ol className="list-decimal list-inside space-y-1 text-xs text-blue-100/90 bg-[#2D2F35] border border-blue-500/20 rounded-lg p-3">
             <li>Onde está escrito <strong className="text-white">"Restricted: Only people you specify can access"</strong>, clique na setinha para mudar para <strong className="text-emerald-400">"Anyone with the link"</strong> (Qualquer pessoa com o link).</li>
             <li>Em seguida, clique no botão inferior <strong className="text-white">"Copy link"</strong>.</li>
             <li>Envie esse link copiado para o seu irmão. Assim ele abrirá direto no celular ou PC sem pedir login ou dar erro!</li>
@@ -160,7 +160,7 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
         {/* Steps List */}
         <div className="space-y-4 max-h-[50vh] overflow-y-auto pr-1">
           {steps.map((step, idx) => (
-            <div key={step.id} className="bg-[#0A0C10] border border-[#1F2229] rounded-xl p-4 space-y-2">
+            <div key={step.id} className="bg-[#2D2F35] border border-[#3E424A] rounded-xl p-4 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[#A88B4B] uppercase tracking-wider flex items-center space-x-1.5">
                   <span className="w-5 h-5 rounded-full bg-[#A88B4B]/20 text-[#A88B4B] flex items-center justify-center text-[10px] font-mono">
@@ -170,7 +170,7 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
                 </span>
                 <button
                   onClick={() => copyToClipboard(step.code, step.id)}
-                  className="flex items-center space-x-1 text-[11px] font-mono bg-[#1A1D23] hover:bg-[#252830] text-gray-300 px-2.5 py-1 rounded border border-[#2A2D35] transition-colors"
+                  className="flex items-center space-x-1 text-[11px] font-mono bg-[#3A3D45] hover:bg-[#434750] text-gray-300 px-2.5 py-1 rounded border border-[#474B54] transition-colors"
                   title="Copiar comando"
                 >
                   {copiedStep === step.id ? (
@@ -187,7 +187,7 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
                 </button>
               </div>
               <p className="text-xs text-gray-400">{step.description}</p>
-              <div className="bg-[#15181E] border border-[#2A2D35] rounded-lg p-2.5 font-mono text-xs text-emerald-300 overflow-x-auto whitespace-pre">
+              <div className="bg-[#363940] border border-[#474B54] rounded-lg p-2.5 font-mono text-xs text-emerald-300 overflow-x-auto whitespace-pre">
                 {step.code}
               </div>
             </div>
@@ -195,7 +195,7 @@ export const ApkExportModal: React.FC<ApkExportModalProps> = ({ isOpen, onClose 
         </div>
 
         {/* Footer info */}
-        <div className="border-t border-[#1F2229] pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="border-t border-[#3E424A] pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center space-x-2 text-[11px] text-gray-400">
             <Terminal className="w-4 h-4 text-[#A88B4B]" />
             <span>Execute os comandos acima no terminal do seu projeto.</span>

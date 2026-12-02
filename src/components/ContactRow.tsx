@@ -59,7 +59,7 @@ export const ContactRow = React.memo(({
           type="checkbox"
           checked={isSelected}
           onChange={() => {}} // Handled by parent div
-          className={`w-4 h-4 rounded border-[#333336] bg-[#161619] ${chipTheme.checkboxAccent} focus:ring-0 cursor-pointer shrink-0`}
+          className={`w-4 h-4 rounded border-[#4F5055] bg-[#37383C] ${chipTheme.checkboxAccent} focus:ring-0 cursor-pointer shrink-0`}
         />
         {/* Avatar Initial with Chip Color */}
         <div className={`w-10 h-10 rounded-xl ${chipTheme.avatarBg} border ${chipTheme.avatarBorder} flex items-center justify-center ${chipTheme.avatarText} text-sm shrink-0 shadow-inner ${chipTheme.avatarShadow}`}>
@@ -110,13 +110,13 @@ export const ContactRow = React.memo(({
             </span>
             
             {contact.group && (
-              <span className="hidden sm:inline-block bg-[#16181D] text-gray-300 text-[10px] px-2 py-0.5 rounded border border-[#2A2D35] font-medium">
+              <span className="hidden sm:inline-block bg-[#373940] text-gray-300 text-[10px] px-2 py-0.5 rounded border border-[#474B54] font-medium">
                 {contact.group}
               </span>
             )}
 
             {meta?.lastSentDateStr && (
-              <span className="hidden md:inline-block text-[10px] text-gray-500">
+              <span className="hidden md:inline-block text-[10px] text-gray-400">
                 Último envio: {meta.lastSentDateStr}
               </span>
             )}
@@ -128,7 +128,7 @@ export const ContactRow = React.memo(({
               {Object.entries(contact.customFields).map(([key, val]) => (
                 <span
                   key={key}
-                  className="inline-flex items-center gap-1 bg-[#15181E] border border-[#A88B4B]/30 text-amber-300 px-1.5 py-0.5 rounded text-[9px] font-mono shadow-sm"
+                  className="inline-flex items-center gap-1 bg-[#363940] border border-[#A88B4B]/30 text-amber-300 px-1.5 py-0.5 rounded text-[9px] font-mono shadow-sm"
                   title={`Campo Dinâmico: ${key} = ${val}`}
                 >
                   <span className="text-gray-400 font-sans">{key}:</span>
@@ -154,7 +154,7 @@ export const ContactRow = React.memo(({
         {/* Edit */}
         <button
           onClick={() => onOpenEdit(contact)}
-          className="p-2 bg-[#161619] hover:bg-[#222226] text-gray-300 hover:text-white border border-[#262629] rounded-xl transition-all"
+          className="p-2 bg-[#37383C] hover:bg-[#414247] text-gray-300 hover:text-white border border-[#44454A] rounded-xl transition-all"
           title="Editar Contato"
         >
           <Edit2 className="w-3.5 h-3.5" />
@@ -180,17 +180,17 @@ export const ContactRow = React.memo(({
 
           {showDeleteMenu && (
             <div 
-              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4"
+              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
               onClick={(e) => {
                 e.stopPropagation();
                 setShowDeleteMenu(false);
               }}
             >
               <div 
-                className="w-full max-w-xs bg-[#12141A] border border-[#262A34] rounded-2xl shadow-2xl p-4 flex flex-col gap-2.5 text-xs animate-in zoom-in-95 duration-150"
+                className="w-full max-w-xs bg-[#33363D] border border-[#444853] rounded-2xl shadow-2xl p-4 flex flex-col gap-2.5 text-xs animate-in zoom-in-95 duration-150"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="border-b border-[#1F2229] pb-2 text-left">
+                <div className="border-b border-[#3E424A] pb-2 text-left">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-red-400 block">Excluir Contato</span>
                   <p className="text-white font-bold text-sm truncate">{contact.name}</p>
                 </div>
@@ -252,8 +252,8 @@ export const ContactRow = React.memo(({
           )}
 
           {alreadyRanPrompt && (
-            <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in" onClick={(e) => e.stopPropagation()}>
-              <div className="bg-[#15181E] border border-[#2A2E38] rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-2xl relative animate-scale-up text-center">
+            <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in" onClick={(e) => e.stopPropagation()}>
+              <div className="bg-[#363940] border border-[#474C56] rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-2xl relative animate-scale-up text-center">
                 <div className="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mx-auto border border-amber-500/40">
                   <Briefcase className="w-6 h-6" />
                 </div>
@@ -313,7 +313,7 @@ export const ContactRow = React.memo(({
                   <button
                     type="button"
                     onClick={() => setAlreadyRanPrompt(false)}
-                    className="w-full py-2.5 rounded-xl bg-[#1A1D24] hover:bg-[#232732] text-gray-400 hover:text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-[#3A3D45] hover:bg-[#424651] text-gray-400 hover:text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer"
                   >
                     Cancelar
                   </button>

@@ -237,10 +237,10 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div className="bg-[#12141A] border border-[#2D3139] rounded-2xl w-full max-w-xl text-gray-100 shadow-2xl overflow-hidden my-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+      <div className="bg-[#33363D] border border-[#4A4E57] rounded-2xl w-full max-w-xl text-gray-100 shadow-2xl overflow-hidden my-6">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[#232730] bg-[#161922]">
+        <div className="flex items-center justify-between p-5 border-b border-[#424650] bg-[#373A44]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#8C6D23] flex items-center justify-center text-black shadow-lg">
               <Shield className="w-5 h-5" />
@@ -284,7 +284,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
           {/* List of Permissions */}
           <div className="space-y-2.5">
             {/* 1. NOTIFICAÇÕES */}
-            <div className="bg-[#181B24] border border-[#262A36] rounded-xl p-3.5 flex flex-col gap-2.5 hover:border-[#383E4E] transition-colors">
+            <div className="bg-[#383C45] border border-[#444855] rounded-xl p-3.5 flex flex-col gap-2.5 hover:border-[#535969] transition-colors">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 shrink-0 mt-0.5">
@@ -304,14 +304,14 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowNotifGuide(!showNotifGuide)}
-                    className="p-1.5 text-gray-400 hover:text-white bg-[#222733] hover:bg-[#2E3445] rounded-lg border border-[#353B4D] transition-colors"
+                    className="p-1.5 text-gray-400 hover:text-white bg-[#414652] hover:bg-[#4B5161] rounded-lg border border-[#515768] transition-colors"
                     title={showNotifGuide ? 'Ocultar guia de notificações' : 'Ver o que pode/não pode colocar nas notificações'}
                   >
                     {showNotifGuide ? <ChevronUp className="w-4 h-4 text-[#D4AF37]" /> : <ChevronDown className="w-4 h-4 text-gray-300" />}
                   </button>
                   <button
                     onClick={handleRequestNotification}
-                    className="bg-[#222733] hover:bg-[#2E3445] text-xs font-semibold text-gray-200 border border-[#353B4D] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                    className="bg-[#414652] hover:bg-[#4B5161] text-xs font-semibold text-gray-200 border border-[#515768] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
                   >
                     <Bell className="w-3.5 h-3.5 text-[#D4AF37]" />
                     <span>Testar / Ativar</span>
@@ -320,7 +320,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
               </div>
 
               {/* Botão de ajuda rápida / toggle */}
-              <div className="pt-1 border-t border-[#262A36]/60 flex items-center justify-between text-[11px]">
+              <div className="pt-1 border-t border-[#444855]/60 flex items-center justify-between text-[11px]">
                 <button
                   type="button"
                   onClick={() => setShowNotifGuide(!showNotifGuide)}
@@ -329,12 +329,12 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
                   <span>{showNotifGuide ? 'Ocultar Diretrizes de Notificação' : '📋 Ver o que pode ou não colocar e por que não sobem'}</span>
                   {showNotifGuide ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                 </button>
-                <span className="text-[10px] text-gray-500">Android • PWA • PC</span>
+                <span className="text-[10px] text-gray-400">Android • PWA • PC</span>
               </div>
 
               {/* Painel expansível com o que pode e não pode colocar */}
               {showNotifGuide && (
-                <div className="mt-1 p-3 bg-[#0E1016] border border-[#262A36] rounded-xl space-y-3 text-xs animate-in fade-in duration-200">
+                <div className="mt-1 p-3 bg-[#30333A] border border-[#444855] rounded-xl space-y-3 text-xs animate-in fade-in duration-200">
                   {/* Por que não sobe */}
                   <div className="p-2.5 bg-red-950/30 border border-red-500/30 rounded-lg space-y-1">
                     <div className="flex items-center gap-1.5 text-red-400 font-bold text-[11px] uppercase tracking-wider">
@@ -351,7 +351,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
 
                   {/* Pode vs Não Pode */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
-                    <div className="p-2 bg-[#14171E] border border-emerald-500/30 rounded-lg space-y-1">
+                    <div className="p-2 bg-[#353840] border border-emerald-500/30 rounded-lg space-y-1">
                       <span className="font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1">
                         <Check className="w-3 h-3 stroke-[3]" /> O Que PODE Colocar
                       </span>
@@ -364,7 +364,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
                       </ul>
                     </div>
 
-                    <div className="p-2 bg-[#14171E] border border-red-500/30 rounded-lg space-y-1">
+                    <div className="p-2 bg-[#353840] border border-red-500/30 rounded-lg space-y-1">
                       <span className="font-bold text-red-400 uppercase tracking-wider flex items-center gap-1">
                         <XCircle className="w-3 h-3" /> O Que NÃO PODE Colocar
                       </span>
@@ -382,7 +382,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
             </div>
 
             {/* 2. CÂMERA */}
-            <div className="bg-[#181B24] border border-[#262A36] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#383E4E] transition-colors">
+            <div className="bg-[#383C45] border border-[#444855] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#535969] transition-colors">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0 mt-0.5">
                   <Camera className="w-4 h-4" />
@@ -399,7 +399,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
               </div>
               <button
                 onClick={handleRequestCamera}
-                className="shrink-0 bg-[#222733] hover:bg-[#2E3445] text-xs font-semibold text-gray-200 border border-[#353B4D] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                className="shrink-0 bg-[#414652] hover:bg-[#4B5161] text-xs font-semibold text-gray-200 border border-[#515768] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <Camera className="w-3.5 h-3.5 text-blue-400" />
                 <span>Autorizar</span>
@@ -407,7 +407,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
             </div>
 
             {/* 3. AGENDA & CONTATOS */}
-            <div className="bg-[#181B24] border border-[#262A36] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#383E4E] transition-colors">
+            <div className="bg-[#383C45] border border-[#444855] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#535969] transition-colors">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
                   <Users className="w-4 h-4" />
@@ -424,7 +424,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
               </div>
               <button
                 onClick={handleRequestContacts}
-                className="shrink-0 bg-[#222733] hover:bg-[#2E3445] text-xs font-semibold text-gray-200 border border-[#353B4D] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                className="shrink-0 bg-[#414652] hover:bg-[#4B5161] text-xs font-semibold text-gray-200 border border-[#515768] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <Users className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Importar / Abrir</span>
@@ -432,7 +432,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
             </div>
 
             {/* 4. MEMÓRIA PERSISTENTE & STORAGE */}
-            <div className="bg-[#181B24] border border-[#262A36] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#383E4E] transition-colors">
+            <div className="bg-[#383C45] border border-[#444855] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#535969] transition-colors">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0 mt-0.5">
                   <Database className="w-4 h-4" />
@@ -458,7 +458,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
               </div>
               <button
                 onClick={handleRequestStorage}
-                className="shrink-0 bg-[#222733] hover:bg-[#2E3445] text-xs font-semibold text-gray-200 border border-[#353B4D] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                className="shrink-0 bg-[#414652] hover:bg-[#4B5161] text-xs font-semibold text-gray-200 border border-[#515768] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <Database className="w-3.5 h-3.5 text-purple-400" />
                 <span>Blindar Memória</span>
@@ -466,7 +466,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
             </div>
 
             {/* 5. MICROFONE */}
-            <div className="bg-[#181B24] border border-[#262A36] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#383E4E] transition-colors">
+            <div className="bg-[#383C45] border border-[#444855] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#535969] transition-colors">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
                   <Mic className="w-4 h-4" />
@@ -483,7 +483,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
               </div>
               <button
                 onClick={handleRequestMic}
-                className="shrink-0 bg-[#222733] hover:bg-[#2E3445] text-xs font-semibold text-gray-200 border border-[#353B4D] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                className="shrink-0 bg-[#414652] hover:bg-[#4B5161] text-xs font-semibold text-gray-200 border border-[#515768] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <Mic className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Autorizar</span>
@@ -491,7 +491,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
             </div>
 
             {/* 6. ÁREA DE TRANSFERÊNCIA (CLIPBOARD) */}
-            <div className="bg-[#181B24] border border-[#262A36] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#383E4E] transition-colors">
+            <div className="bg-[#383C45] border border-[#444855] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#535969] transition-colors">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
                   <Copy className="w-4 h-4" />
@@ -512,7 +512,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
             </div>
 
             {/* 7. LOCALIZAÇÃO / FUSO HORÁRIO */}
-            <div className="bg-[#181B24] border border-[#262A36] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#383E4E] transition-colors">
+            <div className="bg-[#383C45] border border-[#444855] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#535969] transition-colors">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 shrink-0 mt-0.5">
                   <MapPin className="w-4 h-4" />
@@ -529,7 +529,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
               </div>
               <button
                 onClick={handleRequestGeo}
-                className="shrink-0 bg-[#222733] hover:bg-[#2E3445] text-xs font-semibold text-gray-200 border border-[#353B4D] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                className="shrink-0 bg-[#414652] hover:bg-[#4B5161] text-xs font-semibold text-gray-200 border border-[#515768] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <MapPin className="w-3.5 h-3.5 text-rose-400" />
                 <span>Sincronizar</span>
@@ -537,7 +537,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
             </div>
 
             {/* 8. OTIMIZAÇÃO DE BATERIA */}
-            <div className="bg-[#181B24] border border-[#262A36] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#383E4E] transition-colors">
+            <div className="bg-[#383C45] border border-[#444855] rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[#535969] transition-colors">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
                   <BatteryCharging className="w-4 h-4" />
@@ -562,7 +562,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
               </div>
               <button
                 onClick={handleRequestBatteryExemption}
-                className="shrink-0 bg-[#222733] hover:bg-[#2E3445] text-xs font-semibold text-gray-200 border border-[#353B4D] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                className="shrink-0 bg-[#414652] hover:bg-[#4B5161] text-xs font-semibold text-gray-200 border border-[#515768] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <BatteryCharging className="w-3.5 h-3.5 text-[#34d399]" />
                 <span>Remover Restrição</span>
@@ -572,7 +572,7 @@ export const PermissionsModal: React.FC<PermissionsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-[#232730] bg-[#161922] flex items-center justify-between">
+        <div className="p-4 border-t border-[#424650] bg-[#373A44] flex items-center justify-between">
           <button
             onClick={checkAllPermissions}
             disabled={loading}

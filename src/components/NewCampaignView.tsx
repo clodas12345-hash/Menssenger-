@@ -1054,7 +1054,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
   return (
     <div className="space-y-4">
       {step === 1 && (
-        <div className="bg-[#15181E] p-4 sm:p-6 rounded-xl space-y-5 shadow-xl">
+        <div className="bg-[#363940] p-4 sm:p-6 rounded-xl space-y-5 shadow-xl">
           <div className="space-y-4">
             <div>
               <div className="flex items-center justify-between mb-1">
@@ -1079,7 +1079,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                   setTitle(e.target.value);
                   setIsTitleUserEdited(true);
                 }}
-                className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-3 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] font-semibold"
+                className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-3 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] font-semibold"
                 placeholder="Ex: CG 50/100 / Suporte"
               />
             </div>
@@ -1090,7 +1090,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                 value={contactSearchTerm}
                 onChange={(e) => setContactSearchTerm(e.target.value)}
                 placeholder="Digite o nome, empresa ou telefone..."
-                className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
+                className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
               />
             </div>
             
@@ -1100,7 +1100,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                 <select
                   value={selectedGroup}
                   onChange={(e) => handleGroupChange(e.target.value)}
-                  className="bg-[#15181E] border border-[#1F2229] text-gray-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-[#A88B4B] w-full"
+                  className="bg-[#363940] border border-[#3E424A] text-gray-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-[#A88B4B] w-full"
                 >
                   <option value="all">📁 Todas ({availableContacts.length})</option>
                   <option value="sem_campanha">⚠️ Sem Campanha ({availableContacts.filter(c => {
@@ -1125,14 +1125,14 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
           </div>
 
           {/* Step 1 Contact List - Fixed height to prevent infinite scroll */}
-          <div className="border border-[#1F2229] rounded-xl overflow-hidden bg-[#0A0C10] shadow-inner">
-            <div className="p-3 bg-[#0F1115] border-b border-[#1F2229] flex items-center justify-between">
+          <div className="border border-[#3E424A] rounded-xl overflow-hidden bg-[#2D2F35] shadow-inner">
+            <div className="p-3 bg-[#313339] border-b border-[#3E424A] flex items-center justify-between">
               <label className="flex items-center space-x-2 text-xs font-bold text-gray-300 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={filteredContacts.length > 0 && filteredContacts.every(c => selectedContactIds.includes(c.id))}
                   onChange={(e) => handleSelectAllContacts(e.target.checked)}
-                  className="rounded bg-[#0A0C10] border-[#1F2229] text-[#A88B4B] focus:ring-0"
+                  className="rounded bg-[#2D2F35] border-[#3E424A] text-[#A88B4B] focus:ring-0"
                 />
                 <span className="uppercase tracking-wider text-[11px]">Selecionar Todos</span>
               </label>
@@ -1141,7 +1141,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
               </span>
             </div>
             
-            <div className="divide-y divide-[#1F2229] text-xs custom-scrollbar">
+            <div className="divide-y divide-[#3E424A] text-xs custom-scrollbar">
               {filteredContacts.map(c => {
                 const isSkipped = isContactSkipped(c, logs);
                 const isNotSent3d = isNotSentInLastThreeDays(c, logs);
@@ -1149,10 +1149,10 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                   <div
                     key={c.id}
                     onClick={() => handleToggleContact(c.id)}
-                    className={`p-3 flex items-center justify-between hover:bg-[#15181E] cursor-pointer transition-colors ${selectedContactIds.includes(c.id) ? 'bg-[#A88B4B]/5' : ''}`}
+                    className={`p-3 flex items-center justify-between hover:bg-[#363940] cursor-pointer transition-colors ${selectedContactIds.includes(c.id) ? 'bg-[#A88B4B]/5' : ''}`}
                   >
                     <div className="flex items-center space-x-3">
-                      <input type="checkbox" checked={selectedContactIds.includes(c.id)} readOnly className="rounded bg-[#0A0C10] border-[#1F2229] text-[#A88B4B] focus:ring-0 pointer-events-none" />
+                      <input type="checkbox" checked={selectedContactIds.includes(c.id)} readOnly className="rounded bg-[#2D2F35] border-[#3E424A] text-[#A88B4B] focus:ring-0 pointer-events-none" />
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
                           <p className="font-semibold text-white text-xs">{c.name}</p>
@@ -1163,10 +1163,10 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                             <span className="bg-emerald-500/10 text-emerald-500 text-[8px] font-bold px-1 py-0.5 rounded uppercase">&gt;3d Sem Envio</span>
                           )}
                         </div>
-                        <p className="text-[10px] text-gray-500 font-mono">{formatPhoneDisplay(c.phone)}</p>
+                        <p className="text-[10px] text-gray-400 font-mono">{formatPhoneDisplay(c.phone)}</p>
                       </div>
                     </div>
-                    <span className="text-[9px] text-gray-600 uppercase font-bold">{c.group || 'Geral'}</span>
+                    <span className="text-[9px] text-gray-400 uppercase font-bold">{c.group || 'Geral'}</span>
                   </div>
                 );
               })}
@@ -1177,7 +1177,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
           <div className="flex flex-col-reverse sm:flex-row justify-between pt-2 gap-4">
             <button
               onClick={handleCancelDraft}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] text-red-400 hover:text-red-300 border border-red-900/30 font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] text-red-400 hover:text-red-300 border border-red-900/30 font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors"
             >
               Cancelar
             </button>
@@ -1194,15 +1194,15 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
       )}
 
       {step === 2 && (
-        <div className="bg-[#15181E] p-4 sm:p-6 rounded-xl space-y-6 shadow-xl">
-          <div className="bg-[#0A0C10] border border-[#1F2229] p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-[#363940] p-4 sm:p-6 rounded-xl space-y-6 shadow-xl">
+          <div className="bg-[#2D2F35] border border-[#3E424A] p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center space-x-3">
               <div className="bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20">
                 <Sparkles className="w-5 h-5 text-amber-500" />
               </div>
               <div>
                 <h3 className="text-white font-serif italic text-lg leading-tight">Escolha sua Mensagem</h3>
-                <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Passo 2 de 3: Conteúdo do Disparo</p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Passo 2 de 3: Conteúdo do Disparo</p>
               </div>
             </div>
             <div className="flex items-center space-x-2">
@@ -1227,8 +1227,8 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* SIDEBAR: TOPICS */}
             <div className="lg:col-span-3 space-y-4">
-              <div className="bg-[#0A0C10] border border-[#1F2229] rounded-xl overflow-hidden">
-                <div className="px-4 py-3 border-b border-[#1F2229] bg-[#0F1115]">
+              <div className="bg-[#2D2F35] border border-[#3E424A] rounded-xl overflow-hidden">
+                <div className="px-4 py-3 border-b border-[#3E424A] bg-[#313339]">
                   <span className="text-[10px] font-black text-[#A88B4B] uppercase tracking-widest flex items-center space-x-2">
                     <Star className="w-3.5 h-3.5" />
                     <span>Tópicos</span>
@@ -1240,11 +1240,11 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs transition-all ${
                       activeTopic === null
                         ? 'bg-[#A88B4B] text-[#0A0C10] font-bold'
-                        : 'text-gray-400 hover:bg-[#15181E] hover:text-white'
+                        : 'text-gray-400 hover:bg-[#363940] hover:text-white'
                     }`}
                   >
                     <span>Todos os Tópicos</span>
-                    <span className={`text-[10px] ${activeTopic === null ? 'bg-[#0A0C10]/20' : 'bg-[#0A0C10]'} px-1.5 py-0.5 rounded min-w-[20px] text-center`}>
+                    <span className={`text-[10px] ${activeTopic === null ? 'bg-[#2D2F35]/20' : 'bg-[#2D2F35]'} px-1.5 py-0.5 rounded min-w-[20px] text-center`}>
                       {vehicleFilteredTemplates.length}
                     </span>
                   </button>
@@ -1268,7 +1268,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                             ? 'bg-[#A88B4B] text-[#0A0C10] font-bold shadow-md shadow-[#A88B4B]/10'
                             : isSimilarToGroup
                             ? 'bg-amber-500/10 text-amber-300 font-bold border border-amber-500/30'
-                            : 'text-gray-400 hover:bg-[#15181E] hover:text-white'
+                            : 'text-gray-400 hover:bg-[#363940] hover:text-white'
                         }`}
                       >
                         <div className="flex items-center space-x-1.5 min-w-0 pr-2">
@@ -1280,7 +1280,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                           )}
                           <span className="break-words text-left leading-tight py-0.5">{cat}</span>
                         </div>
-                        <span className={`text-[10px] ${activeTopic === cat ? 'bg-[#0A0C10]/20' : 'bg-[#0A0C10]'} px-1.5 py-0.5 rounded min-w-[24px] text-center shrink-0`}>
+                        <span className={`text-[10px] ${activeTopic === cat ? 'bg-[#2D2F35]/20' : 'bg-[#2D2F35]'} px-1.5 py-0.5 rounded min-w-[24px] text-center shrink-0`}>
                           {groupedTemplates[cat].length}
                         </span>
                       </button>
@@ -1301,11 +1301,11 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                     const isExpanded = !!expandedTopicMessages[category];
 
                     return (
-                      <div key={category} className="bg-[#0A0C10] border border-[#1F2229] rounded-xl overflow-hidden shadow-lg">
-                        <div className="bg-[#0F1115] px-4 py-3 border-b border-[#1F2229] flex flex-wrap items-center justify-between gap-2">
+                      <div key={category} className="bg-[#2D2F35] border border-[#3E424A] rounded-xl overflow-hidden shadow-lg">
+                        <div className="bg-[#313339] px-4 py-3 border-b border-[#3E424A] flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center space-x-2">
                             <h4 className="text-[#A88B4B] font-serif italic text-base">{category}</h4>
-                            <span className="text-[10px] bg-[#1F2229] text-gray-400 font-bold px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] bg-[#3E424A] text-gray-400 font-bold px-2 py-0.5 rounded-full">
                               {catTemplates.length} {catTemplates.length === 1 ? 'msg' : 'msgs'}
                             </span>
                           </div>
@@ -1315,7 +1315,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                             <button
                               type="button"
                               onClick={() => toggleTopicExpanded(category)}
-                              className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider text-gray-300 hover:text-white bg-[#15181E] hover:bg-[#1F2229] border border-[#1F2229] transition-all cursor-pointer"
+                              className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider text-gray-300 hover:text-white bg-[#363940] hover:bg-[#3E424A] border border-[#3E424A] transition-all cursor-pointer"
                               title={isExpanded ? 'Retrair mensagens deste tópico' : 'Expandir e visualizar mensagens deste tópico'}
                             >
                               {isExpanded ? <ChevronUp className="w-3 h-3 text-[#A88B4B]" /> : <ChevronDown className="w-3 h-3 text-gray-400" />}
@@ -1341,7 +1341,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
 
                         {/* Mensagens RETRAÍDAS por padrão - só aparecem se expandidas */}
                         {isExpanded && (
-                          <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-[#1F2229] bg-[#0C0E12]/80">
+                          <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-[#3E424A] bg-[#2E3136]/80">
                             {catTemplates.map(tmpl => {
                               const isMultiSelected = selectedTemplateIds.includes(tmpl.id);
                               const isSingleSelected = selectedTemplateId === tmpl.id;
@@ -1356,7 +1356,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                                   className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between space-y-3 ${
                                     isSelected
                                       ? 'bg-[#A88B4B]/10 border-[#A88B4B] shadow-lg shadow-[#A88B4B]/5 ring-1 ring-[#A88B4B]'
-                                      : 'bg-[#15181E] border-[#1F2229] hover:border-gray-700'
+                                      : 'bg-[#363940] border-[#3E424A] hover:border-gray-700'
                                   }`}
                                 >
                                   <div className="flex items-center justify-between">
@@ -1366,14 +1366,14 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                                     <div className="flex items-center space-x-2">
                                       <label 
                                         onClick={(e) => e.stopPropagation()}
-                                        className="flex items-center space-x-1 cursor-pointer bg-[#0A0C10] px-2 py-1 rounded border border-[#1F2229] hover:border-[#A88B4B]/50"
+                                        className="flex items-center space-x-1 cursor-pointer bg-[#2D2F35] px-2 py-1 rounded border border-[#3E424A] hover:border-[#A88B4B]/50"
                                         title="Selecionar para envio aleatório conjunto"
                                       >
                                         <input
                                           type="checkbox"
                                           checked={isMultiSelected}
                                           onChange={() => handleToggleTemplateSelection(tmpl.id)}
-                                          className="w-3.5 h-3.5 rounded text-[#A88B4B] focus:ring-[#A88B4B] bg-[#0A0C10] border-[#1F2229]"
+                                          className="w-3.5 h-3.5 rounded text-[#A88B4B] focus:ring-[#A88B4B] bg-[#2D2F35] border-[#3E424A]"
                                         />
                                         <span className="text-[10px] text-[#A88B4B] font-bold">
                                           {selectedTemplateIds.length > 1 && isMultiSelected ? `#${multiIndex + 1}` : 'Selecionar'}
@@ -1384,7 +1384,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                                       </div>
                                     </div>
                                   </div>
-                                  <p className={`text-xs font-mono line-clamp-3 leading-relaxed ${isSelected ? 'text-gray-200' : 'text-gray-500'}`}>
+                                  <p className={`text-xs font-mono line-clamp-3 leading-relaxed ${isSelected ? 'text-gray-200' : 'text-gray-400'}`}>
                                     {tmpl.content}
                                   </p>
                                   {tmpl.variations && tmpl.variations.length > 0 && (
@@ -1403,7 +1403,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                   })}
               </div>
 
-              <div className="pt-4 border-t border-[#1F2229] space-y-3">
+              <div className="pt-4 border-t border-[#3E424A] space-y-3">
                 <div className="flex items-center justify-between">
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
                     Texto Final do Disparo (Editável):
@@ -1413,14 +1413,14 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                   </span>
                 </div>
                 <textarea
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-4 text-xs text-gray-300 focus:outline-none focus:border-[#A88B4B] min-h-[120px] font-mono leading-relaxed shadow-inner"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-4 text-xs text-gray-300 focus:outline-none focus:border-[#A88B4B] min-h-[120px] font-mono leading-relaxed shadow-inner"
                   placeholder="Selecione um modelo acima ou digite seu próprio texto aqui..."
                   value={customContent}
                   onChange={(e) => setCustomContent(e.target.value)}
                 ></textarea>
-                <div className="bg-[#15181E] border border-[#1F2229] p-3 rounded-lg flex items-start space-x-2">
+                <div className="bg-[#363940] border border-[#3E424A] p-3 rounded-lg flex items-start space-x-2">
                   <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                  <p className="text-[10px] text-gray-500 leading-relaxed">
+                  <p className="text-[10px] text-gray-400 leading-relaxed">
                     Você pode editar livremente o texto acima. Variáveis como <strong className="text-gray-300">{"{nome}"}</strong>, <strong className="text-gray-300">{"{primeiro_nome}"}</strong> e <strong className="text-gray-300">{"{saudacao}"}</strong> serão substituídas automaticamente no momento do envio.
                   </p>
                 </div>
@@ -1428,19 +1428,19 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#1F2229]">
+          <div className="pt-4 border-t border-[#3E424A]">
             <label className="block text-[10px] font-semibold text-gray-400 uppercase tracking-widest mb-2">Mensagem Final Customizada (Opcional):</label>
             <textarea
-              className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-3 text-sm text-gray-300 focus:outline-none focus:border-[#A88B4B] min-h-[100px] font-mono"
+              className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-3 text-sm text-gray-300 focus:outline-none focus:border-[#A88B4B] min-h-[100px] font-mono"
               placeholder="Digite a mensagem... Variáveis permitidas: {nome}, {primeiro_nome}, {saudacao}"
               value={customContent}
               onChange={(e) => setCustomContent(e.target.value)}
             ></textarea>
-            <p className="text-[10px] text-gray-500 mt-1.5">Você pode alterar o modelo selecionado acima para este disparo específico.</p>
+            <p className="text-[10px] text-gray-400 mt-1.5">Você pode alterar o modelo selecionado acima para este disparo específico.</p>
           </div>
 
           {/* Card Selection Box (Now Direct Grid) */}
-          <div className="bg-[#0A0C10] border border-[#1F2229] p-4 rounded-xl space-y-4">
+          <div className="bg-[#2D2F35] border border-[#3E424A] p-4 rounded-xl space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center space-x-2">
@@ -1483,7 +1483,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                   className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border cursor-pointer ${
                     showOnlySimilarCards
                       ? 'bg-[#A88B4B] text-[#0A0C10] border-[#A88B4B]'
-                      : 'bg-[#15181E] text-gray-300 border-gray-700 hover:text-white'
+                      : 'bg-[#363940] text-gray-300 border-gray-700 hover:text-white'
                   }`}
                 >
                   {showOnlySimilarCards ? `✓ Filtrando por "${selectedGroup}"` : `Ver Todos os Cards (${savedCards.length})`}
@@ -1492,7 +1492,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
             )}
 
             {displayCards.length === 0 ? (
-              <div className="text-center py-8 text-gray-500 border-2 border-dashed border-[#1F2229] rounded-xl">
+              <div className="text-center py-8 text-gray-400 border-2 border-dashed border-[#3E424A] rounded-xl">
                 <p className="text-xs">
                   {showOnlySimilarCards && similarCards.length === 0 
                     ? `Nenhum card específico encontrado para a categoria "${selectedGroup}".` 
@@ -1518,10 +1518,10 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                   className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col items-center justify-center text-center h-40 ${
                     selectedCardIds.length === 0 
                       ? 'bg-[#A88B4B]/20 border-[#A88B4B] ring-2 ring-[#A88B4B] text-white shadow-lg' 
-                      : 'bg-[#0A0C10] border-[#1F2229] hover:border-gray-700 text-gray-400'
+                      : 'bg-[#2D2F35] border-[#3E424A] hover:border-gray-700 text-gray-400'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#15181E] flex items-center justify-center mb-2 text-lg">
+                  <div className="w-10 h-10 rounded-full bg-[#363940] flex items-center justify-center mb-2 text-lg">
                     🚫
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-wider">Sem Card</span>
@@ -1541,7 +1541,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                           ? 'bg-[#A88B4B]/20 border-[#A88B4B] ring-2 ring-[#A88B4B] shadow-lg'
                           : isSimilar
                           ? 'bg-amber-500/5 border-amber-500/40 hover:border-amber-500'
-                          : 'bg-[#0A0C10] border-[#1F2229] hover:border-[#A88B4B]/50'
+                          : 'bg-[#2D2F35] border-[#3E424A] hover:border-[#A88B4B]/50'
                       }`}
                     >
                       <div className="h-28 w-full overflow-hidden bg-black/40 relative">
@@ -1562,9 +1562,9 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                           </div>
                         )}
                       </div>
-                      <div className="p-2 flex-1 flex flex-col justify-between bg-[#15181E]">
+                      <div className="p-2 flex-1 flex flex-col justify-between bg-[#363940]">
                         <h4 className="font-serif italic text-[10px] text-white line-clamp-1">{card.title}</h4>
-                        <div className="mt-1 flex items-center justify-end pt-1 border-t border-[#1F2229]">
+                        <div className="mt-1 flex items-center justify-end pt-1 border-t border-[#3E424A]">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -1586,7 +1586,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
             )}
             
             {selectedCardIds.length > 1 && (
-              <div className="bg-[#15181E] border border-[#A88B4B]/30 p-2 rounded flex items-center justify-center space-x-2">
+              <div className="bg-[#363940] border border-[#A88B4B]/30 p-2 rounded flex items-center justify-center space-x-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#A88B4B] animate-pulse" />
                 <span className="text-[10px] font-bold text-[#A88B4B] uppercase tracking-widest">
                   🎲 Modo Envio Aleatório Ativo ({selectedCardIds.length} fotos selecionadas)
@@ -1599,9 +1599,9 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
 
           {/* Preview Modal (Lupa) */}
           {previewModalCard && (
-            <div className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setPreviewModalCard(null)}>
-              <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl flex flex-col max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1F2229] pb-3 shrink-0 relative z-10 bg-[#15181E] gap-3">
+            <div className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setPreviewModalCard(null)}>
+              <div className="bg-[#363940] border border-[#474B54] rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl flex flex-col max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#3E424A] pb-3 shrink-0 relative z-10 bg-[#363940] gap-3">
                   <div className="flex items-center space-x-2 w-full sm:w-auto overflow-hidden">
                     <Search className="w-5 h-5 text-[#A88B4B] shrink-0" />
                     <h3 className="text-sm font-bold text-white uppercase tracking-wider truncate">
@@ -1609,11 +1609,11 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                     </h3>
                   </div>
                   <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-2">
-                    <div className="flex items-center bg-[#0A0C10] border border-[#1F2229] rounded p-1 space-x-1">
+                    <div className="flex items-center bg-[#2D2F35] border border-[#3E424A] rounded p-1 space-x-1">
                       <button
                         type="button"
                         onClick={() => setPreviewZoom(Math.max(0.5, previewZoom - 0.25))}
-                        className="p-1 text-gray-300 hover:text-white hover:bg-[#15181E] rounded"
+                        className="p-1 text-gray-300 hover:text-white hover:bg-[#363940] rounded"
                         title="Diminuir Zoom"
                       >
                         <ZoomOut className="w-4 h-4" />
@@ -1624,7 +1624,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                       <button
                         type="button"
                         onClick={() => setPreviewZoom(Math.min(3, previewZoom + 0.25))}
-                        className="p-1 text-gray-300 hover:text-white hover:bg-[#15181E] rounded"
+                        className="p-1 text-gray-300 hover:text-white hover:bg-[#363940] rounded"
                         title="Aumentar Zoom (Lupa)"
                       >
                         <ZoomIn className="w-4 h-4" />
@@ -1632,7 +1632,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                       <button
                         type="button"
                         onClick={() => setPreviewZoom(1)}
-                        className="text-[10px] text-gray-400 hover:text-white px-2 py-0.5 border-l border-[#1F2229]"
+                        className="text-[10px] text-gray-400 hover:text-white px-2 py-0.5 border-l border-[#3E424A]"
                       >
                         Reset
                       </button>
@@ -1641,14 +1641,14 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                     <button
                       type="button"
                       onClick={() => setPreviewModalCard(null)}
-                      className="text-gray-400 hover:text-white p-1 bg-[#0A0C10] rounded border border-[#1F2229]"
+                      className="text-gray-400 hover:text-white p-1 bg-[#2D2F35] rounded border border-[#3E424A]"
                     >
                       <X className="w-5 h-5" />
                     </button>
                   </div>
                 </div>
 
-                <div className="bg-[#0A0C10] p-4 rounded-xl flex items-center justify-center overflow-auto flex-1 min-h-[400px] relative">
+                <div className="bg-[#2D2F35] p-4 rounded-xl flex items-center justify-center overflow-auto flex-1 min-h-[400px] relative">
                   <img
                     src={previewModalCard.imageUrl}
                     alt={previewModalCard.title}
@@ -1658,7 +1658,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                   />
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 shrink-0 border-t border-[#1F2229] relative z-10 bg-[#15181E] gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 shrink-0 border-t border-[#3E424A] relative z-10 bg-[#363940] gap-3">
                   <span className="text-[11px] text-gray-400 text-center sm:text-left leading-tight">
                     💡 Dica: Clique na imagem para zoom.
                   </span>
@@ -1681,14 +1681,14 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={() => setStep(1)}
-                className="bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-400 border border-[#1F2229] font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors flex items-center justify-center space-x-1.5"
+                className="bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-400 border border-[#3E424A] font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors flex items-center justify-center space-x-1.5"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Voltar aos Contatos</span>
               </button>
               <button
                 onClick={handleCancelDraft}
-                className="bg-[#0A0C10] hover:bg-[#1A1D23] text-red-400 hover:text-red-300 border border-red-900/30 font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors flex items-center justify-center"
+                className="bg-[#2D2F35] hover:bg-[#3A3D45] text-red-400 hover:text-red-300 border border-red-900/30 font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors flex items-center justify-center"
               >
                 Cancelar
               </button>
@@ -1706,12 +1706,12 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
       )}
 
       {step === 3 && (
-        <div className="bg-[#15181E] p-4 sm:p-6 rounded-xl space-y-4 shadow-xl">
+        <div className="bg-[#363940] p-4 sm:p-6 rounded-xl space-y-4 shadow-xl">
           <div>
             <label className="block text-[10px] font-semibold text-gray-400 uppercase tracking-widest mb-2">Título do Agendamento:</label>
             <input
               type="text"
-              className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-3 text-sm text-gray-300 focus:outline-none focus:border-[#A88B4B] font-medium"
+              className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-3 text-sm text-gray-300 focus:outline-none focus:border-[#A88B4B] font-medium"
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
@@ -1726,7 +1726,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
               <div className="flex items-center space-x-3 pt-2">
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" className="sr-only peer" checked={useVariations} onChange={(e) => setUseVariations(e.target.checked)} />
-                  <div className="w-11 h-6 bg-[#0A0C10] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gray-400 peer-checked:after:bg-[#A88B4B] after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A88B4B]/20 border border-[#1F2229]"></div>
+                  <div className="w-11 h-6 bg-[#2D2F35] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gray-400 peer-checked:after:bg-[#A88B4B] after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A88B4B]/20 border border-[#3E424A]"></div>
                 </label>
                 <span className="text-xs text-gray-300 font-medium">Ativar (Reduz riscos de banimento)</span>
               </div>
@@ -1738,16 +1738,16 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
           <div className="pt-2">
             <div className="space-y-3">
               {schedules.length === 0 ? (
-                <div className="p-6 border border-dashed border-[#1F2229] bg-[#0A0C10] rounded-xl text-center text-xs text-gray-500">
+                <div className="p-6 border border-dashed border-[#3E424A] bg-[#2D2F35] rounded-xl text-center text-xs text-gray-400">
                   Nenhum horário definido. Use o assistente de escala diária acima ou clique em "Adicionar Novo Horário" abaixo para cadastrar um horário manualmente.
                 </div>
               ) : (
                 schedules.map((sch, index) => {
                   const assignedCount = distributedSchedules[index]?.contactIds.length || 0;
                   return (
-                    <div key={sch.id} className="flex flex-col md:flex-row items-stretch md:items-center gap-3 bg-[#0A0C10] p-4 rounded-xl border border-[#1F2229] w-full">
+                    <div key={sch.id} className="flex flex-col md:flex-row items-stretch md:items-center gap-3 bg-[#2D2F35] p-4 rounded-xl border border-[#3E424A] w-full">
                       <div className="flex-1">
-                        <span className="block text-[9px] text-gray-500 uppercase tracking-wider mb-1 font-bold">Data e Hora</span>
+                        <span className="block text-[9px] text-gray-400 uppercase tracking-wider mb-1 font-bold">Data e Hora</span>
                         <div className="flex flex-col sm:flex-row gap-2">
                           <input
                             type="date"
@@ -1759,7 +1759,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                               newSchedules[index].datetime = `${e.target.value}T${timeVal}`;
                               setSchedules(newSchedules);
                             }}
-                            className="w-full sm:w-3/5 bg-[#15181E] border border-[#1F2229] rounded p-2 text-gray-300 text-sm focus:outline-none focus:border-[#A88B4B] font-mono"
+                            className="w-full sm:w-3/5 bg-[#363940] border border-[#3E424A] rounded p-2 text-gray-300 text-sm focus:outline-none focus:border-[#A88B4B] font-mono"
                           />
                           <TimeSelect
                             value={sch.datetime.split('T')[1] || '09:00'}
@@ -1790,13 +1790,13 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                             newSchedules[index].limit = val;
                             setSchedules(newSchedules);
                           }}
-                          className="w-full bg-[#15181E] border border-[#1F2229] rounded p-2 text-gray-300 text-sm focus:outline-none focus:border-[#A88B4B] font-mono"
+                          className="w-full bg-[#363940] border border-[#3E424A] rounded p-2 text-gray-300 text-sm focus:outline-none focus:border-[#A88B4B] font-mono"
                         />
                       </div>
                       <div className="flex items-center justify-end pt-5">
                         <button
                           onClick={() => handleRemoveSchedule(sch.id)}
-                          className="p-2.5 text-gray-400 hover:text-red-400 bg-[#15181E] border border-[#1F2229] rounded transition-colors"
+                          className="p-2.5 text-gray-400 hover:text-red-400 bg-[#363940] border border-[#3E424A] rounded transition-colors"
                           title="Remover horário"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1815,7 +1815,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
 
               <button
                 onClick={handleAddSchedule}
-                className="w-full border border-dashed border-[#1F2229] hover:border-[#A88B4B]/50 text-gray-500 hover:text-[#A88B4B] rounded py-2.5 text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1 transition-colors bg-[#0A0C10]"
+                className="w-full border border-dashed border-[#3E424A] hover:border-[#A88B4B]/50 text-gray-400 hover:text-[#A88B4B] rounded py-2.5 text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1 transition-colors bg-[#2D2F35]"
               >
                 <Plus className="w-3 h-3" />
                 <span>Adicionar Novo Horário</span>
@@ -1858,8 +1858,8 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                   const schDate = new Date(sch.datetime);
                   const schContacts = availableContacts.filter(c => sch.contactIds.includes(c.id));
                   return (
-                    <div key={sch.id} className="bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 space-y-2">
-                      <div className="flex items-center justify-between border-b border-[#1F2229] pb-2">
+                    <div key={sch.id} className="bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 space-y-2">
+                      <div className="flex items-center justify-between border-b border-[#3E424A] pb-2">
                         <span className="text-xs font-bold text-white font-mono flex items-center space-x-1">
                           <span>📅 Horário #{schIdx + 1}: {schDate.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
                         </span>
@@ -1867,7 +1867,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                           {schContacts.length} contato(s)
                         </span>
                       </div>
-                      <div className="divide-y divide-[#1F2229]/60 text-xs">
+                      <div className="divide-y divide-[#3E424A]/60 text-xs">
                         {schContacts.slice(0, 5).map((c, i) => {
                           let textToRender = customContent;
                           if (randomTopicTemplates.length > 0) {
@@ -1884,7 +1884,7 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
                           );
                         })}
                         {schContacts.length > 5 && (
-                          <p className="text-center text-[10px] text-gray-500 pt-2 font-semibold">
+                          <p className="text-center text-[10px] text-gray-400 pt-2 font-semibold">
                             + {schContacts.length - 5} contato(s) ocultados no preview...
                           </p>
                         )}
@@ -1900,14 +1900,14 @@ export const NewCampaignView: React.FC<NewCampaignViewProps> = React.memo(({
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={() => setStep(2)}
-                className="bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-400 border border-[#1F2229] font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors flex items-center justify-center space-x-1.5"
+                className="bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-400 border border-[#3E424A] font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors flex items-center justify-center space-x-1.5"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Voltar ao Modelo</span>
               </button>
               <button
                 onClick={handleCancelDraft}
-                className="bg-[#0A0C10] hover:bg-[#1A1D23] text-red-400 hover:text-red-300 border border-red-900/30 font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors flex items-center justify-center"
+                className="bg-[#2D2F35] hover:bg-[#3A3D45] text-red-400 hover:text-red-300 border border-red-900/30 font-medium px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors flex items-center justify-center"
               >
                 Cancelar
               </button>

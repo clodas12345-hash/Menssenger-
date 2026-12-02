@@ -375,12 +375,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-2 sm:p-4 overflow-y-auto">
       <div 
-        className="bg-[#0F1115] border border-[#232732] rounded-2xl w-full max-w-3xl text-gray-100 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] my-auto animate-in fade-in zoom-in-95 duration-200"
+        className="bg-[#313339] border border-[#424651] rounded-2xl w-full max-w-3xl text-gray-100 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] my-auto animate-in fade-in zoom-in-95 duration-200"
       >
         {/* Header Premium */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#1E222B] bg-[#0A0C10] shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#3D424B] bg-[#2D2F35] shrink-0">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#8C6D23] flex items-center justify-center text-black shadow-lg shadow-[#D4AF37]/20">
               <Settings className="w-5 h-5 stroke-[2.3]" />
@@ -403,14 +403,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white bg-[#15181E] hover:bg-[#1E222B] rounded-xl border border-[#232732] transition-colors"
+            className="p-2 text-gray-400 hover:text-white bg-[#363940] hover:bg-[#3D424B] rounded-xl border border-[#424651] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Top Segmented Tabs */}
-        <div className="bg-[#12141A] border-b border-[#1E222B] px-3 sm:px-5 flex space-x-1.5 overflow-x-auto no-scrollbar py-2.5 shrink-0">
+        <div className="bg-[#33363D] border-b border-[#3D424B] px-3 sm:px-5 flex space-x-1.5 overflow-x-auto no-scrollbar py-2.5 shrink-0">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -422,7 +422,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   isActive
                     ? 'bg-[#D4AF37] text-black shadow-md shadow-[#D4AF37]/20 font-bold'
-                    : 'text-gray-400 hover:text-gray-200 hover:bg-[#1A1D25]'
+                    : 'text-gray-400 hover:text-gray-200 hover:bg-[#3A3D46]'
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-black' : 'text-gray-400'}`} />
@@ -446,7 +446,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <div className="space-y-4 animate-in fade-in duration-200">
                 
                 {/* Central de Ajuda & Guia Completo */}
-                <div className="bg-[#14171E] border border-[#D4AF37]/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md bg-gradient-to-r from-[#14171E] via-[#14171E] to-[#D4AF37]/10">
+                <div className="bg-[#353840] border border-[#D4AF37]/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md bg-gradient-to-r from-[#353840] via-[#353840] to-[#D4AF37]/10">
                   <div className="flex items-start space-x-3">
                     <div className="p-2.5 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#8C6D23] text-black font-bold shrink-0 shadow-md">
                       <HelpCircle className="w-5 h-5" />
@@ -476,9 +476,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Prefácio & Como Usar o App */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start space-x-3">
-                    <div className="p-2.5 rounded-xl bg-[#0A0C10] border border-[#232732] text-[#D4AF37] shrink-0">
+                    <div className="p-2.5 rounded-xl bg-[#2D2F35] border border-[#424651] text-[#D4AF37] shrink-0">
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
@@ -497,7 +497,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         onClose();
                         onShowTutorial();
                       }}
-                      className="shrink-0 bg-[#1A1D25] hover:bg-[#252932] text-gray-200 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#232732] text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer active:scale-95"
+                      className="shrink-0 bg-[#3A3D46] hover:bg-[#434851] text-gray-200 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#424651] text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer active:scale-95"
                     >
                       <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                       <span>Ver Prefácio</span>
@@ -506,10 +506,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Efeitos Sonoros */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-3.5 flex items-center justify-between">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-3.5 flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <div className="p-2 rounded-lg bg-[#0A0C10] border border-[#232732] text-[#D4AF37]">
-                      {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-gray-500" />}
+                    <div className="p-2 rounded-lg bg-[#2D2F35] border border-[#424651] text-[#D4AF37]">
+                      {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-gray-400" />}
                     </div>
                     <div>
                       <h4 className="font-bold text-white text-xs">Efeitos Sonoros do Disparador</h4>
@@ -523,14 +523,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       onChange={(e) => setSoundEnabled(e.target.checked)}
                       className="sr-only peer"
                     />
-                    <div className="w-10 h-5 bg-[#1F2229] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#D4AF37]"></div>
+                    <div className="w-10 h-5 bg-[#3E424A] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#D4AF37]"></div>
                   </label>
                 </div>
 
                 {/* Modo de Teclado (Numérico ou Alfanumérico) */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center space-x-3">
-                    <div className="p-2 rounded-lg bg-[#0A0C10] border border-[#232732] text-[#D4AF37]">
+                    <div className="p-2 rounded-lg bg-[#2D2F35] border border-[#424651] text-[#D4AF37]">
                       <Smartphone className="w-4 h-4" />
                     </div>
                     <div>
@@ -545,7 +545,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         keyboardMode === 'alphanumeric'
                           ? 'bg-[#D4AF37] text-black shadow-md'
-                          : 'bg-[#0A0C10] text-gray-400 border border-[#232732] hover:text-white'
+                          : 'bg-[#2D2F35] text-gray-400 border border-[#424651] hover:text-white'
                       }`}
                     >
                       Alfanumérico
@@ -556,7 +556,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         keyboardMode === 'numeric'
                           ? 'bg-[#D4AF37] text-black shadow-md'
-                          : 'bg-[#0A0C10] text-gray-400 border border-[#232732] hover:text-white'
+                          : 'bg-[#2D2F35] text-gray-400 border border-[#424651] hover:text-white'
                       }`}
                     >
                       Numérico
@@ -565,20 +565,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Status Automatizado */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-4 space-y-2.5">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-4 space-y-2.5">
                   <div className="flex items-center space-x-2 text-white font-bold text-xs">
                     <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                     <span>Automações Ativas do Sistema</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                    <div className="bg-[#0A0C10] border border-[#1E222B] rounded-lg p-2.5 flex items-center space-x-2.5">
+                    <div className="bg-[#2D2F35] border border-[#3D424B] rounded-lg p-2.5 flex items-center space-x-2.5">
                       <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
                       <div>
                         <p className="text-[11px] font-bold text-white">Canal Nativo Oficial</p>
                         <p className="text-[10px] text-gray-400">WhatsApp Desktop / Web</p>
                       </div>
                     </div>
-                    <div className="bg-[#0A0C10] border border-[#1E222B] rounded-lg p-2.5 flex items-center space-x-2.5">
+                    <div className="bg-[#2D2F35] border border-[#3D424B] rounded-lg p-2.5 flex items-center space-x-2.5">
                       <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
                       <div>
                         <p className="text-[11px] font-bold text-white">DDI Automático</p>
@@ -589,7 +589,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Central de Notificações Shortcut */}
-                <div className="bg-[#14171E] border border-[#D4AF37]/35 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md bg-gradient-to-r from-[#14171E] via-[#14171E] to-[#D4AF37]/10">
+                <div className="bg-[#353840] border border-[#D4AF37]/35 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md bg-gradient-to-r from-[#353840] via-[#353840] to-[#D4AF37]/10">
                   <div className="flex items-start space-x-3">
                     <div className="p-2.5 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 shrink-0">
                       <Bell className="w-5 h-5" />
@@ -617,7 +617,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveTab('notifications')}
-                    className="shrink-0 bg-[#1A1D25] hover:bg-[#252932] text-[#D4AF37] hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#D4AF37]/40 text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer active:scale-95"
+                    className="shrink-0 bg-[#3A3D46] hover:bg-[#434851] text-[#D4AF37] hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#D4AF37]/40 text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer active:scale-95"
                   >
                     <Bell className="w-4 h-4 text-[#D4AF37]" />
                     <span>Ver Diretrizes</span>
@@ -632,8 +632,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <div className="space-y-4 animate-in fade-in duration-200">
                 
                 {/* Painel de Eventos Nativos Ticar/Desmarcar */}
-                <div className="bg-[#14171E] border border-[#A88B4B]/40 rounded-xl p-4 space-y-3 shadow-md">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#232732] pb-3">
+                <div className="bg-[#353840] border border-[#A88B4B]/40 rounded-xl p-4 space-y-3 shadow-md">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#424651] pb-3">
                     <div className="flex items-center space-x-2.5">
                       <div className="p-1.5 rounded-lg bg-[#A88B4B]/20 text-[#A88B4B] border border-[#A88B4B]/40 shrink-0">
                         <Sliders className="w-4 h-4" />
@@ -659,7 +659,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       >
                         Marcar Todas
                       </button>
-                      <span className="text-gray-600">|</span>
+                      <span className="text-gray-400">|</span>
                       <button
                         type="button"
                         onClick={() => setNotificationToggles({
@@ -694,15 +694,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           key={item.key}
                           className={`flex items-start space-x-2.5 p-2.5 rounded-lg border cursor-pointer transition-all ${
                             isChecked 
-                              ? 'bg-[#181C26] border-[#A88B4B]/50 text-white' 
-                              : 'bg-[#0A0C10] border-[#1E222B] text-gray-500 opacity-70'
+                              ? 'bg-[#383D47] border-[#A88B4B]/50 text-white' 
+                              : 'bg-[#2D2F35] border-[#3D424B] text-gray-400 opacity-70'
                           }`}
                         >
                           <input
                             type="checkbox"
                             checked={isChecked}
                             onChange={(e) => setNotificationToggles(prev => ({ ...prev, [item.key]: e.target.checked }))}
-                            className="mt-0.5 rounded border-gray-700 bg-gray-900 text-[#A88B4B] focus:ring-[#A88B4B] w-4 h-4 cursor-pointer"
+                            className="mt-0.5 rounded border-gray-700 bg-[#383D4A] text-[#A88B4B] focus:ring-[#A88B4B] w-4 h-4 cursor-pointer"
                           />
                           <div className="flex-1 min-w-0">
                             <div className="text-xs font-bold truncate">{item.label}</div>
@@ -715,8 +715,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* 1. Status & Teste Prático */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-4 shadow-md space-y-3.5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#1E222B]">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-4 shadow-md space-y-3.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#3D424B]">
                     <div className="flex items-start space-x-3">
                       <div className={`p-2.5 rounded-xl shrink-0 ${
                         notificationStatus === 'granted' 
@@ -772,7 +772,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         type="button"
                         disabled={testNotifLoading}
                         onClick={handleTestNotification}
-                        className="bg-[#0A0C10] hover:bg-[#1A1D25] text-white font-bold py-2 px-3.5 rounded-xl border border-[#232732] hover:border-[#D4AF37]/50 text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                        className="bg-[#2D2F35] hover:bg-[#3A3D46] text-white font-bold py-2 px-3.5 rounded-xl border border-[#424651] hover:border-[#D4AF37]/50 text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                       >
                         <Radio className={`w-3.5 h-3.5 text-[#D4AF37] ${testNotifLoading ? 'animate-pulse' : ''}`} />
                         <span>{testNotifLoading ? 'Disparando...' : 'Testar Notificação Agora'}</span>
@@ -792,15 +792,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-gray-300 pt-1">
-                    <div className="bg-[#0A0C10] border border-[#1E222B] p-2.5 rounded-lg flex items-center space-x-2">
+                    <div className="bg-[#2D2F35] border border-[#3D424B] p-2.5 rounded-lg flex items-center space-x-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span>Canal Heads-Up de Alta Prioridade</span>
                     </div>
-                    <div className="bg-[#0A0C10] border border-[#1E222B] p-2.5 rounded-lg flex items-center space-x-2">
+                    <div className="bg-[#2D2F35] border border-[#3D424B] p-2.5 rounded-lg flex items-center space-x-2">
                       <Zap className="w-4 h-4 text-amber-400 shrink-0" />
                       <span>Vibração e Áudio de Disparo Ativos</span>
                     </div>
-                    <div className="bg-[#0A0C10] border border-[#1E222B] p-2.5 rounded-lg flex items-center space-x-2">
+                    <div className="bg-[#2D2F35] border border-[#3D424B] p-2.5 rounded-lg flex items-center space-x-2">
                       <BatteryCharging className="w-4 h-4 text-blue-400 shrink-0" />
                       <span>Compatível com Android e PWA</span>
                     </div>
@@ -808,7 +808,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* 2. Diagnóstico: Por que a notificação NÃO ESTÁ SUBINDO? */}
-                <div className="bg-[#14171E] border border-red-500/30 rounded-xl p-4 space-y-3 shadow-md bg-gradient-to-br from-[#14171E] via-[#14171E] to-red-950/20">
+                <div className="bg-[#353840] border border-red-500/30 rounded-xl p-4 space-y-3 shadow-md bg-gradient-to-br from-[#353840] via-[#353840] to-red-950/20">
                   <div className="flex items-center space-x-2.5">
                     <div className="p-1.5 rounded-lg bg-red-500/20 text-red-400 border border-red-500/40">
                       <AlertTriangle className="w-4 h-4" />
@@ -825,7 +825,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     {/* Causa 1 */}
-                    <div className="bg-[#0A0C10] border border-[#232732] p-3 rounded-xl space-y-1.5">
+                    <div className="bg-[#2D2F35] border border-[#424651] p-3 rounded-xl space-y-1.5">
                       <div className="flex items-center space-x-2 text-red-400 font-bold text-xs">
                         <span className="w-5 h-5 rounded-full bg-red-500/20 flex items-center justify-center text-[10px]">1</span>
                         <span>Permissão Bloqueada no Sistema</span>
@@ -833,13 +833,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       <p className="text-[11px] text-gray-300 leading-relaxed">
                         No <strong>Android 13+</strong>, se a permissão foi negada no primeiro prompt, o sistema não exibe mais alertas automaticamente.
                       </p>
-                      <div className="text-[10px] text-emerald-400 font-medium bg-[#14171E] p-1.5 rounded border border-[#1E222B]">
+                      <div className="text-[10px] text-emerald-400 font-medium bg-[#353840] p-1.5 rounded border border-[#3D424B]">
                         💡 <strong>Como resolver:</strong> Acesse as Configurações do Android &gt; Apps &gt; GKD Messenger &gt; Notificações &gt; Marque <strong>"Permitir Notificações"</strong>.
                       </div>
                     </div>
 
                     {/* Causa 2 */}
-                    <div className="bg-[#0A0C10] border border-[#232732] p-3 rounded-xl space-y-1.5">
+                    <div className="bg-[#2D2F35] border border-[#424651] p-3 rounded-xl space-y-1.5">
                       <div className="flex items-center space-x-2 text-amber-400 font-bold text-xs">
                         <span className="w-5 h-5 rounded-full bg-amber-500/20 flex items-center justify-center text-[10px]">2</span>
                         <span>Economia de Bateria / App Suspenso</span>
@@ -847,13 +847,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       <p className="text-[11px] text-gray-300 leading-relaxed">
                         Fabricantes como <strong>Samsung, Xiaomi (MIUI) e Motorola</strong> fecham aplicativos em segundo plano para poupar bateria assim que a tela apaga.
                       </p>
-                      <div className="text-[10px] text-emerald-400 font-medium bg-[#14171E] p-1.5 rounded border border-[#1E222B]">
+                      <div className="text-[10px] text-emerald-400 font-medium bg-[#353840] p-1.5 rounded border border-[#3D424B]">
                         💡 <strong>Como resolver:</strong> Vá em Configurações &gt; Apps &gt; GKD Messenger &gt; Bateria &gt; Selecione <strong>"Sem Restrições"</strong> (ou "Não Otimizar").
                       </div>
                     </div>
 
                     {/* Causa 3 */}
-                    <div className="bg-[#0A0C10] border border-[#232732] p-3 rounded-xl space-y-1.5">
+                    <div className="bg-[#2D2F35] border border-[#424651] p-3 rounded-xl space-y-1.5">
                       <div className="flex items-center space-x-2 text-blue-400 font-bold text-xs">
                         <span className="w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center text-[10px]">3</span>
                         <span>Canal de Notificação em Modo Silencioso</span>
@@ -861,13 +861,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       <p className="text-[11px] text-gray-300 leading-relaxed">
                         No Android 8+, notificações precisam de um canal de <strong>Alta Importância (Heads-Up)</strong> para descer da tela. Se estiver em "Silencioso", não sobe.
                       </p>
-                      <div className="text-[10px] text-emerald-400 font-medium bg-[#14171E] p-1.5 rounded border border-[#1E222B]">
+                      <div className="text-[10px] text-emerald-400 font-medium bg-[#353840] p-1.5 rounded border border-[#3D424B]">
                         💡 <strong>Resolvido pelo App:</strong> O GKD Messenger força automaticamente a criação do canal prioritário com importância máxima e som ativo.
                       </div>
                     </div>
 
                     {/* Causa 4 */}
-                    <div className="bg-[#0A0C10] border border-[#232732] p-3 rounded-xl space-y-1.5">
+                    <div className="bg-[#2D2F35] border border-[#424651] p-3 rounded-xl space-y-1.5">
                       <div className="flex items-center space-x-2 text-purple-400 font-bold text-xs">
                         <span className="w-5 h-5 rounded-full bg-purple-500/20 flex items-center justify-center text-[10px]">4</span>
                         <span>Modo Não Perturbe (DND) ou Foco</span>
@@ -875,14 +875,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       <p className="text-[11px] text-gray-300 leading-relaxed">
                         Se o aparelho estiver no modo <strong>Não Perturbe</strong> ou <strong>Modo Foco</strong>, todas as notificações flutuantes e toques são silenciados pelo celular.
                       </p>
-                      <div className="text-[10px] text-emerald-400 font-medium bg-[#14171E] p-1.5 rounded border border-[#1E222B]">
+                      <div className="text-[10px] text-emerald-400 font-medium bg-[#353840] p-1.5 rounded border border-[#3D424B]">
                         💡 <strong>Como resolver:</strong> Desative temporariamente o Não Perturbe ou autorize exceções para o app na central de notificações.
                       </div>
                     </div>
                   </div>
 
                   {/* Causa 5 (Navegador) */}
-                  <div className="bg-[#0A0C10] border border-[#232732] p-3 rounded-xl space-y-1">
+                  <div className="bg-[#2D2F35] border border-[#424651] p-3 rounded-xl space-y-1">
                     <div className="flex items-center space-x-2 text-cyan-400 font-bold text-xs">
                       <span className="w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center text-[10px]">5</span>
                       <span>Navegador Mobile (Chrome Android / PWA)</span>
@@ -894,7 +894,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* 3. O que PODE colocar nas notificações */}
-                <div className="bg-[#14171E] border border-emerald-500/30 rounded-xl p-4 space-y-3 shadow-md">
+                <div className="bg-[#353840] border border-emerald-500/30 rounded-xl p-4 space-y-3 shadow-md">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2.5">
                       <div className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
@@ -915,7 +915,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Título Curto e Objetivo (20 a 50 caracteres)</span>
@@ -925,7 +925,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Corpo Direto ao Ponto (40 a 160 caracteres)</span>
@@ -935,7 +935,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Emojis Visuais Estratégicos</span>
@@ -945,7 +945,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Contadores e Variáveis Úteis</span>
@@ -955,7 +955,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Tag Única de Agrupamento</span>
@@ -965,7 +965,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Alerta Sonoro e Vibração Nativa</span>
@@ -978,7 +978,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* 4. O que NÃO PODE colocar nas notificações */}
-                <div className="bg-[#14171E] border border-red-500/30 rounded-xl p-4 space-y-3 shadow-md">
+                <div className="bg-[#353840] border border-red-500/30 rounded-xl p-4 space-y-3 shadow-md">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2.5">
                       <div className="p-1.5 rounded-lg bg-red-500/20 text-red-400 border border-red-500/40">
@@ -999,7 +999,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-red-400 font-bold text-xs">
                         <X className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Textos Longos ou Redações Inteiras (&gt; 200 caracteres)</span>
@@ -1009,7 +1009,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-red-400 font-bold text-xs">
                         <X className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Código HTML ou Tags de Estilo (&lt;b&gt;, &lt;br&gt;, &lt;span&gt;)</span>
@@ -1019,7 +1019,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-red-400 font-bold text-xs">
                         <X className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Links URL Soltos no Meio do Texto</span>
@@ -1029,7 +1029,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-red-400 font-bold text-xs">
                         <X className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Ícone Colorido com Fundo Opaco (smallIcon)</span>
@@ -1039,7 +1039,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-red-400 font-bold text-xs">
                         <X className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Anexos de Arquivos Pesados (PDFs, Áudios, Imagens)</span>
@@ -1049,7 +1049,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0A0C10] rounded-xl border border-[#232732] space-y-1">
+                    <div className="p-3 bg-[#2D2F35] rounded-xl border border-[#424651] space-y-1">
                       <div className="flex items-center space-x-2 text-red-400 font-bold text-xs">
                         <X className="w-3.5 h-3.5 stroke-[3]" />
                         <span>Senhas, Códigos ou Informações Confidenciais</span>
@@ -1074,7 +1074,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     ? 'bg-red-950/30 border-red-600/60'
                     : isLimitReached
                      ? 'bg-red-950/20 border-red-500/40'
-                     : 'bg-[#14171E] border-[#232732]'
+                     : 'bg-[#353840] border-[#424651]'
                 }`}>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center space-x-3">
@@ -1101,7 +1101,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </div>
 
                   {/* Progress Bar */}
-                  <div className="w-full bg-[#0A0C10] h-2 rounded-full overflow-hidden border border-[#232732] mb-3">
+                  <div className="w-full bg-[#2D2F35] h-2 rounded-full overflow-hidden border border-[#424651] mb-3">
                     <div 
                       className={`h-full transition-all duration-300 ${
                         isBlocked24h ? 'bg-red-500' : isLimitReached ? 'bg-red-500' : 'bg-gradient-to-r from-[#D4AF37] to-amber-500'
@@ -1110,7 +1110,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     />
                   </div>
 
-                  <div className="text-[11px] text-gray-300 mb-3 bg-[#0A0C10] p-3 rounded-lg border border-[#232732]">
+                  <div className="text-[11px] text-gray-300 mb-3 bg-[#2D2F35] p-3 rounded-lg border border-[#424651]">
                     {isBlocked24h
                       ? `🚫 O disparador está pausado por 24 horas para proteção do número. Libera em ${blockedDateStr} às ${blockedTimeStr}.`
                       : isLimitReached
@@ -1127,7 +1127,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       <select
                         value={maxMessagesPer24Hours}
                         onChange={(e) => setMaxMessagesPer24Hours(Number(e.target.value))}
-                        className="w-full bg-[#0A0C10] border border-[#232732] rounded-lg p-2 text-xs text-gray-200 focus:outline-none focus:border-[#D4AF37] font-mono font-bold"
+                        className="w-full bg-[#2D2F35] border border-[#424651] rounded-lg p-2 text-xs text-gray-200 focus:outline-none focus:border-[#D4AF37] font-mono font-bold"
                       >
                         <option value={50}>50 mensagens / 24h (Chips Novos)</option>
                         <option value={70}>70 mensagens / 24h (Conservador)</option>
@@ -1167,7 +1167,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Gestão de Chips */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-4 space-y-3">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <Smartphone className="w-4 h-4 text-[#D4AF37]" />
@@ -1190,7 +1190,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           className={`p-3 rounded-xl border flex items-center justify-between transition-all ${
                             isCurrentActive
                               ? 'bg-[#D4AF37]/10 border-[#D4AF37]/60'
-                              : 'bg-[#0A0C10] border-[#232732] hover:border-gray-700'
+                              : 'bg-[#2D2F35] border-[#424651] hover:border-gray-700'
                           }`}
                         >
                           <div className="flex items-center space-x-3">
@@ -1230,7 +1230,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                     onResetChipLogs(chip.id);
                                   }
                                 }}
-                                className="text-[10px] text-gray-400 hover:text-amber-300 px-2 py-1 bg-[#1A1D25] rounded-lg border border-[#232732] cursor-pointer"
+                                className="text-[10px] text-gray-400 hover:text-amber-300 px-2 py-1 bg-[#3A3D46] rounded-lg border border-[#424651] cursor-pointer"
                               >
                                 Zerar Manualmente
                               </button>
@@ -1239,7 +1239,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleDeleteChip(chip.id)}
-                                className="p-1.5 text-gray-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
+                                className="p-1.5 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
                                 title="Excluir chip"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -1258,12 +1258,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       value={newChipName}
                       onChange={(e) => setNewChipName(e.target.value)}
                       placeholder="Nome de novo chip (ex: Linha Vendas 2)"
-                      className="flex-1 bg-[#0A0C10] border border-[#232732] rounded-lg px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-[#D4AF37]"
+                      className="flex-1 bg-[#2D2F35] border border-[#424651] rounded-lg px-3 py-2 text-xs text-gray-100 focus:outline-none focus:border-[#D4AF37]"
                     />
                     <button
                       type="button"
                       onClick={handleAddChip}
-                      className="bg-[#1A1D25] hover:bg-[#252932] text-white px-3 py-2 rounded-lg border border-[#232732] text-xs font-bold flex items-center space-x-1.5 transition-all cursor-pointer"
+                      className="bg-[#3A3D46] hover:bg-[#434851] text-white px-3 py-2 rounded-lg border border-[#424651] text-xs font-bold flex items-center space-x-1.5 transition-all cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Adicionar</span>
@@ -1279,7 +1279,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <div className="space-y-4 animate-in fade-in duration-200">
                 
                 {/* Master Switch Regras */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-4 flex items-center justify-between">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-4 flex items-center justify-between">
                   <div className="flex items-center space-x-3">
                     <div className="p-2.5 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">
                       <ShieldCheck className="w-5 h-5" />
@@ -1301,14 +1301,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       onChange={(e) => setEnableSendingRules(e.target.checked)}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-[#1F2229] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D4AF37]"></div>
+                    <div className="w-11 h-6 bg-[#3E424A] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D4AF37]"></div>
                   </label>
                 </div>
 
                 {/* Sub-regras */}
                 {enableSendingRules && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="bg-[#14171E] border border-[#232732] rounded-xl p-3.5 flex items-start space-x-3">
+                    <div className="bg-[#353840] border border-[#424651] rounded-xl p-3.5 flex items-start space-x-3">
                       <SunMoon className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                       <div className="flex-1">
                         <label className="flex items-center justify-between cursor-pointer">
@@ -1317,7 +1317,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             type="checkbox"
                             checked={ruleNighttime}
                             onChange={(e) => setRuleNighttime(e.target.checked)}
-                            className="rounded bg-[#0A0C10] border-[#232732] text-[#D4AF37] focus:ring-0 cursor-pointer"
+                            className="rounded bg-[#2D2F35] border-[#424651] text-[#D4AF37] focus:ring-0 cursor-pointer"
                           />
                         </label>
                         <p className="text-[10px] text-gray-400 mt-1">
@@ -1326,7 +1326,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="bg-[#14171E] border border-[#232732] rounded-xl p-3.5 flex items-start space-x-3">
+                    <div className="bg-[#353840] border border-[#424651] rounded-xl p-3.5 flex items-start space-x-3">
                       <Shield className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                       <div className="flex-1">
                         <label className="flex items-center justify-between cursor-pointer">
@@ -1335,7 +1335,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             type="checkbox"
                             checked={ruleDailyLimit}
                             onChange={(e) => setRuleDailyLimit(e.target.checked)}
-                            className="rounded bg-[#0A0C10] border-[#232732] text-[#D4AF37] focus:ring-0 cursor-pointer"
+                            className="rounded bg-[#2D2F35] border-[#424651] text-[#D4AF37] focus:ring-0 cursor-pointer"
                           />
                         </label>
                         <p className="text-[10px] text-gray-400 mt-1">
@@ -1344,7 +1344,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="bg-[#14171E] border border-[#232732] rounded-xl p-3.5 flex items-start space-x-3">
+                    <div className="bg-[#353840] border border-[#424651] rounded-xl p-3.5 flex items-start space-x-3">
                       <CalendarCheck2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
                       <div className="flex-1">
                         <label className="flex items-center justify-between cursor-pointer">
@@ -1353,7 +1353,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             type="checkbox"
                             checked={ruleSundayAlert}
                             onChange={(e) => setRuleSundayAlert(e.target.checked)}
-                            className="rounded bg-[#0A0C10] border-[#232732] text-[#D4AF37] focus:ring-0 cursor-pointer"
+                            className="rounded bg-[#2D2F35] border-[#424651] text-[#D4AF37] focus:ring-0 cursor-pointer"
                           />
                         </label>
                         <p className="text-[10px] text-gray-400 mt-1">
@@ -1362,7 +1362,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="bg-[#14171E] border border-[#232732] rounded-xl p-3.5 flex items-start space-x-3">
+                    <div className="bg-[#353840] border border-[#424651] rounded-xl p-3.5 flex items-start space-x-3">
                       <CopyCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                       <div className="flex-1">
                         <label className="flex items-center justify-between cursor-pointer">
@@ -1371,7 +1371,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             type="checkbox"
                             checked={ruleDoubleMessage}
                             onChange={(e) => setRuleDoubleMessage(e.target.checked)}
-                            className="rounded bg-[#0A0C10] border-[#232732] text-[#D4AF37] focus:ring-0 cursor-pointer"
+                            className="rounded bg-[#2D2F35] border-[#424651] text-[#D4AF37] focus:ring-0 cursor-pointer"
                           />
                         </label>
                         <p className="text-[10px] text-gray-400 mt-1">
@@ -1383,7 +1383,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 )}
 
                 {/* Filtros e Priorização da Agenda */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-4 space-y-3">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-4 space-y-3">
                   <div className="flex items-center space-x-2">
                     <Filter className="w-4 h-4 text-[#D4AF37]" />
                     <h4 className="font-bold text-white text-xs uppercase tracking-wider">
@@ -1405,13 +1405,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     ].map((item) => (
                       <label 
                         key={item.label}
-                        className="flex items-center space-x-2.5 p-2.5 rounded-lg bg-[#0A0C10] border border-[#232732] hover:border-gray-700 cursor-pointer transition-colors"
+                        className="flex items-center space-x-2.5 p-2.5 rounded-lg bg-[#2D2F35] border border-[#424651] hover:border-gray-700 cursor-pointer transition-colors"
                       >
                         <input
                           type="checkbox"
                           checked={item.checked}
                           onChange={(e) => item.setChecked(e.target.checked)}
-                          className="rounded bg-[#14171E] border-[#232732] text-[#D4AF37] focus:ring-0 cursor-pointer"
+                          className="rounded bg-[#353840] border-[#424651] text-[#D4AF37] focus:ring-0 cursor-pointer"
                         />
                         <span className="text-xs text-gray-300 font-medium">{item.label}</span>
                       </label>
@@ -1427,7 +1427,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <div className="space-y-4 animate-in fade-in duration-200">
                 
                 {/* Prefácio & Tutorial Modal */}
-                <div className="bg-[#14171E] border border-[#D4AF37]/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+                <div className="bg-[#353840] border border-[#D4AF37]/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
                   <div className="flex items-start space-x-3">
                     <div className="p-2.5 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#8C6D23] text-black font-bold shrink-0 shadow-md">
                       <Sparkles className="w-5 h-5" />
@@ -1456,7 +1456,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Permissões & Dispositivo */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start space-x-3">
                     <div className="p-2.5 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30 shrink-0">
                       <Shield className="w-5 h-5" />
@@ -1477,7 +1477,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       onClose();
                       if (onOpenPermissions) onOpenPermissions();
                     }}
-                    className="shrink-0 bg-[#1A1D25] hover:bg-[#252932] text-gray-200 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#232732] text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer"
+                    className="shrink-0 bg-[#3A3D46] hover:bg-[#434851] text-gray-200 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#424651] text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer"
                   >
                     <Shield className="w-4 h-4 text-blue-400" />
                     <span>Ver Permissões</span>
@@ -1485,7 +1485,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Backup & Restauração JSON */}
-                <div className="bg-[#14171E] border border-[#232732] rounded-xl p-4 space-y-3">
+                <div className="bg-[#353840] border border-[#424651] rounded-xl p-4 space-y-3">
                   <div className="flex items-center space-x-2">
                     <Database className="w-4 h-4 text-[#D4AF37]" />
                     <h4 className="font-bold text-white text-xs uppercase tracking-wider">
@@ -1514,7 +1514,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <button
                       type="button"
                       onClick={handleExportJson}
-                      className="bg-[#0A0C10] hover:bg-[#1A1D25] text-gray-200 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#232732] hover:border-[#D4AF37]/50 text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-sm active:scale-95"
+                      className="bg-[#2D2F35] hover:bg-[#3A3D46] text-gray-200 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#424651] hover:border-[#D4AF37]/50 text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-sm active:scale-95"
                     >
                       <Download className="w-4 h-4 text-[#D4AF37]" />
                       <span>Exportar Backup (JSON)</span>
@@ -1523,7 +1523,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="bg-[#0A0C10] hover:bg-[#1A1D25] text-gray-200 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#232732] hover:border-[#D4AF37]/50 text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-sm active:scale-95"
+                      className="bg-[#2D2F35] hover:bg-[#3A3D46] text-gray-200 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-[#424651] hover:border-[#D4AF37]/50 text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-sm active:scale-95"
                     >
                       <Upload className="w-4 h-4 text-[#D4AF37]" />
                       <span>Restaurar Backup</span>
@@ -1553,8 +1553,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   )}
 
                   {/* Sincronização com o Firestore */}
-                  <div className="pt-3 border-t border-[#232732] space-y-3">
-                    <div className="bg-[#12141A] border border-[#2A2E39] rounded-xl p-3.5 space-y-3">
+                  <div className="pt-3 border-t border-[#424651] space-y-3">
+                    <div className="bg-[#33363D] border border-[#474C57] rounded-xl p-3.5 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center space-x-2">
                           <Cloud className={`w-4 h-4 ${cloudSyncKey ? 'text-emerald-400' : 'text-gray-400'}`} />
@@ -1617,7 +1617,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </div>
 
                       {/* Chave de Sincronização / Restauração na Nuvem */}
-                      <div className="bg-[#181B24] border border-[#2A2E39] rounded-lg p-2.5 space-y-2">
+                      <div className="bg-[#383C45] border border-[#474C57] rounded-lg p-2.5 space-y-2">
                         <div className="flex items-center justify-between">
                           <label className="text-[11px] font-semibold text-gray-300 flex items-center space-x-1.5">
                             <Key className="w-3.5 h-3.5 text-amber-400" />
@@ -1635,7 +1635,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               saveLocalSyncKey(cleaned);
                             }}
                             placeholder="Ex: GKD-7F8K2M ou seu e-mail"
-                            className="flex-1 bg-[#0F1117] border border-[#2A2E39] focus:border-amber-500/60 rounded-lg px-2.5 py-1.5 text-xs text-amber-200 font-mono tracking-wider focus:outline-none transition-colors"
+                            className="flex-1 bg-[#31333B] border border-[#474C57] focus:border-amber-500/60 rounded-lg px-2.5 py-1.5 text-xs text-amber-200 font-mono tracking-wider focus:outline-none transition-colors"
                           />
                           <button
                             type="button"
@@ -1646,7 +1646,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               setTimeout(() => setCopiedKey(false), 2000);
                             }}
                             title="Copiar chave de backup"
-                            className="bg-[#2A2E39] hover:bg-[#343A48] text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg text-xs flex items-center space-x-1 transition-colors cursor-pointer shrink-0 font-medium"
+                            className="bg-[#474C57] hover:bg-[#505664] text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg text-xs flex items-center space-x-1 transition-colors cursor-pointer shrink-0 font-medium"
                           >
                             {copiedKey ? (
                               <>
@@ -1802,7 +1802,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Suporte WhatsApp */}
-                <div className="bg-[#14171E] border border-emerald-500/25 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#353840] border border-emerald-500/25 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start space-x-3">
                     <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
                       <MessageCircle className="w-5 h-5" />
@@ -1836,7 +1836,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* Sticky Footer */}
-          <div className="px-5 py-3.5 border-t border-[#1E222B] bg-[#0A0C10] shrink-0 flex items-center justify-between gap-3">
+          <div className="px-5 py-3.5 border-t border-[#3D424B] bg-[#2D2F35] shrink-0 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={async () => {
@@ -1844,7 +1844,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   onClose();
                 }
               }}
-              className="px-4 py-2.5 rounded-xl text-gray-400 hover:text-white text-xs hover:bg-[#1A1D25] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl text-gray-400 hover:text-white text-xs hover:bg-[#3A3D46] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
             >
               Cancelar
             </button>

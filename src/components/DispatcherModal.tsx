@@ -365,12 +365,15 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
       chipName: cChipName
     };
 
+    if (isSuccess) {
+      incrementMessageCount(contactToUse.id, contactToUse.phone);
+    }
+
     if (onUpdateCampaignProgress) {
       onUpdateCampaignProgress(campaign.id, isSuccess ? 1 : 0, isSuccess ? 0 : 1, logItem);
     }
 
     if (isSuccess) {
-      incrementMessageCount(contactToUse.id);
       setSessionCounts(prev => {
         const isSuporte = (cChipName || '').toLowerCase().includes('suporte') || (cChipName || '').toLowerCase().includes('support');
         if (isSuporte) return { ...prev, suporte: prev.suporte + 1 };
@@ -493,13 +496,13 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
   const progressPercent = total > 0 ? Math.round((currentIndex / total) * 100) : 0;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#000000]/95 flex flex-col items-center justify-center p-2 sm:p-4 overflow-y-auto no-scrollbar">
-      <div className="w-full max-w-[420px] max-h-[96dvh] sm:max-h-[90vh] bg-[#0E0E10] border border-[#262629] rounded-xl flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#242832]/95 flex flex-col items-center justify-center p-2 sm:p-4 overflow-y-auto no-scrollbar">
+      <div className="w-full max-w-[420px] max-h-[96dvh] sm:max-h-[90vh] bg-[#303135] border border-[#44454A] rounded-xl flex flex-col shadow-2xl overflow-hidden">
         
         {/* Top Header - Always Sticky at the top */}
-        <div className="sticky top-0 z-30 bg-[#0E0E10] border-b border-[#262629] p-3 sm:p-4 flex items-center justify-between gap-2 shrink-0">
+        <div className="sticky top-0 z-30 bg-[#303135] border-b border-[#44454A] p-3 sm:p-4 flex items-center justify-between gap-2 shrink-0">
           <div className="flex gap-2.5 items-center min-w-0">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg border border-[#A88B4B]/40 flex items-center justify-center shrink-0 bg-[#161619]">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg border border-[#A88B4B]/40 flex items-center justify-center shrink-0 bg-[#37383C]">
                <Send className="w-5 h-5 text-[#A88B4B] transform -rotate-12" />
             </div>
             <div className="min-w-0">
@@ -532,7 +535,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
 
             <button 
               onClick={handleOpenReschedule}
-              className="flex items-center gap-1.5 bg-[#221A0F] hover:bg-[#332716] text-[#A88B4B] hover:text-[#D4AF37] border border-[#A88B4B]/50 hover:border-[#A88B4B] px-3.5 py-2 rounded-lg text-xs font-bold transition-all shadow-md active:scale-95"
+              className="flex items-center gap-1.5 bg-[#413B34] hover:bg-[#4F463A] text-[#A88B4B] hover:text-[#D4AF37] border border-[#A88B4B]/50 hover:border-[#A88B4B] px-3.5 py-2 rounded-lg text-xs font-bold transition-all shadow-md active:scale-95"
               title="Abrir página para Reagendar Disparos"
             >
               <Clock className="w-4 h-4 text-[#A88B4B]" />
@@ -541,7 +544,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
 
             <button 
               onClick={() => setShowAdiarOptions(!showAdiarOptions)}
-              className="bg-[#221A0F] hover:bg-[#332716] text-[#A88B4B] hover:text-[#D4AF37] border border-[#A88B4B]/50 hover:border-[#A88B4B] p-2 rounded-lg text-xs font-bold transition-all active:scale-95"
+              className="bg-[#413B34] hover:bg-[#4F463A] text-[#A88B4B] hover:text-[#D4AF37] border border-[#A88B4B]/50 hover:border-[#A88B4B] p-2 rounded-lg text-xs font-bold transition-all active:scale-95"
               title="Mais opções de adiamento"
             >
               <ChevronDown className="w-3.5 h-3.5 text-[#A88B4B]" />
@@ -549,14 +552,14 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
 
             {showAdiarOptions && (
               <div 
-                className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
+                className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
                 onClick={() => setShowAdiarOptions(false)}
               >
                 <div 
-                  className="w-full max-w-[320px] bg-[#161619] border-2 border-[#A88B4B]/60 rounded-2xl p-4 shadow-2xl flex flex-col gap-1.5 max-h-[85vh] overflow-y-auto no-scrollbar animate-scale-up"
+                  className="w-full max-w-[320px] bg-[#37383C] border-2 border-[#A88B4B]/60 rounded-2xl p-4 shadow-2xl flex flex-col gap-1.5 max-h-[85vh] overflow-y-auto no-scrollbar animate-scale-up"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="flex items-center justify-between pb-2 border-b border-[#262629]">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#44454A]">
                     <span className="text-xs font-black uppercase text-[#A88B4B] tracking-[0.1em]">
                       Opções e Adiamentos
                     </span>
@@ -572,27 +575,27 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                   <div className="flex flex-col gap-1.5 mt-1.5">
                     <button
                       onClick={handleOpenReschedule}
-                      className="w-full text-left px-3.5 py-2.5 text-xs font-bold text-[#A88B4B] bg-[#221A0F] hover:bg-[#332716] border border-[#A88B4B]/30 rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-3.5 py-2.5 text-xs font-bold text-[#A88B4B] bg-[#413B34] hover:bg-[#4F463A] border border-[#A88B4B]/30 rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
                     >
                       <Clock className="w-4 h-4 text-[#A88B4B]" /> 📅 Reagendar Disparos
                     </button>
 
-                    <div className="my-1 border-t border-[#262629]/60" />
+                    <div className="my-1 border-t border-[#44454A]/60" />
 
                     <button
                       onClick={() => handlePostponeMinutes(45)}
-                      className="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-amber-300 hover:bg-[#221A0F] rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-amber-300 hover:bg-[#413B34] rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
                     >
                       <Clock className="w-4 h-4 text-amber-400" /> Adiar +45 Minutos
                     </button>
                     <button
                       onClick={() => handlePostponeMinutes(60)}
-                      className="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-amber-300 hover:bg-[#221A0F] rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-amber-300 hover:bg-[#413B34] rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
                     >
                       <Clock className="w-4 h-4 text-amber-400" /> Adiar +1 Hora
                     </button>
 
-                    <div className="my-1 border-t border-[#262629]/60" />
+                    <div className="my-1 border-t border-[#44454A]/60" />
 
                     <div className="px-3 py-1 text-[10px] font-black uppercase text-[#A88B4B] tracking-[0.1em]">
                       Ações do Contato
@@ -603,7 +606,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                         setShowAdiarOptions(false);
                         handleSkip();
                       }}
-                      className="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-gray-200 hover:bg-[#262629] rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-gray-200 hover:bg-[#44454A] rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
                     >
                       <Clock className="w-4 h-4 text-gray-400" /> Já enviei
                     </button>
@@ -657,13 +660,13 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
         </div>
 
         {/* Progress & Remaining Contacts Bar */}
-        <div className="bg-[#121316] border-b border-[#262629] px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
+        <div className="bg-[#33353A] border-b border-[#44454A] px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Progresso:</span>
             <span className="text-white font-extrabold text-[11px] font-mono">
               {currentIndex} / {total}
             </span>
-            <span className="text-[10px] text-gray-500 font-mono">
+            <span className="text-[10px] text-gray-400 font-mono">
               ({progressPercent}%)
             </span>
           </div>
@@ -676,7 +679,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
             </span>
           </div>
         </div>
-        <div className="w-full bg-[#1C1F26] h-1 shrink-0">
+        <div className="w-full bg-[#3C3F47] h-1 shrink-0">
           <div 
             className="bg-gradient-to-r from-amber-500 via-emerald-400 to-emerald-500 h-1 transition-all duration-300"
             style={{ width: `${Math.min(100, progressPercent)}%` }}
@@ -687,7 +690,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
         <div className="overflow-y-auto flex-1 overscroll-contain no-scrollbar">
           {/* Card Anexado Section */}
           {(campaign.cardId || campaign.cardTitle || activeCardImageUrl) && (
-            <div className="p-3.5 border-b border-[#262629] bg-[#121316] flex flex-wrap items-center justify-between gap-2">
+            <div className="p-3.5 border-b border-[#44454A] bg-[#33353A] flex flex-wrap items-center justify-between gap-2">
                <div className="flex items-center gap-2.5 min-w-0">
                  <div className="w-9 h-7 rounded border border-[#A88B4B]/50 flex items-center justify-center shrink-0 bg-black/40 overflow-hidden shadow-inner">
                    {activeCardImageUrl ? (
@@ -713,7 +716,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                  <button
                    type="button"
                    onClick={handleCopyCard}
-                   className={`p-1.5 ${copiedCardStatus ? 'bg-emerald-950/80 border-emerald-500/80 text-emerald-300' : 'bg-[#1C1F26] hover:bg-[#282D37] border-[#333842] text-gray-300 hover:text-white'} border rounded-md text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer`}
+                   className={`p-1.5 ${copiedCardStatus ? 'bg-emerald-950/80 border-emerald-500/80 text-emerald-300' : 'bg-[#3C3F47] hover:bg-[#464B55] border-[#4F545F] text-gray-300 hover:text-white'} border rounded-md text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer`}
                    title="Copiar foto para área de transferência"
                  >
                    {copiedCardStatus ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-amber-400" />}
@@ -723,7 +726,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                  <button
                    type="button"
                    onClick={handleShareCard}
-                   className={`p-1.5 ${shareStatus ? 'bg-blue-950/80 border-blue-500/80 text-blue-300' : 'bg-[#1C1F26] hover:bg-[#282D37] border-[#333842] text-gray-300 hover:text-white'} border rounded-md text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer`}
+                   className={`p-1.5 ${shareStatus ? 'bg-blue-950/80 border-blue-500/80 text-blue-300' : 'bg-[#3C3F47] hover:bg-[#464B55] border-[#4F545F] text-gray-300 hover:text-white'} border rounded-md text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer`}
                    title="Compartilhar imagem + texto via WhatsApp Nativo (Android / APK)"
                  >
                    <Share2 className="w-3.5 h-3.5 text-blue-400" />
@@ -733,7 +736,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                  <button
                    type="button"
                    onClick={handleDownloadCard}
-                   className={`p-1.5 ${downloadStatus ? 'bg-emerald-950/80 border-emerald-500/80 text-emerald-300' : 'bg-[#1C1F26] hover:bg-[#282D37] border-[#333842] text-gray-300 hover:text-white'} border rounded-md text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer`}
+                   className={`p-1.5 ${downloadStatus ? 'bg-emerald-950/80 border-emerald-500/80 text-emerald-300' : 'bg-[#3C3F47] hover:bg-[#464B55] border-[#4F545F] text-gray-300 hover:text-white'} border rounded-md text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer`}
                    title="Baixar foto no celular/PC"
                  >
                    {downloadStatus ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Download className="w-3.5 h-3.5 text-emerald-400" />}
@@ -748,7 +751,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
             <CheckCircle2 className="w-16 h-16 text-emerald-500" />
             <h3 className="text-xl font-bold text-white">Todos processados!</h3>
             <p className="text-gray-400 text-sm">A campanha foi finalizada.</p>
-            <button onClick={onClose} className="mt-4 bg-[#161619] hover:bg-[#1A1A1E] border border-[#262629] text-white px-8 py-2.5 rounded-lg font-bold transition-colors">
+            <button onClick={onClose} className="mt-4 bg-[#37383C] hover:bg-[#3A3B40] border border-[#44454A] text-white px-8 py-2.5 rounded-lg font-bold transition-colors">
               FECHAR
             </button>
           </div>
@@ -756,7 +759,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
           <div className="p-12 flex flex-col items-center justify-center space-y-4 text-center">
              <ShieldAlert className="w-12 h-12 text-yellow-500" />
              <p className="text-gray-300 text-sm">Este contato não foi encontrado na base (provavelmente foi excluído).</p>
-             <button onClick={handleSkip} className="mt-4 bg-[#161619] hover:bg-[#1A1A1E] border border-[#262629] text-white px-8 py-2.5 rounded-lg font-bold transition-colors">
+             <button onClick={handleSkip} className="mt-4 bg-[#37383C] hover:bg-[#3A3B40] border border-[#44454A] text-white px-8 py-2.5 rounded-lg font-bold transition-colors">
                JÁ ENVIEI
              </button>
           </div>
@@ -765,7 +768,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
             {!pendingConfirmState ? (
               <div className="flex flex-col gap-3">
                 {/* Destinatário Info Card */}
-                <div className="bg-[#121316] border border-[#262629] px-4 py-2.5 rounded-xl flex items-center justify-between gap-2">
+                <div className="bg-[#33353A] border border-[#44454A] px-4 py-2.5 rounded-xl flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-[9px] text-gray-400 block uppercase font-black tracking-widest">Destinatário ({currentIndex + 1} de {total})</span>
@@ -775,19 +778,19 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                     </div>
                     <h4 className="text-emerald-400 text-xs font-extrabold truncate mt-0.5">{currentContact?.name || 'Sem Nome'}</h4>
                   </div>
-                  <span className="text-[10px] text-gray-300 bg-[#0E0E10] px-2 py-0.5 rounded border border-[#262629] font-bold font-mono shrink-0">
+                  <span className="text-[10px] text-gray-300 bg-[#303135] px-2 py-0.5 rounded border border-[#44454A] font-bold font-mono shrink-0">
                     {currentContact?.phone ? (currentContact.phone.startsWith('55') ? currentContact.phone : `55${currentContact.phone}`) : 'Sem Telefone'}
                   </span>
                 </div>
 
-                <div className="bg-[#161619] border border-[#262629] p-4 rounded-xl space-y-2">
+                <div className="bg-[#37383C] border border-[#44454A] p-4 rounded-xl space-y-2">
                   {campaign.randomTopicTemplates && campaign.randomTopicTemplates.length > 0 && (
-                    <div className="flex items-center justify-between pb-2 border-b border-[#262629]">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#44454A]">
                       <span className="text-[10px] text-purple-400 font-bold uppercase tracking-wider flex items-center space-x-1">
                         <Sparkles className="w-3 h-3" />
                         <span>Variação {(currentIndex % campaign.randomTopicTemplates.length) + 1} de {campaign.randomTopicTemplates.length}</span>
                       </span>
-                      <span className="text-[9px] text-gray-400 bg-[#0E0E10] px-1.5 py-0.5 rounded border border-[#262629]">
+                      <span className="text-[9px] text-gray-400 bg-[#303135] px-1.5 py-0.5 rounded border border-[#44454A]">
                         Alternada Anti-Spam
                       </span>
                     </div>
@@ -816,10 +819,10 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                   </div>
                 </button>
                 <div className="flex gap-2">
-                  <button onClick={handleSkip} className="flex-1 bg-[#161619] hover:bg-[#1F1F22] border border-[#262629] text-gray-300 hover:text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors uppercase tracking-widest text-[11px] cursor-pointer">
+                  <button onClick={handleSkip} className="flex-1 bg-[#37383C] hover:bg-[#3E3F44] border border-[#44454A] text-gray-300 hover:text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors uppercase tracking-widest text-[11px] cursor-pointer">
                     Já enviei
                   </button>
-                  <button onClick={onClose} className="flex-1 bg-[#181A20] hover:bg-[#232730] border border-[#333842] hover:border-gray-500 text-gray-300 hover:text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors uppercase tracking-widest text-[11px] cursor-pointer">
+                  <button onClick={onClose} className="flex-1 bg-[#383B42] hover:bg-[#424650] border border-[#4F545F] hover:border-gray-500 text-gray-300 hover:text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors uppercase tracking-widest text-[11px] cursor-pointer">
                     <X className="w-4 h-4 text-red-400" /> Fechar
                   </button>
                 </div>
@@ -827,8 +830,8 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
             ) : (
               <>
                 {/* Clear Confirmation Card */}
-                <div className="bg-[#101216] border border-[#262933] rounded-2xl p-4 flex flex-col gap-3 shadow-2xl">
-                  <div className="flex items-center justify-between border-b border-[#262629] pb-2">
+                <div className="bg-[#32343A] border border-[#444852] rounded-2xl p-4 flex flex-col gap-3 shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-[#44454A] pb-2">
                     <span className="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em]">
                       A mensagem foi enviada?
                     </span>
@@ -868,27 +871,27 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                         className={`group w-full rounded-2xl flex flex-col transition-all cursor-pointer overflow-hidden border-2 active:scale-[0.98] ${
                           !isSuporteActive 
                             ? "bg-gradient-to-br from-[#059669] to-[#10B981] text-white border-emerald-400/50 shadow-xl shadow-emerald-950/80 scale-100 opacity-100" 
-                            : "bg-[#161619] text-gray-500 border-[#262629] scale-[0.97] opacity-40 hover:opacity-60 grayscale-[0.4]"
+                            : "bg-[#37383C] text-gray-400 border-[#44454A] scale-[0.97] opacity-40 hover:opacity-60 grayscale-[0.4]"
                         }`}
                       >
                         <div className="w-full px-5 pt-4 pb-3 flex flex-col items-start">
-                          <div className={`text-[10px] font-black uppercase tracking-[0.2em] mb-2 ${!isSuporteActive ? "text-emerald-100/60" : "text-gray-600"}`}>
+                          <div className={`text-[10px] font-black uppercase tracking-[0.2em] mb-2 ${!isSuporteActive ? "text-emerald-100/60" : "text-gray-400"}`}>
                             {busDisplayName}
                           </div>
                           <div className="flex items-center gap-4">
-                            <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${!isSuporteActive ? "bg-white/20" : "bg-gray-800"}`}>
-                              <CheckCircle2 className={`w-6 h-6 ${!isSuporteActive ? "text-white" : "text-gray-600"}`} />
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${!isSuporteActive ? "bg-white/20" : "bg-[#464B59]"}`}>
+                              <CheckCircle2 className={`w-6 h-6 ${!isSuporteActive ? "text-white" : "text-gray-400"}`} />
                             </div>
                             <div className="text-left">
-                              <p className={`font-black text-lg uppercase tracking-tight leading-tight ${!isSuporteActive ? "text-white" : "text-gray-500"}`}>ENVIADO</p>
-                              <p className={`text-[10px] font-bold opacity-80 uppercase tracking-widest ${!isSuporteActive ? "text-emerald-100" : "text-gray-600"}`}>Confirmar e Prosseguir</p>
+                              <p className={`font-black text-lg uppercase tracking-tight leading-tight ${!isSuporteActive ? "text-white" : "text-gray-400"}`}>ENVIADO</p>
+                              <p className={`text-[10px] font-bold opacity-80 uppercase tracking-widest ${!isSuporteActive ? "text-emerald-100" : "text-gray-400"}`}>Confirmar e Prosseguir</p>
                             </div>
                           </div>
                         </div>
                         
-                        <div className={`w-full px-5 py-2.5 flex justify-between items-center text-[10px] font-black tracking-wider border-t ${!isSuporteActive ? "bg-black/20 border-white/10" : "bg-black/40 border-[#262629]"}`}>
-                          <span className={!isSuporteActive ? "text-emerald-100/80" : "text-gray-600"}>HOJE: {baseDailyCounts.business + sessionCounts.business}</span>
-                          <span className={`px-2 py-0.5 rounded ${!isSuporteActive ? "bg-white/20 text-white" : "bg-gray-800 text-gray-600"}`}>DISPARO: {sessionCounts.business}</span>
+                        <div className={`w-full px-5 py-2.5 flex justify-between items-center text-[10px] font-black tracking-wider border-t ${!isSuporteActive ? "bg-black/20 border-white/10" : "bg-black/40 border-[#44454A]"}`}>
+                          <span className={!isSuporteActive ? "text-emerald-100/80" : "text-gray-400"}>HOJE: {baseDailyCounts.business + sessionCounts.business}</span>
+                          <span className={`px-2 py-0.5 rounded ${!isSuporteActive ? "bg-white/20 text-white" : "bg-[#464B59] text-gray-400"}`}>DISPARO: {sessionCounts.business}</span>
                         </div>
                       </button>
                     );
@@ -913,27 +916,27 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                         className={`group w-full rounded-2xl flex flex-col transition-all cursor-pointer overflow-hidden border-2 active:scale-[0.98] ${
                           isSuporteActive 
                             ? "bg-gradient-to-br from-blue-600 to-blue-500 text-white border-blue-400/50 shadow-xl shadow-blue-900/60 scale-100 opacity-100" 
-                            : "bg-[#161619] text-gray-500 border-[#262629] scale-[0.97] opacity-40 hover:opacity-60 grayscale-[0.4]"
+                            : "bg-[#37383C] text-gray-400 border-[#44454A] scale-[0.97] opacity-40 hover:opacity-60 grayscale-[0.4]"
                         }`}
                       >
                         <div className="w-full px-5 pt-4 pb-3 flex flex-col items-start">
-                          <div className={`text-[10px] font-black uppercase tracking-[0.2em] mb-2 ${isSuporteActive ? "text-blue-100/60" : "text-gray-600"}`}>
+                          <div className={`text-[10px] font-black uppercase tracking-[0.2em] mb-2 ${isSuporteActive ? "text-blue-100/60" : "text-gray-400"}`}>
                             {supDisplayName}
                           </div>
                           <div className="flex items-center gap-4">
-                            <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isSuporteActive ? "bg-white/20" : "bg-gray-800"}`}>
-                              <CheckCircle2 className={`w-6 h-6 ${isSuporteActive ? "text-white" : "text-gray-600"}`} />
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isSuporteActive ? "bg-white/20" : "bg-[#464B59]"}`}>
+                              <CheckCircle2 className={`w-6 h-6 ${isSuporteActive ? "text-white" : "text-gray-400"}`} />
                             </div>
                             <div className="text-left">
-                              <p className={`font-black text-lg uppercase tracking-tight leading-tight ${isSuporteActive ? "text-white" : "text-gray-500"}`}>ENVIADO</p>
-                              <p className={`text-[10px] font-bold opacity-80 uppercase tracking-widest ${isSuporteActive ? "text-blue-100" : "text-gray-600"}`}>Confirmar e Prosseguir</p>
+                              <p className={`font-black text-lg uppercase tracking-tight leading-tight ${isSuporteActive ? "text-white" : "text-gray-400"}`}>ENVIADO</p>
+                              <p className={`text-[10px] font-bold opacity-80 uppercase tracking-widest ${isSuporteActive ? "text-blue-100" : "text-gray-400"}`}>Confirmar e Prosseguir</p>
                             </div>
                           </div>
                         </div>
                         
-                        <div className={`w-full px-5 py-2.5 flex justify-between items-center text-[10px] font-black tracking-wider border-t ${isSuporteActive ? "bg-black/20 border-white/10" : "bg-black/40 border-[#262629]"}`}>
-                          <span className={isSuporteActive ? "text-blue-100/80" : "text-gray-600"}>HOJE: {baseDailyCounts.suporte + sessionCounts.suporte}</span>
-                          <span className={`px-2 py-0.5 rounded ${isSuporteActive ? "bg-white/20 text-white" : "bg-gray-800 text-gray-600"}`}>DISPARO: {sessionCounts.suporte}</span>
+                        <div className={`w-full px-5 py-2.5 flex justify-between items-center text-[10px] font-black tracking-wider border-t ${isSuporteActive ? "bg-black/20 border-white/10" : "bg-black/40 border-[#44454A]"}`}>
+                          <span className={isSuporteActive ? "text-blue-100/80" : "text-gray-400"}>HOJE: {baseDailyCounts.suporte + sessionCounts.suporte}</span>
+                          <span className={`px-2 py-0.5 rounded ${isSuporteActive ? "bg-white/20 text-white" : "bg-[#464B59] text-gray-400"}`}>DISPARO: {sessionCounts.suporte}</span>
                         </div>
                       </button>
                     );
@@ -981,7 +984,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                         <button
                           type="button"
                           onClick={handleDownloadCard}
-                          className="bg-[#1C1F26] hover:bg-[#282D37] border border-[#333842] text-gray-300 px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                          className="bg-[#3C3F47] hover:bg-[#464B55] border border-[#4F545F] text-gray-300 px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           <Download className="w-3 h-3 text-emerald-400" />
                           <span>Baixar Novamente</span>
@@ -994,19 +997,19 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                 
 
                 {!showAdiarOptions ? (
-                  <button onClick={handleOpenReschedule} className="w-full bg-[#221A0F] hover:bg-[#332716] border border-[#A88B4B]/50 rounded-xl py-3.5 flex items-center justify-center gap-1.5 text-[#A88B4B] font-bold text-[10px] sm:text-[11px] tracking-wider transition-colors shadow-lg">
+                  <button onClick={handleOpenReschedule} className="w-full bg-[#413B34] hover:bg-[#4F463A] border border-[#A88B4B]/50 rounded-xl py-3.5 flex items-center justify-center gap-1.5 text-[#A88B4B] font-bold text-[10px] sm:text-[11px] tracking-wider transition-colors shadow-lg">
                     <Clock className="w-4 h-4 shrink-0 text-[#A88B4B]" /> REAGENDAR DISPAROS (ADIAR)...
                   </button>
                 ) : (
                   <div className="flex flex-col gap-2">
-                    <button onClick={handleOpenReschedule} className="w-full bg-[#221A0F] hover:bg-[#332716] border border-[#A88B4B]/60 rounded-xl py-3 flex items-center justify-center gap-1.5 text-[#A88B4B] font-bold text-[11px] tracking-wider transition-colors shadow-lg">
+                    <button onClick={handleOpenReschedule} className="w-full bg-[#413B34] hover:bg-[#4F463A] border border-[#A88B4B]/60 rounded-xl py-3 flex items-center justify-center gap-1.5 text-[#A88B4B] font-bold text-[11px] tracking-wider transition-colors shadow-lg">
                       <Clock className="w-4 h-4 shrink-0" /> 📅 REAGENDAR DISPAROS (EDITAR DATA/HORA)
                     </button>
                     <div className="flex gap-2">
                       <button onClick={() => {
                           setShowAdiarOptions(false);
                           handleSkip();
-                      }} className="flex-1 bg-[#161619] hover:bg-[#222226] border border-[#333336] rounded-xl py-2.5 flex items-center justify-center gap-1.5 text-gray-300 font-bold text-[10px] tracking-wider transition-colors">
+                      }} className="flex-1 bg-[#37383C] hover:bg-[#414247] border border-[#4F5055] rounded-xl py-2.5 flex items-center justify-center gap-1.5 text-gray-300 font-bold text-[10px] tracking-wider transition-colors">
                         JÁ ENVIEI
                       </button>
                       <button onClick={() => {
@@ -1016,17 +1019,17 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
                           if (contactIdToDelete && onDeleteContact) {
                              setTimeout(() => onDeleteContact(contactIdToDelete), 300);
                           }
-                      }} className="flex-1 bg-[#2D0F14] hover:bg-[#43161E] border border-[#EF4444]/40 rounded-xl py-2.5 flex items-center justify-center gap-1.5 text-[#EF4444] font-bold text-[10px] tracking-wider transition-colors">
+                      }} className="flex-1 bg-[#4A3238] hover:bg-[#5C3840] border border-[#EF4444]/40 rounded-xl py-2.5 flex items-center justify-center gap-1.5 text-[#EF4444] font-bold text-[10px] tracking-wider transition-colors">
                         <XCircle className="w-4 h-4 shrink-0" /> NÃO TEM WHATSAPP
                       </button>
                     </div>
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-[#262629] mt-1">
+                <div className="pt-2 border-t border-[#44454A] mt-1">
                   <button
                     onClick={onClose}
-                    className="w-full bg-[#181A20] hover:bg-[#232730] text-gray-300 hover:text-white border border-[#333842] hover:border-gray-500 py-3 rounded-xl flex items-center justify-center gap-2 font-bold text-[11px] tracking-widest uppercase transition-all shadow-md active:scale-[0.98]"
+                    className="w-full bg-[#383B42] hover:bg-[#424650] text-gray-300 hover:text-white border border-[#4F545F] hover:border-gray-500 py-3 rounded-xl flex items-center justify-center gap-2 font-bold text-[11px] tracking-widest uppercase transition-all shadow-md active:scale-[0.98]"
                   >
                     <X className="w-4 h-4 text-red-400" />
                     <span>Fechar Disparador</span>
@@ -1042,8 +1045,8 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
 
       {/* Pop-up de Confirmação para Chip Fora de Evidência */}
       {nonEvidenceChipConfirm && (
-        <div className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-[#15181E] border-2 border-amber-500/60 rounded-2xl p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4 relative animate-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-[120] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-[#363940] border-2 border-amber-500/60 rounded-2xl p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4 relative animate-in zoom-in-95 duration-150">
             <div className="flex items-start gap-3.5">
               <div className="p-3 bg-amber-500/15 border border-amber-500/30 rounded-xl text-amber-400 shrink-0">
                 <AlertTriangle className="w-6 h-6" />
@@ -1058,7 +1061,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
               </div>
             </div>
 
-            <div className="bg-[#0A0C10] p-4 rounded-xl border border-[#222630] space-y-2.5 text-xs">
+            <div className="bg-[#2D2F35] p-4 rounded-xl border border-[#414550] space-y-2.5 text-xs">
               <p className="text-gray-300 leading-relaxed">
                 O chip principal em evidência para este disparo é <strong className="text-white bg-white/10 px-2 py-0.5 rounded font-bold">{nonEvidenceChipConfirm.activeChipName}</strong>.
               </p>
@@ -1074,7 +1077,7 @@ export const DispatcherModal = React.forwardRef((props: any, ref) => {
               <button
                 type="button"
                 onClick={() => setNonEvidenceChipConfirm(null)}
-                className="flex-1 py-3 px-4 rounded-xl bg-[#1A1D23] hover:bg-[#232730] border border-[#2E333D] text-gray-300 hover:text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl bg-[#3A3D45] hover:bg-[#424650] border border-[#4B505A] text-gray-300 hover:text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Cancelar
               </button>

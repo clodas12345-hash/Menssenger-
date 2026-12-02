@@ -55,10 +55,10 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#121215] border border-[#262629] w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="bg-[#333439] border border-[#44454A] w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-6 border-b border-[#262629] flex items-center justify-between bg-gradient-to-r from-[#121215] to-[#1a1a1e]">
+        <div className="p-6 border-b border-[#44454A] flex items-center justify-between bg-gradient-to-r from-[#333439] to-[#3A3B40]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#A88B4B]/20 flex items-center justify-center">
               <Tag className="w-5 h-5 text-[#A88B4B]" />
@@ -70,7 +70,7 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
           </div>
           <button 
             onClick={onClose}
-            className="w-10 h-10 rounded-full hover:bg-[#1C1C20] flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full hover:bg-[#3C3D42] flex items-center justify-center text-gray-400 hover:text-white transition-colors"
           >
             <X className="w-6 h-6" />
           </button>
@@ -79,15 +79,15 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
         {/* Content */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1 custom-scrollbar">
           {/* Add New Group */}
-          <div className="space-y-3 bg-[#161619] p-4 rounded-2xl border border-[#262629]">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-gray-500">Nova Categoria</label>
+          <div className="space-y-3 bg-[#37383C] p-4 rounded-2xl border border-[#44454A]">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Nova Categoria</label>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={newGroupName}
                 onChange={(e) => setNewGroupName(e.target.value)}
                 placeholder="Ex: Novos Leads, VIP, etc."
-                className="flex-1 bg-[#0A0A0C] border border-[#262629] text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#A88B4B] transition-colors"
+                className="flex-1 bg-[#2D2E31] border border-[#44454A] text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#A88B4B] transition-colors"
                 onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
               />
               <button
@@ -112,7 +112,7 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
 
           {/* List Groups */}
           <div className="space-y-3">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-gray-500">Categorias Atuais ({groups.length})</label>
+            <label className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Categorias Atuais ({groups.length})</label>
             <div className="space-y-2">
               {groups.map((group) => {
                 const count = contactCounts[group.name.toLowerCase()] || 0;
@@ -122,7 +122,7 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
                 return (
                   <div 
                     key={group.id} 
-                    className={`flex flex-col p-3 rounded-xl bg-[#161619] border transition-colors ${isEditing ? 'border-[#A88B4B]' : 'border-[#262629] hover:border-[#333338]'}`}
+                    className={`flex flex-col p-3 rounded-xl bg-[#37383C] border transition-colors ${isEditing ? 'border-[#A88B4B]' : 'border-[#44454A] hover:border-[#4F5056]'}`}
                   >
                     {isEditing ? (
                       <div className="space-y-3">
@@ -131,7 +131,7 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
                             type="text"
                             value={editName}
                             onChange={(e) => setEditName(e.target.value)}
-                            className="flex-1 bg-[#0A0A0C] border border-[#333338] text-white text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#A88B4B]"
+                            className="flex-1 bg-[#2D2E31] border border-[#4F5056] text-white text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#A88B4B]"
                             autoFocus
                           />
                           <button
@@ -142,7 +142,7 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
                           </button>
                           <button
                             onClick={() => setEditingId(null)}
-                            className="bg-[#262629] hover:bg-[#333338] text-white p-2 rounded-lg"
+                            className="bg-[#44454A] hover:bg-[#4F5056] text-white p-2 rounded-lg"
                           >
                             <X className="w-4 h-4" />
                           </button>
@@ -163,7 +163,7 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
                           <div className={`w-3 h-3 rounded-full ${group.color || 'bg-slate-500'}`} />
                           <div>
                             <p className="text-sm font-medium text-white">{group.name}</p>
-                            <p className="text-[10px] text-gray-500">{count} {count === 1 ? 'contato' : 'contatos'}</p>
+                            <p className="text-[10px] text-gray-400">{count} {count === 1 ? 'contato' : 'contatos'}</p>
                           </div>
                         </div>
                         
@@ -176,7 +176,7 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
                                   e.stopPropagation();
                                   setDeletingId(null);
                                 }}
-                                className="px-3 py-1.5 min-h-[36px] bg-[#121215] hover:bg-[#1C1C20] text-gray-200 rounded-lg text-xs font-bold transition-all border border-[#333338] active:scale-95 cursor-pointer"
+                                className="px-3 py-1.5 min-h-[36px] bg-[#333439] hover:bg-[#3C3D42] text-gray-200 rounded-lg text-xs font-bold transition-all border border-[#4F5056] active:scale-95 cursor-pointer"
                               >
                                 Não
                               </button>
@@ -212,7 +212,7 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
                                 </>
                               )}
                               {isCore && (
-                                <span className="text-[10px] text-gray-600 font-bold uppercase mr-2">Sistema</span>
+                                <span className="text-[10px] text-gray-400 font-bold uppercase mr-2">Sistema</span>
                               )}
                             </>
                           )}
@@ -234,10 +234,10 @@ export const ManageGroupsModal: React.FC<ManageGroupsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-6 bg-[#161619] border-t border-[#262629] flex justify-end">
+        <div className="p-6 bg-[#37383C] border-t border-[#44454A] flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 rounded-xl bg-[#262629] hover:bg-[#333338] text-white font-bold text-sm transition-colors"
+            className="px-6 py-2.5 rounded-xl bg-[#44454A] hover:bg-[#4F5056] text-white font-bold text-sm transition-colors"
           >
             Fechar
           </button>

@@ -438,7 +438,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16">
       {/* Header Banner */}
-      <div className="bg-[#15181E] border border-[#1F2229] p-6 rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 border-t-4 border-t-[#A88B4B]">
+      <div className="bg-[#363940] border border-[#3E424A] p-6 rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 border-t-4 border-t-[#A88B4B]">
         <div>
           <div className="flex items-center space-x-2">
             <span className="text-[10px] font-bold text-[#A88B4B] uppercase tracking-widest flex items-center space-x-1">
@@ -461,7 +461,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
         </div>
 
         {/* Upload / Add Box */}
-        <div className={`bg-[#0A0C10] rounded-xl border border-[#1F2229] transition-all duration-300 flex flex-col overflow-hidden ${isAddCardOpen ? 'min-w-[320px] p-4' : 'min-w-[200px] p-2'}`}>
+        <div className={`bg-[#2D2F35] rounded-xl border border-[#3E424A] transition-all duration-300 flex flex-col overflow-hidden ${isAddCardOpen ? 'min-w-[320px] p-4' : 'min-w-[200px] p-2'}`}>
           <div className="flex items-center justify-between w-full">
             <button 
               type="button"
@@ -478,7 +478,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
               )}
             </button>
             {isAddCardOpen && (
-              <div className="flex items-center space-x-1 bg-[#15181E] p-0.5 rounded border border-[#1F2229] ml-2">
+              <div className="flex items-center space-x-1 bg-[#363940] p-0.5 rounded border border-[#3E424A] ml-2">
                 <button
                   type="button"
                   onClick={() => setAddMode('file')}
@@ -504,20 +504,20 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
           </div>
 
           {isAddCardOpen && (
-            <div className="space-y-2 mt-3 pt-3 border-t border-[#1F2229] animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="space-y-2 mt-3 pt-3 border-t border-[#3E424A] animate-in fade-in slide-in-from-top-2 duration-200">
               <input
                 type="text"
                 placeholder="Título do Card..."
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="bg-[#15181E] border border-[#1F2229] rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#A88B4B] w-full"
+                className="bg-[#363940] border border-[#3E424A] rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#A88B4B] w-full"
               />
               <input
                 type="text"
                 placeholder="Categoria (Ex: Saudações, Vendas)..."
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="bg-[#15181E] border border-[#1F2229] rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#A88B4B] w-full"
+                className="bg-[#363940] border border-[#3E424A] rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#A88B4B] w-full"
               />
 
               {addMode === 'url' ? (
@@ -527,7 +527,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                     placeholder="Link/URL da imagem (https://...)"
                     value={imageUrlInput}
                     onChange={(e) => setImageUrlInput(e.target.value)}
-                    className="bg-[#15181E] border border-[#1F2229] rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#A88B4B] flex-1"
+                    className="bg-[#363940] border border-[#3E424A] rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#A88B4B] flex-1"
                   />
                   <button
                     type="button"
@@ -564,7 +564,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
               className={`px-3 py-1.5 rounded text-xs font-bold transition-all border flex items-center space-x-1 ${
                 onlyDuplicatesFilter
                   ? 'bg-amber-500 text-black border-amber-400 font-black'
-                  : 'bg-[#0A0C10] text-amber-300 border-amber-700/60 hover:bg-amber-900/30'
+                  : 'bg-[#2D2F35] text-amber-300 border-amber-700/60 hover:bg-amber-900/30'
               }`}
             >
               <CopyCheck className="w-3.5 h-3.5" />
@@ -584,7 +584,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
       )}
 
       {/* CATEGORY GRID FILTER PILLS */}
-      <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl shadow-xl space-y-3">
+      <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl shadow-xl space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center space-x-1.5">
             <Filter className="w-3.5 h-3.5 text-[#A88B4B]" />
@@ -618,11 +618,11 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 border ${
                   isActive
                     ? 'bg-[#A88B4B] text-[#0A0C10] border-[#A88B4B] shadow-md shadow-[#A88B4B]/20'
-                    : 'bg-[#0A0C10] text-gray-400 border-[#1F2229] hover:text-white hover:border-gray-700'
+                    : 'bg-[#2D2F35] text-gray-400 border-[#3E424A] hover:text-white hover:border-gray-700'
                 }`}
               >
                 <span>{cat}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${isActive ? 'bg-[#0A0C10] text-[#A88B4B]' : 'bg-[#15181E] text-gray-500'}`}>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${isActive ? 'bg-[#2D2F35] text-[#A88B4B]' : 'bg-[#363940] text-gray-400'}`}>
                   {count}
                 </span>
               </button>
@@ -632,14 +632,14 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
       </div>
 
       {/* SELECTION BAR & SEARCH BAR */}
-      <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-xl">
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center space-x-2 text-xs font-bold text-gray-200 cursor-pointer bg-[#0A0C10] border border-[#1F2229] px-3.5 py-2 rounded-lg hover:border-[#A88B4B]">
+          <label className="flex items-center space-x-2 text-xs font-bold text-gray-200 cursor-pointer bg-[#2D2F35] border border-[#3E424A] px-3.5 py-2 rounded-lg hover:border-[#A88B4B]">
             <input
               type="checkbox"
               checked={isAllFilteredSelected}
               onChange={(e) => handleSelectAllFiltered(e.target.checked)}
-              className="rounded bg-[#15181E] border-[#1F2229] text-[#A88B4B] focus:ring-0 w-4 h-4"
+              className="rounded bg-[#363940] border-[#3E424A] text-[#A88B4B] focus:ring-0 w-4 h-4"
             />
             <span className="uppercase tracking-wider">Selecionar Todos ({filteredCards.length})</span>
           </label>
@@ -672,7 +672,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
           )}
 
           {/* Grid View Layout Selector */}
-          <div className="flex items-center bg-[#0A0C10] border border-[#1F2229] p-1 rounded-lg space-x-1 ml-auto sm:ml-0">
+          <div className="flex items-center bg-[#2D2F35] border border-[#3E424A] p-1 rounded-lg space-x-1 ml-auto sm:ml-0">
             <button
               type="button"
               onClick={() => setCardLayout('grid')}
@@ -711,14 +711,14 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar card por nome..."
-            className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-lg pl-10 pr-4 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
+            className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-lg pl-10 pr-4 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
           />
         </div>
       </div>
 
       {/* BATCH ACTION BAR FOR SELECTED CARDS */}
       {selectedCardIds.length > 0 && (
-        <div className="bg-gradient-to-r from-[#1A1D23] to-[#15181E] border-2 border-[#A88B4B] p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xl animate-fade-in">
+        <div className="bg-gradient-to-r from-[#3A3D45] to-[#363940] border-2 border-[#A88B4B] p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xl animate-fade-in">
           <div className="flex items-center space-x-2 text-white text-xs font-bold">
             <span className="bg-[#A88B4B] text-[#0A0C10] p-1.5 rounded">
               <Check className="w-4 h-4" />
@@ -729,7 +729,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
           <div className="flex items-center space-x-2 flex-wrap">
             <button
               onClick={handleCopyAllSelectedLinks}
-              className="bg-[#0A0C10] hover:bg-[#15181E] text-amber-400 border border-amber-500/30 px-3 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all"
+              className="bg-[#2D2F35] hover:bg-[#363940] text-amber-400 border border-amber-500/30 px-3 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all"
             >
               <Copy className="w-3.5 h-3.5" />
               <span>Copiar Links</span>
@@ -763,10 +763,10 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
 
       {/* MAIN SELECTION GRID */}
       {filteredCards.length === 0 ? (
-        <div className="p-16 text-center border-2 border-dashed border-[#1F2229] rounded-xl space-y-4 bg-[#15181E]">
-          <ImageIcon className="w-12 h-12 text-gray-600 mx-auto" />
+        <div className="p-16 text-center border-2 border-dashed border-[#3E424A] rounded-xl space-y-4 bg-[#363940]">
+          <ImageIcon className="w-12 h-12 text-gray-400 mx-auto" />
           <h3 className="text-sm font-semibold text-gray-300">Nenhum card encontrado</h3>
-          <p className="text-xs text-gray-500 max-w-sm mx-auto">
+          <p className="text-xs text-gray-400 max-w-sm mx-auto">
             {searchTerm || activeCategoryFilter !== 'Todos'
               ? 'Tente mudar o filtro de categoria ou a busca acima.'
               : 'Clique em "Adicionar Card" para incluir imagens na sua grade de escolha.'}
@@ -788,15 +788,15 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                 key={card.id}
                 className={`relative rounded-xl overflow-hidden transition-all flex flex-col group cursor-pointer border ${
                   isSelected
-                    ? 'bg-[#1C1E26] border-[#A88B4B] shadow-2xl shadow-[#A88B4B]/20 ring-2 ring-[#A88B4B]'
+                    ? 'bg-[#3C3E47] border-[#A88B4B] shadow-2xl shadow-[#A88B4B]/20 ring-2 ring-[#A88B4B]'
                     : dupInfo.isDuplicate
-                    ? 'bg-[#15181E] border-amber-600/70 hover:border-amber-400'
-                    : 'bg-[#15181E] border-[#1F2229] hover:border-[#A88B4B]/50'
+                    ? 'bg-[#363940] border-amber-600/70 hover:border-amber-400'
+                    : 'bg-[#363940] border-[#3E424A] hover:border-[#A88B4B]/50'
                 }`}
                 onClick={() => handleToggleSelectCard(card.id)}
               >
                 {/* Image Thumbnail Container */}
-                <div className="relative h-48 bg-[#0A0C10] overflow-hidden">
+                <div className="relative h-48 bg-[#2D2F35] overflow-hidden">
                   <img
                     src={card.imageUrl}
                     alt={card.title}
@@ -811,7 +811,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                       className={`w-6 h-6 rounded-md flex items-center justify-center border shadow-lg transition-all ${
                         isSelected
                           ? 'bg-[#A88B4B] border-[#A88B4B] text-[#0A0C10]'
-                          : 'bg-[#0A0C10]/80 border-gray-600 text-transparent hover:border-white'
+                          : 'bg-[#2D2F35]/80 border-gray-600 text-transparent hover:border-white'
                       }`}
                     >
                       <Check className="w-4 h-4 font-black" />
@@ -825,7 +825,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
 
                   {/* Category Pill & Duplicate Badge */}
                   <div className="absolute top-2.5 right-2.5 z-10 flex flex-col items-end space-y-1">
-                    <div className="bg-[#0A0C10]/80 backdrop-blur-sm text-[#A88B4B] border border-[#A88B4B]/30 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase">
+                    <div className="bg-[#2D2F35]/80 backdrop-blur-sm text-[#A88B4B] border border-[#A88B4B]/30 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase">
                       {card.category}
                     </div>
                     {dupInfo.isDuplicate && (
@@ -861,7 +861,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                     <h4 className={`text-sm font-bold line-clamp-1 ${isSelected ? 'text-amber-400' : 'text-white'}`}>
                       {card.title}
                     </h4>
-                    <span className="text-[10px] text-gray-500 font-mono block mt-0.5">
+                    <span className="text-[10px] text-gray-400 font-mono block mt-0.5">
                       Cadastrado em {card.createdAt}
                     </span>
 
@@ -875,7 +875,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
 
                   {/* Individual Action Buttons */}
                   <div 
-                    className="flex items-center justify-between pt-3 border-t border-[#1F2229] gap-2"
+                    className="flex items-center justify-between pt-3 border-t border-[#3E424A] gap-2"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <button
@@ -884,7 +884,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                       className={`flex-1 py-1.5 px-2 rounded border text-[11px] font-bold uppercase tracking-wider flex items-center justify-center space-x-1 transition-all ${
                         isSelected
                           ? 'bg-[#A88B4B] text-[#0A0C10] border-[#A88B4B]'
-                          : 'bg-[#0A0C10] text-gray-300 border-[#1F2229] hover:border-[#A88B4B] hover:text-[#A88B4B]'
+                          : 'bg-[#2D2F35] text-gray-300 border-[#3E424A] hover:border-[#A88B4B] hover:text-[#A88B4B]'
                       }`}
                     >
                       {isSelected ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
@@ -894,7 +894,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                     <button
                       type="button"
                       onClick={() => setEditingCard(card)}
-                      className="p-1.5 bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-[#A88B4B] text-gray-300 hover:text-[#A88B4B] rounded transition-all"
+                      className="p-1.5 bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-[#A88B4B] text-gray-300 hover:text-[#A88B4B] rounded transition-all"
                       title="Editar Card"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -906,7 +906,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                         setPreviewZoom(1);
                         setPreviewModalCard(card);
                       }}
-                      className="p-1.5 bg-[#0A0C10] hover:bg-amber-950/70 border border-[#1F2229] hover:border-amber-500 text-amber-400 rounded transition-all"
+                      className="p-1.5 bg-[#2D2F35] hover:bg-amber-950/70 border border-[#3E424A] hover:border-amber-500 text-amber-400 rounded transition-all"
                       title="Usar Lupa (Ver por Inteiro)"
                     >
                       <Search className="w-3.5 h-3.5" />
@@ -915,7 +915,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                     <button
                       type="button"
                       onClick={() => handleShareSingleCard(card)}
-                      className="p-1.5 bg-[#0A0C10] hover:bg-emerald-950/70 border border-[#1F2229] hover:border-emerald-500 text-emerald-400 rounded transition-all"
+                      className="p-1.5 bg-[#2D2F35] hover:bg-emerald-950/70 border border-[#3E424A] hover:border-emerald-500 text-emerald-400 rounded transition-all"
                       title="Enviar Foto para WhatsApp (Copia Foto + Abre WhatsApp)"
                     >
                       <Send className="w-3.5 h-3.5" />
@@ -927,7 +927,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                       className={`p-1.5 rounded border text-xs transition-all ${
                         isCopied 
                           ? 'bg-emerald-500 text-white border-emerald-500' 
-                          : 'bg-[#0A0C10] text-gray-300 border-[#1F2229] hover:border-[#A88B4B] hover:text-[#A88B4B]'
+                          : 'bg-[#2D2F35] text-gray-300 border-[#3E424A] hover:border-[#A88B4B] hover:text-[#A88B4B]'
                       }`}
                       title="Copiar Foto para Área de Transferência (Ctrl+V no WhatsApp)"
                     >
@@ -937,7 +937,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                     <a
                       href={card.imageUrl}
                       download={`${card.title.toLowerCase().replace(/\s+/g, '_')}.png`}
-                      className="p-1.5 bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-[#A88B4B] text-gray-300 hover:text-[#A88B4B] rounded transition-all"
+                      className="p-1.5 bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-[#A88B4B] text-gray-300 hover:text-[#A88B4B] rounded transition-all"
                       title="Baixar Foto no Computador"
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -946,7 +946,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                     <button
                       type="button"
                       onClick={() => handleDeleteCard(card.id)}
-                      className="p-1.5 bg-[#0A0C10] hover:bg-red-500/20 border border-[#1F2229] hover:border-red-500 text-gray-500 hover:text-red-400 rounded transition-all"
+                      className="p-1.5 bg-[#2D2F35] hover:bg-red-500/20 border border-[#3E424A] hover:border-red-500 text-gray-400 hover:text-red-400 rounded transition-all"
                       title="Excluir Card"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -961,9 +961,9 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
 
       {/* Modal to Edit Card */}
       {editingCard && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#1F2229] pb-3">
+        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#363940] border border-[#474B54] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#3E424A] pb-3">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
                 <Edit2 className="w-4 h-4 text-[#A88B4B]" />
                 <span>Editar Card</span>
@@ -986,7 +986,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                   type="text"
                   value={editingCard.title}
                   onChange={(e) => setEditingCard({ ...editingCard, title: e.target.value })}
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                 />
               </div>
 
@@ -998,7 +998,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                   type="text"
                   value={editingCard.category}
                   onChange={(e) => setEditingCard({ ...editingCard, category: e.target.value })}
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                 />
               </div>
 
@@ -1010,12 +1010,12 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                   type="text"
                   value={editingCard.imageUrl}
                   onChange={(e) => setEditingCard({ ...editingCard, imageUrl: e.target.value })}
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end space-x-3 pt-3 border-t border-[#1F2229]">
+            <div className="flex justify-end space-x-3 pt-3 border-t border-[#3E424A]">
               <button
                 type="button"
                 onClick={async () => {
@@ -1042,9 +1042,9 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
 
       {/* Modal to Send Selected Cards to Contact via WhatsApp */}
       {isContactSendModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#1F2229] pb-3">
+        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#363940] border border-[#474B54] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#3E424A] pb-3">
               <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center space-x-2">
                 <Send className="w-5 h-5 text-[#A88B4B]" />
                 <span>Enviar {selectedCardIds.length} Card(s) Escolhido(s)</span>
@@ -1074,7 +1074,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                     const found = savedContacts.find(c => c.phone === e.target.value);
                     if (found) setTargetContactName(found.name);
                   }}
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] text-gray-200 text-xs rounded p-2.5 focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] text-gray-200 text-xs rounded p-2.5 focus:outline-none focus:border-[#A88B4B]"
                 >
                   <option value="">-- Escolha um contato --</option>
                   {savedContacts.map(c => (
@@ -1094,12 +1094,12 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                   placeholder="Ex: 5511999998888"
                   value={targetPhone}
                   onChange={(e) => setTargetPhone(e.target.value)}
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded p-2.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end space-x-3 pt-3 border-t border-[#1F2229]">
+            <div className="flex justify-end space-x-3 pt-3 border-t border-[#3E424A]">
               <button
                 type="button"
                 onClick={async () => {
@@ -1127,9 +1127,9 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
 
       {/* Preview Modal */}
       {previewModalCard && (
-        <div className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setPreviewModalCard(null)}>
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl flex flex-col max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1F2229] pb-3 shrink-0 relative z-10 bg-[#15181E] gap-3">
+        <div className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setPreviewModalCard(null)}>
+          <div className="bg-[#363940] border border-[#474B54] rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl flex flex-col max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#3E424A] pb-3 shrink-0 relative z-10 bg-[#363940] gap-3">
               <div className="flex items-center space-x-2 w-full sm:w-auto overflow-hidden">
                 <Search className="w-5 h-5 text-[#A88B4B] shrink-0" />
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider truncate">
@@ -1137,11 +1137,11 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                 </h3>
               </div>
               <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-2">
-                <div className="flex items-center bg-[#0A0C10] border border-[#1F2229] rounded p-1 space-x-1">
+                <div className="flex items-center bg-[#2D2F35] border border-[#3E424A] rounded p-1 space-x-1">
                   <button
                     type="button"
                     onClick={() => setPreviewZoom(Math.max(0.5, previewZoom - 0.25))}
-                    className="p-1 text-gray-300 hover:text-white hover:bg-[#15181E] rounded"
+                    className="p-1 text-gray-300 hover:text-white hover:bg-[#363940] rounded"
                     title="Diminuir Zoom"
                   >
                     <ZoomOut className="w-4 h-4" />
@@ -1152,7 +1152,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                   <button
                     type="button"
                     onClick={() => setPreviewZoom(Math.min(3, previewZoom + 0.25))}
-                    className="p-1 text-gray-300 hover:text-white hover:bg-[#15181E] rounded"
+                    className="p-1 text-gray-300 hover:text-white hover:bg-[#363940] rounded"
                     title="Aumentar Zoom (Lupa)"
                   >
                     <ZoomIn className="w-4 h-4" />
@@ -1160,7 +1160,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                   <button
                     type="button"
                     onClick={() => setPreviewZoom(1)}
-                    className="text-[10px] text-gray-400 hover:text-white px-2 py-0.5 border-l border-[#1F2229]"
+                    className="text-[10px] text-gray-400 hover:text-white px-2 py-0.5 border-l border-[#3E424A]"
                   >
                     Reset
                   </button>
@@ -1169,14 +1169,14 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
                 <button
                   type="button"
                   onClick={() => setPreviewModalCard(null)}
-                  className="text-gray-400 hover:text-white p-1 bg-[#0A0C10] rounded border border-[#1F2229]"
+                  className="text-gray-400 hover:text-white p-1 bg-[#2D2F35] rounded border border-[#3E424A]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
-            <div className="bg-[#0A0C10] p-4 rounded-xl flex items-center justify-center overflow-auto flex-1 min-h-[400px] relative">
+            <div className="bg-[#2D2F35] p-4 rounded-xl flex items-center justify-center overflow-auto flex-1 min-h-[400px] relative">
               <img
                 src={previewModalCard.imageUrl}
                 alt={previewModalCard.title}
@@ -1186,7 +1186,7 @@ export const CardsView: React.FC<CardsViewProps> = React.memo(({ onNavigate }) =
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 shrink-0 border-t border-[#1F2229] relative z-10 bg-[#15181E] gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 shrink-0 border-t border-[#3E424A] relative z-10 bg-[#363940] gap-3">
               <span className="text-[11px] text-gray-400 text-center sm:text-left leading-tight">
                 💡 Dica: Clique na imagem para zoom.
               </span>

@@ -411,10 +411,10 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0C10]/85 backdrop-blur-sm p-3 sm:p-4">
-      <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-4xl text-gray-100 shadow-2xl overflow-hidden my-6 p-5 sm:p-6 space-y-4 max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D2F35]/85 backdrop-blur-sm p-3 sm:p-4">
+      <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-4xl text-gray-100 shadow-2xl overflow-hidden my-6 p-5 sm:p-6 space-y-4 max-h-[92vh] flex flex-col">
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-[#1F2229] pb-3 shrink-0">
+        <div className="flex items-center justify-between border-b border-[#3E424A] pb-3 shrink-0">
           <div className="flex items-center space-x-3">
             <div className="p-2.5 bg-[#A88B4B]/10 border border-[#A88B4B]/30 rounded-xl text-[#A88B4B]">
               <Clipboard className="w-5 h-5" />
@@ -434,7 +434,7 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#1A1D23] transition-colors"
+            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#3A3D45] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -443,13 +443,13 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
         {/* Scrollable Form Body */}
         <div className="flex-1 overflow-y-auto space-y-4 pr-1">
           {/* Rules Banner */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#0A0C10] border border-[#1F2229] rounded-xl text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#2D2F35] border border-[#3E424A] rounded-xl text-xs">
             <div className="space-y-1.5">
               <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Forçar Categoria:</label>
               <select
                 value={overrideGroup}
                 onChange={(e) => setOverrideGroup(e.target.value)}
-                className="w-full bg-[#15181E] border border-[#2A2D35] rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                className="w-full bg-[#363940] border border-[#474B54] rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
               >
                 <option value="auto">✨ Detecção Automática</option>
                 <option value="Agenda de Contatos">Sem Campanha</option>
@@ -468,7 +468,7 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
                   className={`px-2 py-1.5 rounded-lg border text-[10px] font-bold transition-all ${
                     overrideChip === 'auto'
                       ? 'bg-[#A88B4B]/20 border-[#A88B4B] text-[#A88B4B]'
-                      : 'bg-[#15181E] border-[#2A2D35] text-gray-500 hover:border-gray-600'
+                      : 'bg-[#363940] border-[#474B54] text-gray-400 hover:border-gray-600'
                   }`}
                 >
                   Automático
@@ -479,7 +479,7 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
                   className={`px-2 py-1.5 rounded-lg border text-[10px] font-bold transition-all ${
                     overrideChip === 'chip_1'
                       ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400'
-                      : 'bg-[#15181E] border-[#2A2D35] text-gray-500 hover:border-gray-600'
+                      : 'bg-[#363940] border-[#474B54] text-gray-400 hover:border-gray-600'
                   }`}
                 >
                   Business
@@ -490,7 +490,7 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
                   className={`px-2 py-1.5 rounded-lg border text-[10px] font-bold transition-all ${
                     overrideChip === 'chip_2'
                       ? 'bg-blue-500/20 border-blue-500 text-blue-400'
-                      : 'bg-[#15181E] border-[#2A2D35] text-gray-500 hover:border-gray-600'
+                      : 'bg-[#363940] border-[#474B54] text-gray-400 hover:border-gray-600'
                   }`}
                 >
                   Suporte
@@ -541,12 +541,12 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
 .Jaqueline Silva_Tx0_14/08\thttps://wa.me/5511913213587
 .Pedro Silveira_CORR_50\thttps://wa.me/5511981234567
 .Carlos Eduardo Santos\thttps://wa.me/5511999887766`}
-              className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] font-mono leading-relaxed placeholder-gray-600 transition-colors"
+              className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] font-mono leading-relaxed placeholder-gray-600 transition-colors"
             />
           </div>
 
           {/* Configuration Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-[#0A0C10] p-3.5 rounded-xl border border-[#1F2229]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-[#2D2F35] p-3.5 rounded-xl border border-[#3E424A]">
             {/* Category Selector */}
             <div>
               <label className="block text-[10px] font-semibold text-gray-400 uppercase tracking-widest mb-1.5 flex items-center space-x-1">
@@ -556,7 +556,7 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
               <select
                 value={overrideGroup}
                 onChange={(e) => setOverrideGroup(e.target.value)}
-                className="w-full bg-[#15181E] border border-[#1F2229] rounded-lg p-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] font-medium"
+                className="w-full bg-[#363940] border border-[#3E424A] rounded-lg p-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] font-medium"
               >
                 <option value="auto">✨ Agrupar Automaticamente por Promoção (CG05, CG10, TX0, etc.) [Recomendado]</option>
                 {groups.map((g, idx) => (
@@ -579,14 +579,14 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
                 className={`p-2.5 rounded-lg border text-xs font-bold transition-all flex items-center justify-between ${
                   autoStandardizeChips
                     ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                    : 'bg-[#15181E] border-[#1F2229] text-gray-400'
+                    : 'bg-[#363940] border-[#3E424A] text-gray-400'
                 }`}
               >
                 <span className="flex items-center space-x-2">
-                  <CheckCircle2 className={`w-4 h-4 ${autoStandardizeChips ? 'text-emerald-400' : 'text-gray-600'}`} />
+                  <CheckCircle2 className={`w-4 h-4 ${autoStandardizeChips ? 'text-emerald-400' : 'text-gray-400'}`} />
                   <span>Padronizar Chips (CG Business / Demais Suporte)</span>
                 </span>
-                <span className={`text-[10px] px-2 py-0.5 rounded font-mono ${autoStandardizeChips ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#0A0C10] text-gray-500'}`}>
+                <span className={`text-[10px] px-2 py-0.5 rounded font-mono ${autoStandardizeChips ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#2D2F35] text-gray-400'}`}>
                   {autoStandardizeChips ? 'ATIVO' : 'MANUAL'}
                 </span>
               </button>
@@ -595,8 +595,8 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
 
           {/* Stats Bar if contacts detected */}
           {parsedContacts.length > 0 && (
-            <div className="bg-[#0F1115] border border-[#1F2229] rounded-xl p-3.5 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1F2229] pb-2">
+            <div className="bg-[#313339] border border-[#3E424A] rounded-xl p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3E424A] pb-2">
                 <div className="flex items-center space-x-2">
                   <Users className="w-4 h-4 text-[#A88B4B]" />
                   <span className="text-xs font-bold text-white">
@@ -619,11 +619,11 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
 
               {/* Group Distribution Badges */}
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">Categorias:</span>
+                <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Categorias:</span>
                 {stats.groupsList.map(g => (
                   <span
                     key={g.name}
-                    className="inline-flex items-center space-x-1 text-[10px] bg-[#15181E] border border-[#1F2229] px-2 py-0.5 rounded-md text-gray-300 font-mono"
+                    className="inline-flex items-center space-x-1 text-[10px] bg-[#363940] border border-[#3E424A] px-2 py-0.5 rounded-md text-gray-300 font-mono"
                   >
                     <span>{g.name}</span>
                     <strong className="text-[#A88B4B]">({g.count})</strong>
@@ -647,18 +647,18 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
                 <label className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">
                   Prévia da Lista Estruturada ({parsedContacts.length}):
                 </label>
-                <span className="text-[10px] text-gray-500 font-mono">
+                <span className="text-[10px] text-gray-400 font-mono">
                   Pronto para envio por grupo
                 </span>
               </div>
 
-              <div className="max-h-56 overflow-y-auto border border-[#1F2229] rounded-xl bg-[#0A0C10] divide-y divide-[#1F2229]">
+              <div className="max-h-56 overflow-y-auto border border-[#3E424A] rounded-xl bg-[#2D2F35] divide-y divide-[#3E424A]">
                 {parsedContacts.map((c, idx) => {
                   const isBusiness = c.chipId === 'chip_1';
                   return (
-                    <div key={idx} className="p-2.5 sm:p-3 flex items-center justify-between gap-3 text-xs hover:bg-[#15181E]/60 transition-colors">
+                    <div key={idx} className="p-2.5 sm:p-3 flex items-center justify-between gap-3 text-xs hover:bg-[#363940]/60 transition-colors">
                       <div className="flex items-center space-x-3 min-w-0 flex-1">
-                        <span className="text-[10px] text-gray-600 font-mono w-6 shrink-0">#{idx + 1}</span>
+                        <span className="text-[10px] text-gray-400 font-mono w-6 shrink-0">#{idx + 1}</span>
                         <div className="min-w-0 flex-1">
                           <span className="font-bold text-gray-200 block truncate">{c.name}</span>
                           <span className="text-[11px] text-[#A88B4B] font-mono block">
@@ -669,7 +669,7 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
                               {Object.entries(c.customFields).map(([key, val]) => (
                                 <span
                                   key={key}
-                                  className="inline-flex items-center gap-1 bg-[#1A1D23] border border-[#2A2D35] text-amber-300/90 px-1.5 py-0.2 rounded text-[9px] font-mono"
+                                  className="inline-flex items-center gap-1 bg-[#3A3D45] border border-[#474B54] text-amber-300/90 px-1.5 py-0.2 rounded text-[9px] font-mono"
                                 >
                                   <span className="text-gray-400">{key}:</span>
                                   <strong>{val}</strong>
@@ -694,7 +694,7 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
                           </span>
                         )}
 
-                        <span className="bg-[#15181E] border border-[#1F2229] text-gray-300 px-2 py-1 rounded-md text-[10px] font-medium max-w-[170px] truncate" title={c.group}>
+                        <span className="bg-[#363940] border border-[#3E424A] text-gray-300 px-2 py-1 rounded-md text-[10px] font-medium max-w-[170px] truncate" title={c.group}>
                           {c.group}
                         </span>
 
@@ -716,8 +716,8 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between pt-3 border-t border-[#1F2229] shrink-0">
-          <span className="text-[11px] text-gray-500 font-mono hidden sm:inline">
+        <div className="flex items-center justify-between pt-3 border-t border-[#3E424A] shrink-0">
+          <span className="text-[11px] text-gray-400 font-mono hidden sm:inline">
             {parsedContacts.length > 0
               ? `✅ ${parsedContacts.length} contatos prontos para salvar com chips definidos`
               : 'Cole o texto para visualizar a separação por grupos e chips'}
@@ -732,7 +732,7 @@ export const PasteContactsModal: React.FC<PasteContactsModalProps> = ({
                 }
                 onClose();
               }}
-              className="px-4 py-2.5 rounded-xl text-gray-400 text-xs hover:bg-[#1A1D23] font-medium uppercase tracking-wider transition-colors"
+              className="px-4 py-2.5 rounded-xl text-gray-400 text-xs hover:bg-[#3A3D45] font-medium uppercase tracking-wider transition-colors"
             >
               Cancelar
             </button>

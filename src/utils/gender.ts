@@ -136,7 +136,7 @@ export function isGenericOrInvalidName(rawName?: string): boolean {
 /**
  * Known tag words or patterns to filter out when extracting human names.
  */
-const KNOWN_TAG_PATTERNS = /^(t\d+|tr\d*|tx\d*|corr\d*|cg\d*|r?\$?\d+|\d+\$|moto|carro|pop|99moto|99pop|99|elegivel|inativo|ativo|novo|falta\d*|sem_?nome|contato\d*|lead\d*|grupo\d*|sp|rj|mg|ba|df|pr|rs|sc|pe|ce|go|am|es|ma|pb|pa|rn|pi|al|se|to|ro|ac|ap|rr|ms|mt)$/i;
+const KNOWN_TAG_PATTERNS = /^(t\d+|tr\d*|tx\d*|corr\d*|cg\d*|r?\$?\d+|\d+\$|moto|carro|pop|99moto|99pop|99|uber|ifood|elegivel|inativo|ativo|novo|falta\d*|sem_?nome|contato\d*|lead\d*|grupo\d*|cliente|motorista|sp|rj|mg|ba|df|pr|rs|sc|pe|ce|go|am|es|ma|pb|pa|rn|pi|al|se|to|ro|ac|ap|rr|ms|mt)$/i;
 
 function isTagToken(token: string): boolean {
   if (!token) return true;
@@ -202,11 +202,20 @@ export function extractCleanNameComponents(rawName: string): { firstName: string
     }
   }
 
-  // Pick the best candidate block (the block with the most valid name words, or first valid block)
+  // Pick the best candidate block; if all blocks are single words (e.g. Joao_Silva, Ana-Clara), combine multi-letter blocks
   let bestWords: string[] = [];
   if (candidateBlocks.length > 0) {
-    candidateBlocks.sort((a, b) => b.length - a.length);
-    bestWords = candidateBlocks[0];
+    const sorted = [...candidateBlocks].sort((a, b) => b.length - a.length);
+    if (sorted[0].length === 1) {
+      const multiLetterBlocks = candidateBlocks.filter(b => b[0].length >= 2);
+      if (multiLetterBlocks.length >= 2) {
+        bestWords = multiLetterBlocks.flat();
+      } else {
+        bestWords = sorted[0];
+      }
+    } else {
+      bestWords = sorted[0];
+    }
   }
 
   // Fallback: if no block worked, extract any non-tag words from the entire cleaned string

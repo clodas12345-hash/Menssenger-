@@ -42,10 +42,10 @@ export const TimeSelect: React.FC<TimeSelectProps> = ({ value, onChange, classNa
         <select
           value={hh}
           onChange={handleHourChange}
-          className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl px-2 py-2.5 h-[42px] text-gray-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-[#A88B4B] cursor-pointer appearance-none text-center font-bold pr-5"
+          className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl px-2 py-2.5 h-[42px] text-gray-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-[#A88B4B] cursor-pointer appearance-none text-center font-bold pr-5"
         >
           {hours.map((h) => (
-            <option key={h} value={h} className="bg-[#15181E] text-white py-1">
+            <option key={h} value={h} className="bg-[#363940] text-white py-1">
               {h}h
             </option>
           ))}
@@ -59,10 +59,10 @@ export const TimeSelect: React.FC<TimeSelectProps> = ({ value, onChange, classNa
         <select
           value={mm}
           onChange={handleMinuteChange}
-          className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl px-2 py-2.5 h-[42px] text-gray-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-[#A88B4B] cursor-pointer appearance-none text-center font-bold pr-5"
+          className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl px-2 py-2.5 h-[42px] text-gray-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-[#A88B4B] cursor-pointer appearance-none text-center font-bold pr-5"
         >
           {minutes.map((m) => (
-            <option key={m} value={m} className="bg-[#15181E] text-white py-1">
+            <option key={m} value={m} className="bg-[#363940] text-white py-1">
               {m}min
             </option>
           ))}

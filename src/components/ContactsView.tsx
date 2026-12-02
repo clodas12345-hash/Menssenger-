@@ -184,7 +184,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
   const contactCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     contacts.forEach(c => {
-      const grp = (c.group || 'Agenda de Contatos').toLowerCase();
+      const grp = (c.group || 'Agenda de Contatos').trim().toLowerCase();
       counts[grp] = (counts[grp] || 0) + 1;
     });
     return counts;
@@ -398,12 +398,12 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
 
       // 3. Group filter
       if (hasGroupFilter) {
-        const cGroup = (c.group || 'Agenda de Contatos').toLowerCase();
+        const cGroup = (c.group || 'Agenda de Contatos').trim().toLowerCase();
         if (isSemCampanhaFilter) {
-          const isNoCampaign = cGroup.includes('sem campanha') || cGroup.includes('agenda de contatos') || !c.group || isInvalidCategoryName(c.group);
+          const isNoCampaign = cGroup.includes('sem campanha') || cGroup === 'agenda de contatos' || !c.group?.trim();
           if (!isNoCampaign) return false;
         } else {
-          if (cGroup !== groupFilterLower) return false;
+          if (cGroup !== groupFilterLower.trim()) return false;
         }
       }
 
@@ -644,11 +644,12 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
   // Open Edit modal
   const handleOpenEdit = React.useCallback((c: Contact) => {
     setEditingContact(c);
+    setIsDeletingContact(false);
     setFormName(c.name || '');
     setFormPhone(c.phone || '');
     setFormEmail(c.email || '');
     setFormCompany(c.company || '');
-    setFormGroup(c.group || 'Agenda de Contatos');
+    setFormGroup((c.group || 'Agenda de Contatos').trim() || 'Agenda de Contatos');
     setFormChipId(c.chipId || 'chip_1');
     setFormNotes(c.notes || '');
     setFormCustomFields(
@@ -754,15 +755,24 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
     const hasCustomFields = Object.keys(customFieldsObj).length > 0;
 
     if (editingContact) {
-      const { cleanName, detectedGroup } = processContactName(formName);
-      const isIgnored = isIgnoredSequenceTag(formGroup.trim());
-      const isGenericGroup = isIgnored || !formGroup.trim() || formGroup.trim() === 'Agenda de Contatos' || formGroup.trim() === 'Geral' || formGroup.trim() === 'sem_campanha';
-      let finalGroup = (detectedGroup && isGenericGroup) ? detectedGroup : (isIgnored ? 'Agenda de Contatos' : (formGroup.trim() || detectedGroup || 'Agenda de Contatos'));
-      if (isIgnoredSequenceTag(finalGroup)) finalGroup = 'Agenda de Contatos';
+      const trimmedInputGroup = formGroup.trim();
+      const normalizedLower = trimmedInputGroup.toLowerCase();
+      let finalGroup = trimmedInputGroup;
+
+      if (!finalGroup || normalizedLower === 'sem_campanha' || normalizedLower === 'sem campanha') {
+        finalGroup = 'Agenda de Contatos';
+      } else {
+        const matchedExisting = groups.find(
+          (g) => (g.name || '').trim().toLowerCase() === normalizedLower
+        );
+        if (matchedExisting) {
+          finalGroup = matchedExisting.name.trim();
+        }
+      }
 
       const updated: Contact = {
         ...editingContact,
-        name: cleanName || formName.trim(),
+        name: formName.trim(),
         phone: cleanedPhone,
         email: formEmail.trim() || undefined,
         company: formCompany.trim() || undefined,
@@ -773,7 +783,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
         customFields: hasCustomFields ? customFieldsObj : undefined,
       };
       if (onUpdateContact) onUpdateContact(updated);
-      showNotification(`✅ Contato "${updated.name}" atualizado!`);
+      showNotification(`✅ Contato "${updated.name}" salvo na categoria "${finalGroup}"!`);
     } else {
       const { cleanName, detectedGroup } = processContactName(formName);
       const isIgnored = isIgnoredSequenceTag(formGroup.trim());
@@ -909,7 +919,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
       />
 
       {/* TOP HEADER & METRICS BAR */}
-      <div className="bg-[#0E0E10] border border-[#262629] rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col gap-4 overflow-hidden">
+      <div className="bg-[#303135] border border-[#44454A] rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col gap-4 overflow-hidden">
         <div 
           className="flex items-center justify-between cursor-pointer group"
           onClick={() => setIsHeaderExpanded(!isHeaderExpanded)}
@@ -919,13 +929,13 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
               <Users className="w-6 h-6 text-[#A88B4B]" />
               <span>Contador de Envios</span>
               {isHeaderExpanded ? (
-                <ChevronUp className="w-5 h-5 text-gray-500 group-hover:text-[#A88B4B] transition-colors" />
+                <ChevronUp className="w-5 h-5 text-gray-400 group-hover:text-[#A88B4B] transition-colors" />
               ) : (
-                <ChevronDown className="w-5 h-5 text-gray-500 group-hover:text-[#A88B4B] transition-colors" />
+                <ChevronDown className="w-5 h-5 text-gray-400 group-hover:text-[#A88B4B] transition-colors" />
               )}
             </h1>
             {!isHeaderExpanded && (
-              <p className="text-[10px] text-gray-500 mt-0.5 font-medium uppercase tracking-widest">
+              <p className="text-[10px] text-gray-400 mt-0.5 font-medium uppercase tracking-widest">
                 Clique para ver estatísticas e resumo de contatos
               </p>
             )}
@@ -933,11 +943,11 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
           
           {!isHeaderExpanded && (
              <div className="flex items-center gap-2">
-                <div className="bg-[#161619] border border-[#262629] px-2 py-1 rounded-lg flex items-center gap-1.5">
+                <div className="bg-[#37383C] border border-[#44454A] px-2 py-1 rounded-lg flex items-center gap-1.5">
                    <Users className="w-3 h-3 text-[#A88B4B]" />
                    <span className="text-[11px] font-bold text-white">{totalContactsCount}</span>
                 </div>
-                <div className="bg-[#161619] border border-emerald-500/30 px-2 py-1 rounded-lg flex items-center gap-1.5">
+                <div className="bg-[#37383C] border border-emerald-500/30 px-2 py-1 rounded-lg flex items-center gap-1.5">
                    <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                    <span className="text-[11px] font-bold text-emerald-300">{contactedTodayCount}</span>
                 </div>
@@ -953,7 +963,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
 
             {/* Quick Stats Pills */}
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <div className="bg-[#161619] border border-[#262629] px-3 py-2 rounded-xl flex items-center gap-2">
+              <div className="bg-[#37383C] border border-[#44454A] px-3 py-2 rounded-xl flex items-center gap-2">
                 <Users className="w-4 h-4 text-[#A88B4B]" />
                 <div className="text-left">
                   <span className="text-[10px] text-gray-400 block font-bold uppercase tracking-wider">Total</span>
@@ -961,7 +971,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                 </div>
               </div>
 
-              <div className="bg-[#161619] border border-emerald-500/30 px-3 py-2 rounded-xl flex items-center gap-2">
+              <div className="bg-[#37383C] border border-emerald-500/30 px-3 py-2 rounded-xl flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <div className="text-left">
                   <span className="text-[10px] text-emerald-400 block font-bold uppercase tracking-wider">Enviados Hoje</span>
@@ -969,7 +979,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                 </div>
               </div>
 
-              <div className="bg-[#161619] border border-blue-500/30 px-3 py-2 rounded-xl flex items-center gap-2">
+              <div className="bg-[#37383C] border border-blue-500/30 px-3 py-2 rounded-xl flex items-center gap-2">
                 <Zap className="w-4 h-4 text-blue-400" />
                 <div className="text-left">
                   <span className="text-[10px] text-blue-400 block font-bold uppercase tracking-wider">Prontos</span>
@@ -996,7 +1006,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
       </div>
 
       {/* ACTION TOOLBAR */}
-      <div className="bg-[#0E0E10] border border-[#262629] rounded-2xl p-4 shadow-lg flex flex-col gap-4">
+      <div className="bg-[#303135] border border-[#44454A] rounded-2xl p-4 shadow-lg flex flex-col gap-4">
         {/* Row 1: Search & Dropdown Filters & Actions Button */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
           {/* Search Input */}
@@ -1014,17 +1024,17 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                 if (searchTerm) setSearchTerm('');
               }}
               placeholder="Buscar por telefone (2+ dígitos, DDD), nome..."
-              className={`w-full bg-[#161619] border rounded-xl pl-10 pr-9 py-3.5 text-sm font-semibold text-white placeholder-gray-500 focus:outline-none transition-all ${
+              className={`w-full bg-[#37383C] border rounded-xl pl-10 pr-9 py-3.5 text-sm font-semibold text-white placeholder-gray-400 focus:outline-none transition-all ${
                 isSearchingByPhone
                   ? 'border-[#A88B4B]/70 ring-1 ring-[#A88B4B]/30'
-                  : 'border-[#262629] focus:border-[#A88B4B]'
+                  : 'border-[#44454A] focus:border-[#A88B4B]'
               }`}
             />
             {searchTerm && (
               <button 
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1"
                 title="Limpar busca"
               >
                 <X className="w-4 h-4" />
@@ -1042,11 +1052,11 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                 
                 // Automatic selection of all contacts in this group
                 if (newGrp !== 'all') {
-                  const groupLower = newGrp.toLowerCase();
+                  const groupLower = newGrp.trim().toLowerCase();
                   const nextFiltered = contacts.filter(c => {
-                    const cGroup = (c.group || 'Agenda de Contatos').toLowerCase();
+                    const cGroup = (c.group || 'Agenda de Contatos').trim().toLowerCase();
                     if (newGrp === 'sem_campanha') {
-                      return cGroup.includes('sem campanha') || cGroup.includes('agenda de contatos') || !c.group;
+                      return cGroup.includes('sem campanha') || cGroup === 'agenda de contatos' || !c.group?.trim();
                     }
                     return cGroup === groupLower;
                   });
@@ -1055,18 +1065,19 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   setSelectedIds([]);
                 }
               }}
-              className="w-full bg-[#161619] border border-[#262629] text-gray-100 text-sm font-bold rounded-xl px-4 py-3.5 pr-9 focus:outline-none focus:border-[#A88B4B] appearance-none cursor-pointer"
+              className="w-full bg-[#37383C] border border-[#44454A] text-gray-100 text-sm font-bold rounded-xl px-4 py-3.5 pr-9 focus:outline-none focus:border-[#A88B4B] appearance-none cursor-pointer"
             >
               <option value="all">📂 Todos os Grupos ({totalContactsCount})</option>
               <option value="sem_campanha">⚠️ Sem Campanha ({contacts.filter(c => {
-                const grp = (c.group || '').toLowerCase();
-                return grp.includes('sem campanha') || grp.includes('agenda de contatos') || !c.group || isInvalidCategoryName(c.group);
+                const grp = (c.group || '').trim().toLowerCase();
+                return grp.includes('sem campanha') || grp === 'agenda de contatos' || !c.group?.trim();
               }).length})</option>
               {groups.filter(g => {
-                const nameLower = g.name.toLowerCase();
-                return !nameLower.includes('sem campanha') && nameLower !== 'agenda de contatos' && !isInvalidCategoryName(g.name);
+                const nameLower = (g.name || '').trim().toLowerCase();
+                return !nameLower.includes('sem campanha') && nameLower !== 'agenda de contatos' && nameLower !== 'sem_campanha' && !isIgnoredSequenceTag(g.name);
               }).map((g, idx) => {
-                const count = contacts.filter(c => (c.group || 'Agenda de Contatos').toLowerCase() === g.name.toLowerCase()).length;
+                const gTrimLower = (g.name || '').trim().toLowerCase();
+                const count = contacts.filter(c => (c.group || 'Agenda de Contatos').trim().toLowerCase() === gTrimLower).length;
                 return (
                   <option key={`${g.id}_${idx}`} value={g.name}>
                     {g.name} ({count})
@@ -1095,8 +1106,8 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   onClick={() => setIsActionMenuOpen(false)} 
                 />
 
-                <div className="absolute right-0 mt-2 w-64 sm:w-72 bg-[#121215] border border-[#262629] rounded-2xl shadow-2xl z-50 p-2 flex flex-col gap-1 text-xs animate-in fade-in zoom-in-95 duration-75">
-                  <div className="px-3 py-1.5 border-b border-[#262629]/60 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                <div className="absolute right-0 mt-2 w-64 sm:w-72 bg-[#333439] border border-[#44454A] rounded-2xl shadow-2xl z-50 p-2 flex flex-col gap-1 text-xs animate-in fade-in zoom-in-95 duration-75">
+                  <div className="px-3 py-1.5 border-b border-[#44454A]/60 text-[10px] font-bold uppercase tracking-wider text-gray-400">
                     Ações & Configurações de Contatos
                   </div>
 
@@ -1105,7 +1116,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                         setIsActionMenuOpen(false);
                         handleOpenAdd();
                       }}
-                      className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#1C1C20] active:bg-[#26262C] text-gray-100 font-semibold flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
+                      className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#3C3D42] active:bg-[#44454C] text-gray-100 font-semibold flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
                     >
                       <UserPlus className="w-4 h-4 text-[#A88B4B]" />
                       <span>Novo Contato (Manual)</span>
@@ -1116,7 +1127,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                       setIsActionMenuOpen(false);
                       setIsManageGroupsModalOpen(true);
                     }}
-                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#1C1C20] active:bg-[#26262C] text-gray-200 hover:text-white font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#3C3D42] active:bg-[#44454C] text-gray-200 hover:text-white font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
                   >
                     <Tag className="w-4 h-4 text-[#A88B4B]" />
                     <span>Gerenciar Categorias</span>
@@ -1130,7 +1141,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                         onReplaceAllContacts(enriched);
                       }
                     }}
-                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#1C1C20] active:bg-[#26262C] text-blue-300 hover:text-blue-200 font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#3C3D42] active:bg-[#44454C] text-blue-300 hover:text-blue-200 font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
                   >
                     <Type className="w-4 h-4" />
                     <span>🧹 Limpar Nomes dos Contatos</span>
@@ -1141,7 +1152,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                       setIsActionMenuOpen(false);
                       vcfFileInputRef.current?.click();
                     }}
-                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#1C1C20] active:bg-[#26262C] text-gray-200 hover:text-white font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#3C3D42] active:bg-[#44454C] text-gray-200 hover:text-white font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
                   >
                     <Upload className="w-4 h-4 text-[#A88B4B]" />
                     <span>Importar VCF</span>
@@ -1152,7 +1163,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                       setIsActionMenuOpen(false);
                       setIsPasteModalOpen(true);
                     }}
-                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#1C1C20] active:bg-[#26262C] text-gray-200 hover:text-white font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#3C3D42] active:bg-[#44454C] text-gray-200 hover:text-white font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
                   >
                     <FileText className="w-4 h-4 text-blue-400" />
                     <span>Colar Texto</span>
@@ -1163,7 +1174,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                       setIsActionMenuOpen(false);
                       handleOptimizeAllContacts();
                     }}
-                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#1C1C20] active:bg-[#26262C] text-blue-300 hover:text-blue-200 font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#3C3D42] active:bg-[#44454C] text-blue-300 hover:text-blue-200 font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4 text-blue-400" />
                     <span>✨ Otimizar Agenda</span>
@@ -1174,7 +1185,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                       setIsActionMenuOpen(false);
                       setIsAiCategorizeModalOpen(true);
                     }}
-                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#1C1C20] active:bg-[#26262C] text-amber-300 hover:text-amber-200 font-medium flex items-center gap-2.5 transition-colors duration-75 bg-amber-950/20 touch-manipulation cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#3C3D42] active:bg-[#44454C] text-amber-300 hover:text-amber-200 font-medium flex items-center gap-2.5 transition-colors duration-75 bg-amber-950/20 touch-manipulation cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4 text-amber-400" />
                     <span>✨ Categorizar com IA</span>
@@ -1185,13 +1196,13 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                       setIsActionMenuOpen(false);
                       handleExportVcf();
                     }}
-                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#1C1C20] active:bg-[#26262C] text-gray-200 hover:text-white font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#3C3D42] active:bg-[#44454C] text-gray-200 hover:text-white font-medium flex items-center gap-2.5 transition-colors duration-75 touch-manipulation cursor-pointer"
                   >
                     <Download className="w-4 h-4 text-emerald-400" />
                     <span>Exportar VCF</span>
                   </button>
 
-                  <div className="my-1 border-t border-[#262629]/60" />
+                  <div className="my-1 border-t border-[#44454A]/60" />
 
                   <button
                     onClick={() => {
@@ -1211,7 +1222,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
         </div>
 
         {/* Row 2: Quick Filter Pills & Results Counter */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#262629]/60 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#44454A]/60 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-semibold text-gray-400 flex items-center gap-1 mr-1">
               <Filter className="w-3 h-3 text-[#A88B4B]" />
@@ -1225,7 +1236,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
                 hideContactedToday
                   ? 'bg-[#A88B4B]/20 text-[#D4AF37] border-[#A88B4B]/60 shadow-sm'
-                  : 'bg-[#161619] text-gray-400 border-[#262629] hover:text-gray-200 hover:border-gray-700'
+                  : 'bg-[#37383C] text-gray-400 border-[#44454A] hover:text-gray-200 hover:border-gray-700'
               }`}
               title="Ocultar contatos que já receberam mensagem hoje"
             >
@@ -1240,7 +1251,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
                 hideAlreadyScheduled
                   ? 'bg-blue-500/20 text-blue-400 border-blue-500/50 shadow-sm'
-                  : 'bg-[#161619] text-gray-400 border-[#262629] hover:text-gray-200 hover:border-gray-700'
+                  : 'bg-[#37383C] text-gray-400 border-[#44454A] hover:text-gray-200 hover:border-gray-700'
               }`}
               title="Ocultar contatos que já estão em campanhas agendadas ou em andamento"
             >
@@ -1256,7 +1267,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
                   showOnlySkipped
                     ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-sm'
-                    : 'bg-[#161619] text-gray-400 border-[#262629] hover:text-gray-200 hover:border-gray-700'
+                    : 'bg-[#37383C] text-gray-400 border-[#44454A] hover:text-gray-200 hover:border-gray-700'
                 }`}
                 title="Mostrar somente contatos que foram pulados no último envio"
               >
@@ -1295,7 +1306,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
 
       {/* SELECTION & SCHEDULING FLOATING ACTION BANNER */}
       {selectedIds.length > 0 && (
-        <div className="sticky top-16 z-30 bg-[#0E0E10] border-2 border-[#A88B4B] rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 animate-fade-in">
+        <div className="sticky top-16 z-30 bg-[#303135] border-2 border-[#A88B4B] rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 animate-fade-in">
           <div className="flex items-center justify-between gap-3 w-full sm:w-auto">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#A88B4B] text-black flex items-center justify-center font-bold text-xs sm:text-sm shadow shrink-0">
@@ -1333,7 +1344,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                     e.target.value = "";
                   }
                 }}
-                className="w-full bg-[#1C1F26] hover:bg-[#282D37] border border-[#A88B4B]/50 text-[#A88B4B] font-bold px-2 py-2.5 rounded-xl text-[10px] uppercase tracking-wider transition-colors appearance-none cursor-pointer text-center"
+                className="w-full bg-[#3C3F47] hover:bg-[#464B55] border border-[#A88B4B]/50 text-[#A88B4B] font-bold px-2 py-2.5 rounded-xl text-[10px] uppercase tracking-wider transition-colors appearance-none cursor-pointer text-center"
               >
                 <option value="">📲 Vincular Chip</option>
                 {(settings?.chips || getSettings().chips || []).map(chip => (
@@ -1349,7 +1360,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
             {onNavigateToNewCampaign && (
               <button
                 onClick={() => onNavigateToNewCampaign(selectedIds)}
-                className="col-span-2 sm:col-span-1 bg-[#1C1F26] hover:bg-[#282D37] border border-[#A88B4B]/50 text-[#A88B4B] hover:text-white font-bold px-3 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1.5 sm:gap-2 uppercase tracking-wider transition-colors"
+                className="col-span-2 sm:col-span-1 bg-[#3C3F47] hover:bg-[#464B55] border border-[#A88B4B]/50 text-[#A88B4B] hover:text-white font-bold px-3 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1.5 sm:gap-2 uppercase tracking-wider transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5 shrink-0" />
                 <span>Passo a Passo</span>
@@ -1359,7 +1370,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
             {/* Clear Selection Desktop */}
             <button
               onClick={handleClearSelection}
-              className="hidden sm:block bg-[#161619] hover:bg-red-950/50 text-gray-400 hover:text-red-400 p-2.5 rounded-xl border border-[#262629] transition-colors shrink-0"
+              className="hidden sm:block bg-[#37383C] hover:bg-red-950/50 text-gray-400 hover:text-red-400 p-2.5 rounded-xl border border-[#44454A] transition-colors shrink-0"
               title="Limpar seleção"
             >
               <X className="w-4 h-4" />
@@ -1384,7 +1395,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
           >
             ⚡ Selecionar 50 Prontos
           </button>
-          <span className="text-gray-600">•</span>
+          <span className="text-gray-400">•</span>
           <button
             onClick={handleSelectAllFiltered}
             className="text-gray-300 hover:text-white font-semibold text-xs"
@@ -1393,7 +1404,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
           </button>
           {selectedIds.length > 0 ? (
             <>
-              <span className="text-gray-600">•</span>
+              <span className="text-gray-400">•</span>
               <button
                 onClick={handleDeleteSelected}
                 className="text-red-400 hover:text-red-300 hover:underline font-bold text-xs flex items-center gap-1"
@@ -1401,7 +1412,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                 <Trash2 className="w-3 h-3" />
                 <span>Excluir Selecionados ({selectedIds.length})</span>
               </button>
-              <span className="text-gray-600">•</span>
+              <span className="text-gray-400">•</span>
               <button
                 onClick={handleClearSelection}
                 className="text-gray-400 hover:underline font-semibold text-xs"
@@ -1412,7 +1423,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
           ) : (
             filteredContacts.length > 0 && (
               <>
-                <span className="text-gray-600">•</span>
+                <span className="text-gray-400">•</span>
                 <button
                   onClick={handleDeleteAllFiltered}
                   className="text-red-400/80 hover:text-red-300 hover:underline font-medium text-xs flex items-center gap-1"
@@ -1428,9 +1439,9 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
       </div>
 
       {/* CONTACTS LIST CONTAINER */}
-      <div className="bg-[#0E0E10] border border-[#262629] rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-[#303135] border border-[#44454A] rounded-2xl overflow-hidden shadow-xl">
         {paginatedContacts.length > 0 ? (
-          <div className="divide-y divide-[#1C1C20]">
+          <div className="divide-y divide-[#3C3D42]">
             {paginatedContacts.map((contact) => {
               const meta = contactMetaMap.get(contact.id);
               const isSelected = selectedIds.includes(contact.id);
@@ -1464,9 +1475,9 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
           </div>
         ) : (
           <div className="p-12 text-center text-gray-400 space-y-3">
-            <Users className="w-10 h-10 text-gray-600 mx-auto" />
+            <Users className="w-10 h-10 text-gray-400 mx-auto" />
             <h3 className="text-white font-bold text-base">Nenhum contato encontrado</h3>
-            <p className="text-xs text-gray-500 max-w-sm mx-auto">
+            <p className="text-xs text-gray-400 max-w-sm mx-auto">
               {searchTerm || selectedGroupFilter !== 'all'
                 ? 'Nenhum resultado corresponde aos filtros selecionados. Tente ajustar os termos de busca.'
                 : 'Você ainda não possui contatos cadastrados. Clique em "Novo Contato" ou "Importar VCF" para começar.'}
@@ -1476,11 +1487,11 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
 
         {/* PAGINATION CONTROLS */}
         {totalPages > 1 && (
-          <div className="p-4 border-t border-[#1C1C20] flex items-center justify-between gap-2 text-xs bg-[#0A0A0C]">
+          <div className="p-4 border-t border-[#3C3D42] flex items-center justify-between gap-2 text-xs bg-[#2D2E31]">
             <button
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="bg-[#161619] hover:bg-[#202024] disabled:opacity-30 text-white px-3 py-1.5 rounded-lg border border-[#262629] transition-colors"
+              className="bg-[#37383C] hover:bg-[#3F4045] disabled:opacity-30 text-white px-3 py-1.5 rounded-lg border border-[#44454A] transition-colors"
             >
               Anterior
             </button>
@@ -1492,7 +1503,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
             <button
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="bg-[#161619] hover:bg-[#202024] disabled:opacity-30 text-white px-3 py-1.5 rounded-lg border border-[#262629] transition-colors"
+              className="bg-[#37383C] hover:bg-[#3F4045] disabled:opacity-30 text-white px-3 py-1.5 rounded-lg border border-[#44454A] transition-colors"
             >
               Próxima
             </button>
@@ -1502,10 +1513,10 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
 
       {/* QUICK SCHEDULER MODAL (AGENDAMENTO EXPRESSO) */}
       {isQuickScheduleModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-lg bg-[#0E0E10] border-2 border-[#A88B4B] rounded-2xl shadow-2xl p-5 sm:p-6 space-y-4 my-auto animate-scale-in">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-lg bg-[#303135] border-2 border-[#A88B4B] rounded-2xl shadow-2xl p-5 sm:p-6 space-y-4 my-auto animate-scale-in">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#262629] pb-3">
+            <div className="flex items-center justify-between border-b border-[#44454A] pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-[#A88B4B]/20 text-[#A88B4B] border border-[#A88B4B]/40 flex items-center justify-center">
                   <Zap className="w-5 h-5" />
@@ -1536,7 +1547,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                 value={quickCustomTitle}
                 onChange={(e) => setQuickCustomTitle(e.target.value)}
                 placeholder="Ex: Disparo Corre e Ganhe"
-                className="w-full bg-[#161619] border border-[#262629] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                className="w-full bg-[#37383C] border border-[#44454A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
               />
             </div>
 
@@ -1548,7 +1559,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
               <select
                 value={quickTemplateId}
                 onChange={(e) => setQuickTemplateId(e.target.value)}
-                className="w-full bg-[#161619] border border-[#262629] text-white text-xs rounded-xl p-2.5 focus:outline-none focus:border-[#A88B4B]"
+                className="w-full bg-[#37383C] border border-[#44454A] text-white text-xs rounded-xl p-2.5 focus:outline-none focus:border-[#A88B4B]"
               >
                 {availableTemplates.map(t => (
                   <option key={t.id} value={t.id}>
@@ -1559,7 +1570,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
 
               {/* Template Live Preview */}
               {quickTemplateId && (
-                <div className="mt-2 bg-[#121214] border border-[#262629] p-3 rounded-xl">
+                <div className="mt-2 bg-[#333438] border border-[#44454A] p-3 rounded-xl">
                   <p className="text-xs text-gray-300 font-mono whitespace-pre-wrap line-clamp-3">
                     {availableTemplates.find(t => t.id === quickTemplateId)?.content}
                   </p>
@@ -1578,7 +1589,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                     type="button"
                     onClick={() => setQuickCardId('')}
                     className={`p-2 rounded-xl border text-center transition-all flex flex-col items-center justify-center gap-1 ${
-                      !quickCardId ? 'bg-[#A88B4B]/20 border-[#A88B4B] text-white' : 'bg-[#161619] border-[#262629] text-gray-400'
+                      !quickCardId ? 'bg-[#A88B4B]/20 border-[#A88B4B] text-white' : 'bg-[#37383C] border-[#44454A] text-gray-400'
                     }`}
                   >
                     <X className="w-4 h-4" />
@@ -1593,7 +1604,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                         type="button"
                         onClick={() => setQuickCardId(card.id)}
                         className={`p-1.5 rounded-xl border relative transition-all overflow-hidden text-left ${
-                          isCardSelected ? 'bg-[#A88B4B]/20 border-[#A88B4B] ring-2 ring-[#A88B4B]' : 'bg-[#161619] border-[#262629]'
+                          isCardSelected ? 'bg-[#A88B4B]/20 border-[#A88B4B] ring-2 ring-[#A88B4B]' : 'bg-[#37383C] border-[#44454A]'
                         }`}
                       >
                         <div className="w-full h-12 bg-black rounded-lg overflow-hidden mb-1">
@@ -1617,7 +1628,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   type="button"
                   onClick={() => setQuickTimePreset('now')}
                   className={`p-2 rounded-xl border text-xs font-bold transition-all ${
-                    quickTimePreset === 'now' ? 'bg-[#059669] text-white border-emerald-400 shadow' : 'bg-[#161619] border-[#262629] text-gray-400 hover:text-white'
+                    quickTimePreset === 'now' ? 'bg-[#059669] text-white border-emerald-400 shadow' : 'bg-[#37383C] border-[#44454A] text-gray-400 hover:text-white'
                   }`}
                 >
                   🚀 Disparar Agora
@@ -1627,7 +1638,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   type="button"
                   onClick={() => setQuickTimePreset('15m')}
                   className={`p-2 rounded-xl border text-xs font-bold transition-all ${
-                    quickTimePreset === '15m' ? 'bg-[#A88B4B] text-black border-amber-300 shadow' : 'bg-[#161619] border-[#262629] text-gray-400 hover:text-white'
+                    quickTimePreset === '15m' ? 'bg-[#A88B4B] text-black border-amber-300 shadow' : 'bg-[#37383C] border-[#44454A] text-gray-400 hover:text-white'
                   }`}
                 >
                   ⏱️ +15 Minutos
@@ -1637,7 +1648,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   type="button"
                   onClick={() => setQuickTimePreset('30m')}
                   className={`p-2 rounded-xl border text-xs font-bold transition-all ${
-                    quickTimePreset === '30m' ? 'bg-[#A88B4B] text-black border-amber-300 shadow' : 'bg-[#161619] border-[#262629] text-gray-400 hover:text-white'
+                    quickTimePreset === '30m' ? 'bg-[#A88B4B] text-black border-amber-300 shadow' : 'bg-[#37383C] border-[#44454A] text-gray-400 hover:text-white'
                   }`}
                 >
                   ⏱️ +30 Minutos
@@ -1647,7 +1658,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   type="button"
                   onClick={() => setQuickTimePreset('1h')}
                   className={`p-2 rounded-xl border text-xs font-bold transition-all ${
-                    quickTimePreset === '1h' ? 'bg-[#A88B4B] text-black border-amber-300 shadow' : 'bg-[#161619] border-[#262629] text-gray-400 hover:text-white'
+                    quickTimePreset === '1h' ? 'bg-[#A88B4B] text-black border-amber-300 shadow' : 'bg-[#37383C] border-[#44454A] text-gray-400 hover:text-white'
                   }`}
                 >
                   ⏱️ +1 Hora
@@ -1657,7 +1668,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   type="button"
                   onClick={() => setQuickTimePreset('tomorrow09')}
                   className={`p-2 rounded-xl border text-xs font-bold transition-all ${
-                    quickTimePreset === 'tomorrow09' ? 'bg-[#A88B4B] text-black border-amber-300 shadow' : 'bg-[#161619] border-[#262629] text-gray-400 hover:text-white'
+                    quickTimePreset === 'tomorrow09' ? 'bg-[#A88B4B] text-black border-amber-300 shadow' : 'bg-[#37383C] border-[#44454A] text-gray-400 hover:text-white'
                   }`}
                 >
                   🌅 Amanhã 09h
@@ -1667,7 +1678,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   type="button"
                   onClick={() => setQuickTimePreset('custom')}
                   className={`p-2 rounded-xl border text-xs font-bold transition-all ${
-                    quickTimePreset === 'custom' ? 'bg-[#A88B4B]/20 text-[#E5C365] border-[#A88B4B]/50 shadow' : 'bg-[#161619] border-[#262629] text-gray-400 hover:text-white'
+                    quickTimePreset === 'custom' ? 'bg-[#A88B4B]/20 text-[#E5C365] border-[#A88B4B]/50 shadow' : 'bg-[#37383C] border-[#44454A] text-gray-400 hover:text-white'
                   }`}
                 >
                   📅 Outro...
@@ -1680,18 +1691,18 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                     type="datetime-local"
                     value={quickCustomDate}
                     onChange={(e) => setQuickCustomDate(e.target.value)}
-                    className="w-full bg-[#161619] border border-[#262629] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                    className="w-full bg-[#37383C] border border-[#44454A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                   />
                 </div>
               )}
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#262629]">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#44454A]">
               <button
                 type="button"
                 onClick={() => setIsQuickScheduleModalOpen(false)}
-                className="bg-[#161619] hover:bg-[#202024] text-gray-300 px-4 py-2.5 rounded-xl text-xs font-semibold"
+                className="bg-[#37383C] hover:bg-[#3F4045] text-gray-300 px-4 py-2.5 rounded-xl text-xs font-semibold"
               >
                 Cancelar
               </button>
@@ -1711,9 +1722,9 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
 
       {/* ADD / EDIT CONTACT MODAL */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-md bg-[#0E0E10] border border-[#262629] rounded-2xl shadow-2xl p-5 sm:p-6 space-y-4 my-auto animate-scale-in">
-            <div className="flex items-center justify-between border-b border-[#262629] pb-3">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-md bg-[#303135] border border-[#44454A] rounded-2xl shadow-2xl p-5 sm:p-6 space-y-4 my-auto animate-scale-in">
+            <div className="flex items-center justify-between border-b border-[#44454A] pb-3">
               <h3 className="text-white font-bold text-base flex items-center gap-2">
                 <Users className="w-5 h-5 text-[#A88B4B]" />
                 <span>{editingContact ? 'Editar Contato' : 'Novo Contato'}</span>
@@ -1745,7 +1756,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   onBlur={() => {
-                    if (formName.trim()) {
+                    if (!editingContact && formName.trim()) {
                       const { cleanName, detectedGroup } = processContactName(formName);
                       if (cleanName && cleanName !== formName) {
                         setFormName(cleanName);
@@ -1756,7 +1767,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                     }
                   }}
                   placeholder="Ex: João Silva_Tx0_14/08 ou Pedro_CORR_50"
-                  className="w-full bg-[#161619] border border-[#262629] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#37383C] border border-[#44454A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                 />
               </div>
 
@@ -1770,7 +1781,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   value={formPhone}
                   onChange={(e) => setFormPhone(e.target.value)}
                   placeholder="Ex: 5511999998888"
-                  className="w-full bg-[#161619] border border-[#262629] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#37383C] border border-[#44454A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                 />
               </div>
 
@@ -1781,11 +1792,20 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   </label>
                   <input
                     type="text"
+                    list="contact-group-options"
                     value={formGroup}
                     onChange={(e) => setFormGroup(e.target.value)}
                     placeholder="Ex: Taxa Zero (TX0) ou Correção"
-                    className="w-full bg-[#161619] border border-[#262629] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+                    className="w-full bg-[#37383C] border border-[#44454A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
                   />
+                  <datalist id="contact-group-options">
+                    <option value="Agenda de Contatos" />
+                    {groups
+                      .filter((g) => (g.name || '').trim().toLowerCase() !== 'agenda de contatos')
+                      .map((g) => (
+                        <option key={g.id} value={g.name} />
+                      ))}
+                  </datalist>
                 </div>
 
                 <div>
@@ -1795,20 +1815,20 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   <button
                     type="button"
                     onClick={() => setFormChipId(prev => prev === 'chip_1' ? 'chip_2' : 'chip_1')}
-                    className={`w-full bg-[#161619] border rounded-xl px-3 py-2 text-xs font-bold transition-all flex items-center justify-between group ${
+                    className={`w-full bg-[#37383C] border rounded-xl px-3 py-2 text-xs font-bold transition-all flex items-center justify-between group ${
                       formChipId === 'chip_1'
                         ? 'border-emerald-500/60 text-emerald-300 hover:bg-emerald-500/5'
                         : 'border-blue-500/60 text-blue-300 hover:bg-blue-500/5'
                     }`}
                   >
                     <span>{formChipId === 'chip_1' ? '💼 Business' : '🎧 Suporte'}</span>
-                    <RefreshCcw className="w-3 h-3 text-gray-500 group-hover:rotate-180 transition-transform duration-500" />
+                    <RefreshCcw className="w-3 h-3 text-gray-400 group-hover:rotate-180 transition-transform duration-500" />
                   </button>
                 </div>
               </div>
 
               {/* Dynamic Custom Fields Section */}
-              <div className="bg-[#121418] border border-[#262629] p-3 rounded-xl space-y-2">
+              <div className="bg-[#33363B] border border-[#44454A] p-3 rounded-xl space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold text-amber-300/90 uppercase tracking-wider flex items-center gap-1">
                     <Tag className="w-3 h-3 text-[#A88B4B]" />
@@ -1825,7 +1845,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                 </div>
 
                 {formCustomFields.length === 0 ? (
-                  <p className="text-[11px] text-gray-500 italic">
+                  <p className="text-[11px] text-gray-400 italic">
                     Nenhum campo adicional. Clique em "+ Campo" ou "✨ Sugerir com IA" para extrair taxas ou valores.
                   </p>
                 ) : (
@@ -1841,7 +1861,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                             updated[idx].key = e.target.value;
                             setFormCustomFields(updated);
                           }}
-                          className="flex-1 bg-[#161619] border border-[#262629] rounded-lg px-2.5 py-1.5 text-xs text-amber-200 placeholder-gray-600 focus:outline-none focus:border-[#A88B4B]"
+                          className="flex-1 bg-[#37383C] border border-[#44454A] rounded-lg px-2.5 py-1.5 text-xs text-amber-200 placeholder-gray-600 focus:outline-none focus:border-[#A88B4B]"
                         />
                         <input
                           type="text"
@@ -1852,12 +1872,12 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                             updated[idx].value = e.target.value;
                             setFormCustomFields(updated);
                           }}
-                          className="flex-1 bg-[#161619] border border-[#262629] rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[#A88B4B]"
+                          className="flex-1 bg-[#37383C] border border-[#44454A] rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[#A88B4B]"
                         />
                         <button
                           type="button"
                           onClick={() => setFormCustomFields(formCustomFields.filter((_, i) => i !== idx))}
-                          className="p-1.5 text-gray-500 hover:text-red-400 rounded-md"
+                          className="p-1.5 text-gray-400 hover:text-red-400 rounded-md"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1876,11 +1896,11 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   onChange={(e) => setFormNotes(e.target.value)}
                   rows={2}
                   placeholder="Notas adicionais sobre o contato..."
-                  className="w-full bg-[#161619] border border-[#262629] rounded-xl p-2 text-xs text-white focus:outline-none focus:border-[#A88B4B] resize-none"
+                  className="w-full bg-[#37383C] border border-[#44454A] rounded-xl p-2 text-xs text-white focus:outline-none focus:border-[#A88B4B] resize-none"
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#262629]">
+              <div className="flex items-center justify-between pt-3 border-t border-[#44454A]">
                 {editingContact && (
                   <>
                     {isDeletingContact ? (
@@ -1889,7 +1909,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                         <button
                           type="button"
                           onClick={() => setIsDeletingContact(false)}
-                          className="px-2.5 py-1.5 bg-[#161619] hover:bg-[#1C1C1F] text-gray-400 rounded-lg text-[10px] font-bold transition-all"
+                          className="px-2.5 py-1.5 bg-[#37383C] hover:bg-[#3C3D41] text-gray-400 rounded-lg text-[10px] font-bold transition-all"
                         >
                           Não
                         </button>
@@ -1923,7 +1943,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                   <button
                     type="button"
                     onClick={() => setIsAddModalOpen(false)}
-                    className="bg-[#161619] hover:bg-[#202024] text-gray-300 px-4 py-2.5 rounded-xl text-xs font-semibold"
+                    className="bg-[#37383C] hover:bg-[#3F4045] text-gray-300 px-4 py-2.5 rounded-xl text-xs font-semibold"
                   >
                     Cancelar
                   </button>
@@ -2009,15 +2029,15 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
       {/* DEDICATED DELETE CONTACT MODAL / ACTION SHEET */}
       {contactToDelete && (
         <div 
-          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-4 animate-in fade-in duration-150"
           onClick={() => setContactToDelete(null)}
         >
           <div 
-            className="w-full max-w-md bg-[#12141A] border border-[#2A2E38] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 text-left animate-in zoom-in-95 slide-in-from-bottom-6 duration-200"
+            className="w-full max-w-md bg-[#33363D] border border-[#474C56] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 text-left animate-in zoom-in-95 slide-in-from-bottom-6 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header with Contact Info */}
-            <div className="flex items-start justify-between gap-3 border-b border-[#1F2229] pb-4">
+            <div className="flex items-start justify-between gap-3 border-b border-[#3E424A] pb-4">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 font-bold text-lg shrink-0">
                   {contactToDelete.name ? contactToDelete.name.charAt(0).toUpperCase() : '?'}
@@ -2030,11 +2050,11 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
                     {contactToDelete.name}
                   </h3>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs font-mono text-gray-300 bg-[#1A1D24] px-2 py-0.5 rounded border border-[#262A34]">
+                    <span className="text-xs font-mono text-gray-300 bg-[#3A3D45] px-2 py-0.5 rounded border border-[#444853]">
                       {formatPhoneDisplay(contactToDelete.phone)}
                     </span>
                     {contactToDelete.group && (
-                      <span className="text-[10px] font-medium text-gray-400 bg-[#16181D] px-2 py-0.5 rounded border border-[#262A34] truncate max-w-[120px]">
+                      <span className="text-[10px] font-medium text-gray-400 bg-[#373940] px-2 py-0.5 rounded border border-[#444853] truncate max-w-[120px]">
                         {contactToDelete.group}
                       </span>
                     )}
@@ -2044,7 +2064,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
               <button
                 type="button"
                 onClick={() => setContactToDelete(null)}
-                className="p-2 text-gray-400 hover:text-white hover:bg-[#1C1F27] rounded-xl transition-colors shrink-0 cursor-pointer"
+                className="p-2 text-gray-400 hover:text-white hover:bg-[#3C3F48] rounded-xl transition-colors shrink-0 cursor-pointer"
                 title="Fechar"
               >
                 <X className="w-5 h-5" />
@@ -2195,7 +2215,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
               <button
                 type="button"
                 onClick={() => setContactToDelete(null)}
-                className="w-full py-3 rounded-xl bg-[#1A1D24] hover:bg-[#232732] text-gray-300 hover:text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer border border-[#2A2E38]"
+                className="w-full py-3 rounded-xl bg-[#3A3D45] hover:bg-[#424651] text-gray-300 hover:text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer border border-[#474C56]"
               >
                 Cancelar
               </button>
@@ -2206,8 +2226,8 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
 
       {/* Already Ran Days Prompt Modal */}
       {alreadyRanTarget && (
-        <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#15181E] border border-[#2A2E38] rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-2xl relative animate-scale-up text-center">
+        <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="bg-[#363940] border border-[#474C56] rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-2xl relative animate-scale-up text-center">
             <div className="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mx-auto border border-amber-500/40">
               <Car className="w-6 h-6" />
             </div>
@@ -2313,7 +2333,7 @@ export const ContactsView: React.FC<ContactsViewProps> = React.memo(({
               <button
                 type="button"
                 onClick={() => setAlreadyRanTarget(null)}
-                className="w-full py-2.5 rounded-xl bg-[#1A1D24] hover:bg-[#232732] text-gray-400 hover:text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#3A3D45] hover:bg-[#424651] text-gray-400 hover:text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer"
               >
                 Cancelar
               </button>

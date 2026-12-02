@@ -91,7 +91,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
       <span className="inline-flex items-center gap-1">
         <span className="font-medium text-gray-400">{datePrefix} às</span>
         <span className="font-bold text-white">{timeStr}</span>
-        <span className="text-[9px] text-gray-500 font-medium">{countdown}</span>
+        <span className="text-[9px] text-gray-400 font-medium">{countdown}</span>
       </span>
     );
   };
@@ -141,7 +141,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
               key={chip.id} 
               onClick={() => setSelectedChipForModal(chip)}
               title="Clique para ver a lista de contatos enviados e mudar de chip"
-              className="p-4 rounded-2xl border transition-all duration-500 shadow-xl overflow-hidden relative group bg-[#15181E] cursor-pointer hover:border-[#A88B4B]"
+              className="p-4 rounded-2xl border transition-all duration-500 shadow-xl overflow-hidden relative group bg-[#363940] cursor-pointer hover:border-[#A88B4B]"
               style={{ 
                 borderColor: isEstourado ? '#EF444455' : `${color}44`,
                 boxShadow: `0 4px 24px -2px ${isEstourado ? '#EF444415' : `${color}15`}`
@@ -174,7 +174,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
                       <Smartphone className="w-4 h-4" style={{ color: color }} />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 leading-none">Chip</h3>
+                      <h3 className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-400 leading-none">Chip</h3>
                       <p className="text-sm font-serif italic text-white leading-tight truncate">{cleanChipName(chip.name)}</p>
                     </div>
                     
@@ -201,7 +201,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
                   <div className="flex items-center justify-between">
                     <div className="flex items-baseline space-x-1.5">
                       <span className="text-3xl font-serif italic text-white tracking-tighter">{chip.sentCount}</span>
-                      <span className="text-gray-500 text-[10px] font-bold uppercase tracking-widest">
+                      <span className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">
                         / {chip.maxLimit} <span className="lowercase font-normal">mensagens (24h)</span>
                       </span>
                     </div>
@@ -229,7 +229,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
                       e.stopPropagation();
                       setExpandedChipId(expandedChipId === chip.id ? null : chip.id);
                     }}
-                    className="w-full flex items-center justify-between px-2 py-1 text-[9px] font-bold text-gray-500 hover:text-white transition-colors group/toggle"
+                    className="w-full flex items-center justify-between px-2 py-1 text-[9px] font-bold text-gray-400 hover:text-white transition-colors group/toggle"
                   >
                     <div className="flex items-center gap-1.5">
                       <History className="w-3 h-3" />
@@ -240,7 +240,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
 
                   {expandedChipId === chip.id && (
                     <div className="space-y-1.5 p-2 bg-black/40 rounded-lg border border-white/5 animate-in slide-in-from-top-2 duration-300 max-h-60 overflow-y-auto no-scrollbar">
-                      <div className="flex items-center justify-between text-[8px] font-black text-gray-600 uppercase tracking-[0.2em] mb-1 pb-1 border-b border-white/5 sticky top-0 bg-black/90 backdrop-blur-sm z-10">
+                      <div className="flex items-center justify-between text-[8px] font-black text-gray-400 uppercase tracking-[0.2em] mb-1 pb-1 border-b border-white/5 sticky top-0 bg-black/60 backdrop-blur-sm z-10">
                         <span>Horário</span>
                         <span>Vaga</span>
                       </div>
@@ -263,7 +263,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
                           .sort((a, b) => a - b);
 
                         if (relevantTimestamps.length === 0) {
-                          return <p className="text-[9px] text-gray-600 italic py-1 text-center">Nenhuma vaga agendada para liberar</p>;
+                          return <p className="text-[9px] text-gray-400 italic py-1 text-center">Nenhuma vaga agendada para liberar</p>;
                         }
 
                         return relevantTimestamps.slice(0, 15).map((ts, i) => (
@@ -278,7 +278,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
                 </div>
 
                 {/* Mini progress bar */}
-                <div className="h-1.5 w-full bg-gray-800/80 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-[#464B59]/80 rounded-full overflow-hidden">
                   <div 
                     className="h-full transition-all duration-1000 rounded-full" 
                     style={{ 
@@ -314,11 +314,11 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
       {/* POP-UP MODAL DE CONFIRMAÇÃO DE ZERAR CONTADOR */}
       {chipToReset && (
         <div 
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
           onClick={() => setChipToReset(null)}
         >
           <div 
-            className="bg-[#15181E] border border-red-500/40 rounded-2xl p-6 max-w-sm w-full space-y-5 shadow-2xl animate-in zoom-in-95 duration-200 relative"
+            className="bg-[#363940] border border-red-500/40 rounded-2xl p-6 max-w-sm w-full space-y-5 shadow-2xl animate-in zoom-in-95 duration-200 relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -338,7 +338,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
               </div>
             </div>
 
-            <p className="text-xs text-gray-300 leading-relaxed bg-[#0A0C10] p-3.5 rounded-xl border border-white/5">
+            <p className="text-xs text-gray-300 leading-relaxed bg-[#2D2F35] p-3.5 rounded-xl border border-white/5">
               Tem certeza que deseja zerar a contagem em tempo real deste chip? O limite de disparos efetuados nas últimas 24 horas será redefinido para zero.
             </p>
 
@@ -346,7 +346,7 @@ export const RealTimeCounter: React.FC<RealTimeCounterProps> = React.memo(({ log
               <button
                 type="button"
                 onClick={() => setChipToReset(null)}
-                className="flex-1 py-2.5 px-4 bg-[#1C1F26] hover:bg-[#252932] text-gray-300 rounded-xl text-xs font-bold transition-all border border-white/10 active:scale-95 cursor-pointer"
+                className="flex-1 py-2.5 px-4 bg-[#3C3F47] hover:bg-[#434851] text-gray-300 rounded-xl text-xs font-bold transition-all border border-white/10 active:scale-95 cursor-pointer"
               >
                 Cancelar
               </button>

@@ -27,8 +27,8 @@ export function isInvalidCategoryName(str: string): boolean {
   if (cities.includes(s) || cities.some(c => s === c)) return true;
 
   // Virtual counters
-  const virtualWords = ['0º', '1º', '2º', '3º', '4º', '5º', '6+', '0°', '1°', '2°', 'envio'];
-  if (virtualWords.some(w => s.includes(w))) return true;
+  const virtualExact = ['0º', '1º', '2º', '3º', '4º', '5º', '6+', '0°', '1°', '2°', '0º envio', '1º envio', '2º envio', '3º envio', '4º envio', '5º envio', '6+ envios', '0° envio', '1° envio', '2° envio'];
+  if (virtualExact.includes(s) || /^[0-6][º°]\s*envio/i.test(s)) return true;
 
   return false;
 }

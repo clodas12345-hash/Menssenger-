@@ -60,22 +60,22 @@ export const AiTemplateModal: React.FC<AiTemplateModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0C10]/95 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-2xl text-gray-100 shadow-2xl overflow-hidden my-auto flex flex-col">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2D2F35]/95 backdrop-blur-md p-4 overflow-y-auto">
+      <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-2xl text-gray-100 shadow-2xl overflow-hidden my-auto flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#1F2229] flex items-center justify-between bg-[#0F1115] shrink-0">
+        <div className="px-6 py-4 border-b border-[#3E424A] flex items-center justify-between bg-[#313339] shrink-0">
           <div className="flex items-center space-x-3">
             <div className="bg-purple-500/10 text-purple-400 p-2 rounded-xl border border-purple-500/30">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-white">IA Gemini</h2>
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest">GKD Mobility</p>
+              <p className="text-[10px] text-gray-400 uppercase tracking-widest">GKD Mobility</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-white p-2 rounded-lg hover:bg-[#1F2229] transition-colors"
+            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#3E424A] transition-colors"
           >
             <X className="w-6 h-6" />
           </button>
@@ -91,7 +91,7 @@ export const AiTemplateModal: React.FC<AiTemplateModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
+                className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
               >
                 <option value="Lembrete de Agendamento">Lembrete de Agendamento/Reunião</option>
                 <option value="Aniversário e Comemoração">Aniversário e Felicitações</option>
@@ -109,7 +109,7 @@ export const AiTemplateModal: React.FC<AiTemplateModalProps> = ({
               <select
                 value={tone}
                 onChange={(e) => setTone(e.target.value)}
-                className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
+                className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
               >
                 <option value="Cordial e Amigável">Cordial e Amigável</option>
                 <option value="Profissional e Formal">Profissional e Formal</option>
@@ -128,7 +128,7 @@ export const AiTemplateModal: React.FC<AiTemplateModalProps> = ({
               value={context}
               onChange={(e) => setContext(e.target.value)}
               placeholder="Ex: Clínica Odontológica..."
-              className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
+              className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
             />
           </div>
 
@@ -166,16 +166,16 @@ export const AiTemplateModal: React.FC<AiTemplateModalProps> = ({
                 {generatedResults.map((tmpl, idx) => (
                   <div
                     key={idx}
-                    className="p-4 bg-[#0A0C10] border border-[#1F2229] rounded-xl hover:border-[#A88B4B]/50 transition-all flex flex-col justify-between space-y-3 group"
+                    className="p-4 bg-[#2D2F35] border border-[#3E424A] rounded-xl hover:border-[#A88B4B]/50 transition-all flex flex-col justify-between space-y-3 group"
                   >
                     <div>
                       <h4 className="text-sm font-serif italic text-[#A88B4B] flex items-center justify-between">
                         <span>{tmpl.title}</span>
-                        <span className="text-[10px] bg-[#15181E] text-gray-400 px-2 py-0.5 rounded font-sans uppercase tracking-wider">
+                        <span className="text-[10px] bg-[#363940] text-gray-400 px-2 py-0.5 rounded font-sans uppercase tracking-wider">
                           {tmpl.category || category}
                         </span>
                       </h4>
-                      <p className="text-sm text-gray-200 mt-2 whitespace-pre-wrap font-sans leading-relaxed bg-[#15181E]/80 p-3.5 rounded-lg border border-[#1F2229]">
+                      <p className="text-sm text-gray-200 mt-2 whitespace-pre-wrap font-sans leading-relaxed bg-[#363940]/80 p-3.5 rounded-lg border border-[#3E424A]">
                         {tmpl.content}
                       </p>
                     </div>
@@ -193,10 +193,10 @@ export const AiTemplateModal: React.FC<AiTemplateModalProps> = ({
           )}
         </div>
 
-        <div className="p-4 bg-[#0F1115] border-t border-[#1F2229] mt-auto">
+        <div className="p-4 bg-[#313339] border-t border-[#3E424A] mt-auto">
           <button
             onClick={onClose}
-            className="w-full sm:hidden py-3.5 bg-[#1F2229] text-gray-400 font-bold rounded-xl text-[10px] uppercase tracking-widest border border-[#2A2D35]"
+            className="w-full sm:hidden py-3.5 bg-[#3E424A] text-gray-400 font-bold rounded-xl text-[10px] uppercase tracking-widest border border-[#474B54]"
           >
             Voltar para o App
           </button>

@@ -34,8 +34,8 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0A0C10] text-gray-100 flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-[#15181E] border border-[#A88B4B]/40 rounded-2xl p-6 shadow-2xl text-center space-y-4">
+        <div className="min-h-screen bg-[#2D2F35] text-gray-100 flex items-center justify-center p-4">
+          <div className="max-w-md w-full bg-[#363940] border border-[#A88B4B]/40 rounded-2xl p-6 shadow-2xl text-center space-y-4">
             <div className="w-12 h-12 bg-[#A88B4B]/20 border border-[#A88B4B]/40 rounded-full flex items-center justify-center mx-auto text-[#A88B4B]">
               <AlertTriangle className="w-6 h-6" />
             </div>
@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
               Seus dados estão gravados com segurança. Clique no botão abaixo para restaurar a tela principal.
             </p>
             {this.state.error && (
-              <div className="p-3 bg-[#0A0C10] border border-[#1F2229] rounded-lg text-left text-[11px] text-gray-400 font-mono overflow-x-auto max-h-28">
+              <div className="p-3 bg-[#2D2F35] border border-[#3E424A] rounded-lg text-left text-[11px] text-gray-400 font-mono overflow-x-auto max-h-28">
                 {this.state.error.message}
               </div>
             )}
@@ -60,7 +60,7 @@ export class ErrorBoundary extends Component<Props, State> {
               </button>
               <button
                 onClick={this.handleReload}
-                className="flex-1 bg-[#1F2229] hover:bg-[#2A2E39] text-gray-300 font-bold py-2.5 px-3 rounded-xl transition-all text-xs uppercase tracking-wider flex items-center justify-center space-x-2 border border-[#333744]"
+                className="flex-1 bg-[#3E424A] hover:bg-[#474C57] text-gray-300 font-bold py-2.5 px-3 rounded-xl transition-all text-xs uppercase tracking-wider flex items-center justify-center space-x-2 border border-[#4F5360]"
               >
                 <span>Recarregar</span>
               </button>

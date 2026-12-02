@@ -43,8 +43,8 @@ export const ConfirmSentModal: React.FC<ConfirmSentModalProps> = ({
   const suggestedEnvioText = getExpectedGroup(nextCount);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0C10]/90 p-3 sm:p-4">
-      <div className="bg-[#15181E] border border-[#2A2D35] rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto text-gray-100 shadow-2xl p-4 sm:p-6 space-y-4 sm:space-y-5 border-t-4 border-t-[#A88B4B]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D2F35]/90 p-3 sm:p-4">
+      <div className="bg-[#363940] border border-[#474B54] rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto text-gray-100 shadow-2xl p-4 sm:p-6 space-y-4 sm:space-y-5 border-t-4 border-t-[#A88B4B]">
         <div className="flex items-start justify-between">
           <div className="flex items-start space-x-3">
             <div className="p-3 bg-[#A88B4B]/10 rounded-lg text-[#A88B4B] border border-[#A88B4B]/30 shrink-0">
@@ -66,14 +66,14 @@ export const ConfirmSentModal: React.FC<ConfirmSentModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-300 p-1 rounded cursor-pointer"
+            className="text-gray-400 hover:text-gray-300 p-1 rounded cursor-pointer"
           >
             ✕
           </button>
         </div>
 
 
-        <div className="bg-[#0A0C10] p-4 rounded-lg border border-[#1F2229]">
+        <div className="bg-[#2D2F35] p-4 rounded-lg border border-[#3E424A]">
           <div className="flex items-center justify-between text-xs">
             <span className="text-gray-400 font-semibold uppercase tracking-wider text-[10px]">Envio Detectado:</span>
             <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px]">
@@ -82,7 +82,7 @@ export const ConfirmSentModal: React.FC<ConfirmSentModalProps> = ({
           </div>
         </div>
 
-        <div className="bg-[#0A0C10] p-3.5 rounded-lg border border-[#1F2229] space-y-1.5 text-xs">
+        <div className="bg-[#2D2F35] p-3.5 rounded-lg border border-[#3E424A] space-y-1.5 text-xs">
           <div className="flex items-center space-x-2 text-[#A88B4B] font-bold">
             <EyeOff className="w-4 h-4 text-[#A88B4B]" />
             <span>Regra de Ocultação Automática:</span>
@@ -105,7 +105,7 @@ export const ConfirmSentModal: React.FC<ConfirmSentModalProps> = ({
           <button
             type="button"
             onClick={() => onConfirmSent(false, selectedChipId, chipName)}
-            className="w-full py-3.5 px-4 rounded-lg bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-400 hover:text-white border border-[#1F2229] font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center space-x-2 cursor-pointer"
+            className="w-full py-3.5 px-4 rounded-lg bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-400 hover:text-white border border-[#3E424A] font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center space-x-2 cursor-pointer"
           >
             <XCircle className="w-4 h-4 text-red-400" />
             <span>Não foi enviada</span>

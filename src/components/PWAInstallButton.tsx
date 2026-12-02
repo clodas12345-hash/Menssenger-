@@ -31,15 +31,15 @@ export const PWAInstallButton: React.FC = () => {
       <>
         <button
           onClick={() => setShowIOSGuide(true)}
-          className="flex items-center gap-2 bg-[#1A1D23] hover:bg-[#252A33] text-[#A88B4B] border border-[#A88B4B]/30 px-3 py-1.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider shadow-lg transition-all"
+          className="flex items-center gap-2 bg-[#3A3D45] hover:bg-[#434852] text-[#A88B4B] border border-[#A88B4B]/30 px-3 py-1.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider shadow-lg transition-all"
         >
           <Smartphone className="w-3.5 h-3.5" />
           <span>Instalar no iOS</span>
         </button>
 
         {showIOSGuide && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-            <div className="w-full max-w-sm rounded-2xl bg-[#12151C] border border-[#1F2229] p-6 shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+            <div className="w-full max-w-sm rounded-2xl bg-[#33373F] border border-[#3E424A] p-6 shadow-2xl animate-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between mb-4">
                 <div className="bg-[#A88B4B]/10 p-2 rounded-xl border border-[#A88B4B]/30">
                   <Smartphone className="w-5 h-5 text-[#A88B4B]" />
@@ -56,11 +56,11 @@ export const PWAInstallButton: React.FC = () => {
               
               <div className="mt-4 space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#1F2229] flex items-center justify-center text-xs font-bold text-gray-300 shrink-0">1</div>
+                  <div className="w-6 h-6 rounded-full bg-[#3E424A] flex items-center justify-center text-xs font-bold text-gray-300 shrink-0">1</div>
                   <p className="text-sm text-gray-300">Toque no botão de <strong>Compartilhar</strong> na barra de ferramentas do Safari.</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#1F2229] flex items-center justify-center text-xs font-bold text-gray-300 shrink-0">2</div>
+                  <div className="w-6 h-6 rounded-full bg-[#3E424A] flex items-center justify-center text-xs font-bold text-gray-300 shrink-0">2</div>
                   <p className="text-sm text-gray-300">Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</p>
                 </div>
               </div>

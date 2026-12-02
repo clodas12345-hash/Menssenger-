@@ -1,5 +1,5 @@
 import { Contact } from '../types';
-import { formatPhoneDisplay } from './vcfParser';
+import { formatPhoneDisplay, cleanPhoneNumber } from './vcfParser';
 import { getSettings, getDispatchLogs, getChipDispatchRecords } from './storage';
 import { detectGenderFromName, adaptApproachForGender, extractCleanFirstName, extractCleanFullName, isGenericOrInvalidName } from './gender';
 
@@ -16,29 +16,45 @@ export function getTimeBasedGreeting(dateObj: Date = new Date()): string {
   }
 }
 
-// Helper functions for message count tracking (combines localStorage counter + dispatch history logs)
+const SENT_COUNT_STORAGE_PREFIX = 'sentCount_v2_';
+
+// Helper functions for message count tracking (combines localStorage counter + deduplicated dispatch history logs)
 export function getMessageCount(contactId: string, phone?: string): number {
-  const rawStored = contactId ? localStorage.getItem(`sentCount_${contactId}`) : null;
+  const rawStored = contactId ? localStorage.getItem(`${SENT_COUNT_STORAGE_PREFIX}${contactId}`) : null;
   const storedCount = rawStored ? parseInt(rawStored, 10) || 0 : 0;
 
   let logsSentCount = 0;
   try {
+    const targetPhoneClean = phone ? cleanPhoneNumber(phone) : '';
+    const isSameContact = (itemContactId?: string, itemPhone?: string): boolean => {
+      if (contactId && itemContactId && itemContactId === contactId) return true;
+      if (targetPhoneClean && itemPhone) {
+        const itemPhoneClean = cleanPhoneNumber(itemPhone);
+        if (itemPhoneClean && itemPhoneClean === targetPhoneClean) return true;
+      }
+      return false;
+    };
+
+    const uniqueSentKeys = new Set<string>();
     const logs = getDispatchLogs();
     if (logs && logs.length > 0) {
-      logsSentCount = logs.filter(
-        (l) =>
-          l.status === 'enviado' &&
-          ((contactId && l.contactId === contactId) || (phone && l.phone === phone))
-      ).length;
+      for (const l of logs) {
+        if (l.status === 'enviado' && isSameContact(l.contactId, l.phone)) {
+          uniqueSentKeys.add(l.id || `${l.sentAt || ''}_${cleanPhoneNumber(l.phone || '')}`);
+        }
+      }
     }
+
     const chipRecords = getChipDispatchRecords();
     if (chipRecords && chipRecords.length > 0) {
-      const chipRecordsCount = chipRecords.filter(
-        (r) =>
-          ((contactId && r.contactId === contactId) || (phone && r.phone === phone))
-      ).length;
-      logsSentCount = Math.max(logsSentCount, chipRecordsCount);
+      for (const r of chipRecords) {
+        if (isSameContact(r.contactId, r.phone)) {
+          uniqueSentKeys.add(r.id || `${r.sentAt || ''}_${cleanPhoneNumber(r.phone || '')}`);
+        }
+      }
     }
+
+    logsSentCount = uniqueSentKeys.size;
   } catch {
     // ignore storage read error
   }
@@ -46,9 +62,10 @@ export function getMessageCount(contactId: string, phone?: string): number {
   return Math.max(storedCount, logsSentCount);
 }
 
-export function incrementMessageCount(contactId: string): void {
-  const count = getMessageCount(contactId);
-  localStorage.setItem(`sentCount_${contactId}`, (count + 1).toString());
+export function incrementMessageCount(contactId: string, phone?: string): void {
+  if (!contactId) return;
+  const count = getMessageCount(contactId, phone);
+  localStorage.setItem(`${SENT_COUNT_STORAGE_PREFIX}${contactId}`, (count + 1).toString());
 }
 
 export function replaceTemplateVariables(
@@ -113,12 +130,12 @@ export function replaceTemplateVariables(
     processed = `${greetToken}, ${nameToken}! 🚀\n\n${mainBody}\n\n${closingText}`;
   }
 
-  // 1. Replace Full Name variables: {{nome_completo}}, {nome_completo}, [nome_completo], [Nome Completo], {full_name}, etc.
-  const fullNamePattern = /\{\{\s*(nome_completo|nomecompleto|full_name|fullname)\s*\}\}|\{\s*(nome_completo|nomecompleto|full_name|fullname)\s*\}|\[\s*(nome_completo|nomecompleto|nome\s+completo|full_name|fullname)\s*\]|<\s*(nome_completo|nomecompleto|full_name|fullname)\s*>|%\s*(nome_completo|nomecompleto|full_name|fullname)\s*%/gi;
+  // 1. Replace Full Name variables: {{nome_completo}}, {nome_completo}, {Nome Completo}, [nome_completo], [Nome Completo], {full_name}, etc.
+  const fullNamePattern = /\{\{\s*(nome[\s_]*completo|full[\s_]*name)\s*\}\}|\{\s*(nome[\s_]*completo|full[\s_]*name)\s*\}|\[\s*(nome[\s_]*completo|full[\s_]*name)\s*\]|<\s*(nome[\s_]*completo|full[\s_]*name)\s*>|%\s*(nome[\s_]*completo|full[\s_]*name)\s*%/gi;
   processed = processed.replace(fullNamePattern, fullNameToUse);
 
-  // 2. Replace First Name / Name variables: {{nome}}, {nome}, {{primeiro_nome}}, {primeiro_nome}, [nome], [Nome], [primeiro_nome], [Primeiro Nome], [Nome do Contato], [Nome do Motorista], {name}, {{name}}, {first_name}, etc.
-  const firstNamePattern = /\{\{\s*(primeiro_nome|primeironome|nome|name|first_name|firstname)\s*\}\}|\{\s*(primeiro_nome|primeironome|nome|name|first_name|firstname)\s*\}|\[\s*(primeiro_nome|primeironome|primeiro\s+nome|nome|name|first_name|firstname|nome\s+do\s+contato|nome\s+do\s+motorista|contato|motorista)\s*\]|<\s*(primeiro_nome|primeironome|nome|name|first_name|firstname)\s*>|%\s*(primeiro_nome|primeironome|nome|name|first_name|firstname)\s*%/gi;
+  // 2. Replace First Name / Name variables: {{nome}}, {nome}, {{primeiro_nome}}, {primeiro_nome}, {Primeiro Nome}, [nome], [Nome], [primeiro_nome], [Primeiro Nome], [Nome do Contato], [Nome do Motorista], {name}, {{name}}, {first_name}, etc.
+  const firstNamePattern = /\{\{\s*(primeiro[\s_]*nome|nome|name|first[\s_]*name|nome\s+do\s+contato|nome\s+do\s+motorista)\s*\}\}|\{\s*(primeiro[\s_]*nome|nome|name|first[\s_]*name|nome\s+do\s+contato|nome\s+do\s+motorista)\s*\}|\[\s*(primeiro[\s_]*nome|nome|name|first[\s_]*name|nome\s+do\s+contato|nome\s+do\s+motorista|contato|motorista)\s*\]|<\s*(primeiro[\s_]*nome|nome|name|first[\s_]*name)\s*>|%\s*(primeiro[\s_]*nome|nome|name|first[\s_]*name)\s*%/gi;
   processed = processed.replace(firstNamePattern, firstNameToUse);
 
   // 3. Replace Phone: {{telefone}}, {telefone}, [telefone], {phone}

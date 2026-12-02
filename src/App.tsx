@@ -452,7 +452,7 @@ export default function App() {
           if (processedGroupsInContacts.has(cLower)) continue;
           processedGroupsInContacts.add(cLower);
 
-          if (!isInvalidCategoryName(cTrimmed)) {
+          if (!isIgnoredSequenceTag(cTrimmed) && cLower !== 'sem_campanha') {
             if (!existingGroupNames.has(cLower)) {
               existingGroupNames.add(cLower);
               newGroupsToAdd.push({
@@ -479,7 +479,7 @@ export default function App() {
     }
   }, []); // Run once on mount to avoid loops
 
-  // Migration: fix invalid categories, cities, names, sequence tags & non-existent categories
+  // Migration: fix empty, sequence-tag, or non-existent categories
   useEffect(() => {
     if (!groups || groups.length === 0) return;
 
@@ -491,8 +491,8 @@ export default function App() {
       const gRaw = (c.group || '').trim();
       const lower = gRaw.toLowerCase();
 
-      const isInvalid = isInvalidCategoryName(gRaw);
       const isNonExistent = !validGroupSet.has(lower);
+      const isInvalid = isNonExistent && isInvalidCategoryName(gRaw);
 
       if (isInvalid || isNonExistent) {
         const { cleanName, detectedGroup } = processContactName(c.name);
@@ -1303,16 +1303,79 @@ export default function App() {
   }, [syncGroupsWithContacts]);
 
   const handleUpdateContact = React.useCallback((updatedContact: Contact) => {
+    const targetGroup = (updatedContact.group || '').trim() || 'Agenda de Contatos';
+    const normalizedContact: Contact = {
+      ...updatedContact,
+      group: targetGroup,
+    };
+
+    const targetLower = targetGroup.toLowerCase();
+    if (targetLower !== 'sem_campanha' && targetLower !== 'sem campanha') {
+      setGroups((prevGroups) => {
+        const exists = prevGroups.some((g) => (g.name || '').trim().toLowerCase() === targetLower);
+        if (exists) return prevGroups;
+        const isCg = targetLower.includes('corre e ganhe') || targetLower.includes('cg');
+        const isTx0 = targetLower.includes('taxa zero') || targetLower.includes('tx0');
+        const newGroup: ContactGroup = {
+          id: `grp_auto_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name: targetGroup,
+          color: isCg ? 'bg-emerald-600' : isTx0 ? 'bg-blue-600' : 'bg-[#A88B4B]',
+        };
+        const mergedGroups = [...prevGroups, newGroup];
+        saveGroups(mergedGroups);
+        return mergedGroups;
+      });
+    }
+
     setContacts((prev) => {
-      const updated = prev.map((c) => (c.id === updatedContact.id ? updatedContact : c));
+      const updated = prev.map((c) => (c.id === normalizedContact.id ? normalizedContact : c));
       saveContacts(updated);
       return updated;
     });
   }, []);
 
   const handleUpdateMultipleContacts = React.useCallback((updatedContactsList: Contact[]) => {
+    const normalizedList = updatedContactsList.map((c) => ({
+      ...c,
+      group: (c.group || '').trim() || 'Agenda de Contatos',
+    }));
+
+    const newGroupNames = Array.from(
+      new Set(
+        normalizedList
+          .map((c) => (c.group || '').trim())
+          .filter((g) => g && g.toLowerCase() !== 'sem_campanha' && g.toLowerCase() !== 'sem campanha')
+      )
+    );
+
+    if (newGroupNames.length > 0) {
+      setGroups((prevGroups) => {
+        const existingLower = new Set(prevGroups.map((g) => ((g.name as string) || '').trim().toLowerCase()));
+        const toAdd: ContactGroup[] = [];
+        newGroupNames.forEach((gName) => {
+          const gLower = gName.toLowerCase();
+          if (!existingLower.has(gLower)) {
+            existingLower.add(gLower);
+            const isCg = gLower.includes('corre e ganhe') || gLower.includes('cg');
+            const isTx0 = gLower.includes('taxa zero') || gLower.includes('tx0');
+            toAdd.push({
+              id: `grp_auto_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              name: gName,
+              color: isCg ? 'bg-emerald-600' : isTx0 ? 'bg-blue-600' : 'bg-[#A88B4B]',
+            });
+          }
+        });
+        if (toAdd.length > 0) {
+          const mergedGroups = [...prevGroups, ...toAdd];
+          saveGroups(mergedGroups);
+          return mergedGroups;
+        }
+        return prevGroups;
+      });
+    }
+
     setContacts((prev) => {
-      const map = new Map(updatedContactsList.map(c => [c.id, c]));
+      const map = new Map(normalizedList.map(c => [c.id, c]));
       const updated = prev.map((c) => map.get(c.id) || c);
       saveContacts(updated);
       return updated;
@@ -2001,7 +2064,7 @@ export default function App() {
   }, [logs, settings.maxMessagesPer24Hours, settings.chips]);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#1E283F] text-slate-100 flex flex-col font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#3A496B] text-slate-100 flex flex-col font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
       {/* Due Campaign Top Alert Banner */}
       {dueCampaignAlert && (
         <div className="bg-red-950/95 border-b-2 border-red-500 px-4 py-3 flex flex-wrap items-center justify-between text-xs text-red-100 z-50 shadow-2xl shadow-red-500/50 gap-2 animate-pulse">
@@ -2076,7 +2139,7 @@ export default function App() {
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 md:pb-8 relative">
         {!isAppReady && (
-          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0E11]/80 backdrop-blur-sm rounded-3xl">
+          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#2D3135]/80 backdrop-blur-sm rounded-3xl">
             <div className="w-12 h-12 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin mb-4"></div>
             <p className="text-emerald-400 font-black uppercase tracking-[0.3em] text-[10px] animate-pulse">Carregando Sistema...</p>
           </div>
@@ -2220,7 +2283,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#2A3245] bg-[#1E283F] py-6 text-center text-xs text-gray-400">
+      <footer className="border-t border-[#474F61] bg-[#3A496B] py-6 text-center text-xs text-gray-400">
         <p>Mensseger • Gerenciador de Disparos e Mensagens GKD</p>
       </footer>
 
@@ -2404,7 +2467,7 @@ export default function App() {
       {/* Report Preview Modal */}
       {reportPreviewHtml && (
         <div className="fixed inset-0 z-[100] flex flex-col bg-gray-100 h-[100dvh] w-[100vw]">
-          <div className="flex-none flex items-center justify-between p-3 md:p-4 pt-[max(12px,env(safe-area-inset-top))] bg-[#12141A] border-b-2 border-[#A88B4B]/40 shadow-xl text-white">
+          <div className="flex-none flex items-center justify-between p-3 md:p-4 pt-[max(12px,env(safe-area-inset-top))] bg-[#33363D] border-b-2 border-[#A88B4B]/40 shadow-xl text-white">
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -2424,7 +2487,7 @@ export default function App() {
                     iframe.contentWindow.print();
                   }
                 }}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 rounded-lg text-xs md:text-sm transition-colors cursor-pointer"
+                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-[#464B59] hover:bg-gray-700 text-gray-200 border border-gray-700 rounded-lg text-xs md:text-sm transition-colors cursor-pointer"
               >
                 <Printer size={15} />
                 <span className="hidden sm:inline">Baixar / Imprimir PDF</span>
@@ -2451,7 +2514,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setReportPreviewHtml(null)}
-              className="fixed bottom-6 right-6 z-[120] bg-[#12141A] hover:bg-black text-[#A88B4B] border-2 border-[#A88B4B] px-5 py-3 rounded-full shadow-2xl font-black text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
+              className="fixed bottom-6 right-6 z-[120] bg-[#33363D] hover:bg-black text-[#A88B4B] border-2 border-[#A88B4B] px-5 py-3 rounded-full shadow-2xl font-black text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
             >
               <X size={16} className="text-red-400" />
               <span>Sair do Relatório</span>

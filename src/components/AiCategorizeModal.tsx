@@ -208,10 +208,10 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-4xl text-gray-100 shadow-2xl overflow-hidden my-6 p-5 sm:p-6 space-y-4 max-h-[92vh] flex flex-col animate-scale-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+      <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-4xl text-gray-100 shadow-2xl overflow-hidden my-6 p-5 sm:p-6 space-y-4 max-h-[92vh] flex flex-col animate-scale-in">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#1F2229] pb-3 shrink-0">
+        <div className="flex items-center justify-between border-b border-[#3E424A] pb-3 shrink-0">
           <div className="flex items-center space-x-3">
             <div className="p-2.5 bg-[#A88B4B]/15 border border-[#A88B4B]/40 rounded-xl text-[#A88B4B]">
               <Sparkles className="w-5 h-5" />
@@ -231,7 +231,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#1A1D23] transition-colors"
+            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#3A3D45] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -241,7 +241,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
         <div className="flex-1 overflow-y-auto space-y-4 pr-1">
           {/* Scope Selector */}
           {!isAnalyzed && (
-            <div className="space-y-3 bg-[#0A0C10] p-4 rounded-xl border border-[#1F2229]">
+            <div className="space-y-3 bg-[#2D2F35] p-4 rounded-xl border border-[#3E424A]">
               <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block">
                 Selecione o Escopo da Análise por IA:
               </label>
@@ -253,7 +253,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                   className={`p-3 rounded-xl border text-left transition-all ${
                     scope === 'all'
                       ? 'bg-[#A88B4B]/15 border-[#A88B4B] text-white shadow-lg'
-                      : 'bg-[#15181E] border-[#1F2229] text-gray-400 hover:text-gray-200'
+                      : 'bg-[#363940] border-[#3E424A] text-gray-400 hover:text-gray-200'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -269,7 +269,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                   className={`p-3 rounded-xl border text-left transition-all ${
                     scope === 'unassigned'
                       ? 'bg-[#A88B4B]/15 border-[#A88B4B] text-white shadow-lg'
-                      : 'bg-[#15181E] border-[#1F2229] text-gray-400 hover:text-gray-200'
+                      : 'bg-[#363940] border-[#3E424A] text-gray-400 hover:text-gray-200'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -291,7 +291,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                   className={`p-3 rounded-xl border text-left transition-all ${
                     scope === 'selected'
                       ? 'bg-[#A88B4B]/15 border-[#A88B4B] text-white shadow-lg'
-                      : 'bg-[#15181E] border-[#1F2229] text-gray-400 hover:text-gray-200 disabled:opacity-40'
+                      : 'bg-[#363940] border-[#3E424A] text-gray-400 hover:text-gray-200 disabled:opacity-40'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -348,7 +348,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
           {isAnalyzed && categorizedItems.length > 0 && (
             <div className="space-y-3">
               {/* Summary Bar */}
-              <div className="bg-[#0F1115] border border-[#1F2229] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="bg-[#313339] border border-[#3E424A] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center space-x-2">
                   <Sparkles className="w-4 h-4 text-[#A88B4B]" />
                   <span className="text-xs font-bold text-white">
@@ -364,7 +364,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                   >
                     Marcar Todos
                   </button>
-                  <span className="text-gray-600">|</span>
+                  <span className="text-gray-400">|</span>
                   <button
                     type="button"
                     onClick={() => handleToggleSelectAll(false)}
@@ -398,7 +398,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
               )}
 
               {/* Items List / Table */}
-              <div className="max-h-72 overflow-y-auto border border-[#1F2229] rounded-xl bg-[#0A0C10] divide-y divide-[#1F2229]">
+              <div className="max-h-72 overflow-y-auto border border-[#3E424A] rounded-xl bg-[#2D2F35] divide-y divide-[#3E424A]">
                 {categorizedItems.map((item, idx) => {
                   const hasCustomFields = item.customFields && Object.keys(item.customFields).length > 0;
                   const isBusiness = item.chipId === 'chip_1';
@@ -409,7 +409,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                       onClick={() => handleToggleItem(item.id)}
                       className={`p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition-colors cursor-pointer ${
                         item.selectedForApply
-                          ? 'bg-[#15181E]/90 hover:bg-[#1A1D23]'
+                          ? 'bg-[#363940]/90 hover:bg-[#3A3D45]'
                           : 'opacity-50 hover:opacity-80 bg-transparent'
                       }`}
                     >
@@ -419,13 +419,13 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                           type="checkbox"
                           checked={item.selectedForApply}
                           onChange={() => handleToggleItem(item.id)}
-                          className="mt-1 rounded border-gray-700 bg-gray-900 text-[#A88B4B] focus:ring-[#A88B4B] h-4 w-4"
+                          className="mt-1 rounded border-gray-700 bg-[#383D4A] text-[#A88B4B] focus:ring-[#A88B4B] h-4 w-4"
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-gray-200 block truncate">{item.cleanName}</span>
                             {item.cleanName !== item.originalName && (
-                              <span className="text-[10px] text-gray-500 font-mono line-through truncate max-w-[120px]">
+                              <span className="text-[10px] text-gray-400 font-mono line-through truncate max-w-[120px]">
                                 {item.originalName}
                               </span>
                             )}
@@ -440,7 +440,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                               {Object.entries(item.customFields!).map(([key, val]) => (
                                 <span
                                   key={key}
-                                  className="inline-flex items-center gap-1 bg-[#1A1D23] border border-[#2A2D35] text-amber-300/90 px-2 py-0.5 rounded text-[10px] font-mono"
+                                  className="inline-flex items-center gap-1 bg-[#3A3D45] border border-[#474B54] text-amber-300/90 px-2 py-0.5 rounded text-[10px] font-mono"
                                 >
                                   <span className="text-gray-400">{key}:</span>
                                   <strong>{val}</strong>
@@ -460,7 +460,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                                 NOVA
                               </span>
                             )}
-                            <span className="bg-[#15181E] border border-[#2A2D35] text-gray-200 px-2.5 py-1 rounded-md text-[11px] font-semibold max-w-[190px] truncate block">
+                            <span className="bg-[#363940] border border-[#474B54] text-gray-200 px-2.5 py-1 rounded-md text-[11px] font-semibold max-w-[190px] truncate block">
                               {item.category}
                             </span>
                           </div>
@@ -486,7 +486,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between pt-3 border-t border-[#1F2229] shrink-0">
+        <div className="flex items-center justify-between pt-3 border-t border-[#3E424A] shrink-0">
           <div>
             {isAnalyzed ? (
               <button
@@ -501,7 +501,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
                 <span>Refazer Seleção</span>
               </button>
             ) : (
-              <span className="text-[11px] text-gray-500 font-mono">
+              <span className="text-[11px] text-gray-400 font-mono">
                 {targetContacts.length} contatos prontos para análise
               </span>
             )}
@@ -511,7 +511,7 @@ export const AiCategorizeModal: React.FC<AiCategorizeModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl text-gray-400 text-xs hover:bg-[#1A1D23] font-medium uppercase tracking-wider transition-colors"
+              className="px-4 py-2.5 rounded-xl text-gray-400 text-xs hover:bg-[#3A3D45] font-medium uppercase tracking-wider transition-colors"
             >
               Cancelar
             </button>

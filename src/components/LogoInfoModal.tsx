@@ -25,7 +25,7 @@ export const LogoInfoModal: React.FC<LogoInfoModalProps> = ({ isOpen, onClose })
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div 
@@ -36,7 +36,7 @@ export const LogoInfoModal: React.FC<LogoInfoModalProps> = ({ isOpen, onClose })
         <button
           type="button"
           onClick={onClose}
-          className="absolute -top-12 right-0 p-2 text-gray-300 hover:text-white bg-[#15181E]/90 hover:bg-[#1F2229] border border-[#2A2E39] rounded-full transition-all shadow-xl z-20 cursor-pointer active:scale-95"
+          className="absolute -top-12 right-0 p-2 text-gray-300 hover:text-white bg-[#363940]/90 hover:bg-[#3E424A] border border-[#474C57] rounded-full transition-all shadow-xl z-20 cursor-pointer active:scale-95"
           title="Fechar"
           aria-label="Fechar"
         >

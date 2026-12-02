@@ -919,13 +919,13 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#15181E] border border-[#1F2229] p-6 rounded-xl shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#363940] border border-[#3E424A] p-6 rounded-xl shadow-xl">
         <div>
           <h2 className="text-2xl font-serif italic text-white flex items-center space-x-2">
             <FileText className="w-6 h-6 text-[#A88B4B]" />
             <span>Histórico e Relatórios de Disparo ({logs.length})</span>
           </h2>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <p className="text-xs text-gray-400 mt-0.5">
             Acompanhe o total de disparos por dia, semana e mês, com opção de filtrar e excluir por período.
           </p>
         </div>
@@ -962,14 +962,14 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
       </div>
 
       {/* Navigation Sub-Tabs */}
-      <div className="flex flex-col sm:flex-row border-b border-[#1F2229] gap-1.5 bg-[#15181E] p-1.5 rounded-xl border border-[#1F2229] shadow-lg">
+      <div className="flex flex-col sm:flex-row border-b border-[#3E424A] gap-1.5 bg-[#363940] p-1.5 rounded-xl border border-[#3E424A] shadow-lg">
         <button
           type="button"
           onClick={() => setActiveSubTab('general')}
           className={`flex-1 py-3 px-4 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer ${
             activeSubTab === 'general'
               ? 'bg-[#A88B4B] text-slate-950 shadow-md font-extrabold'
-              : 'text-gray-400 hover:text-white hover:bg-[#1F2229]'
+              : 'text-gray-400 hover:text-white hover:bg-[#3E424A]'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -982,7 +982,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
           className={`flex-1 py-3 px-4 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer ${
             activeSubTab === 'hourly'
               ? 'bg-[#A88B4B] text-slate-950 shadow-md font-extrabold'
-              : 'text-gray-400 hover:text-white hover:bg-[#1F2229]'
+              : 'text-gray-400 hover:text-white hover:bg-[#3E424A]'
           }`}
         >
           <Clock className="w-4 h-4" />
@@ -995,7 +995,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
           className={`flex-1 py-3 px-4 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer ${
             activeSubTab === 'projects'
               ? 'bg-[#A88B4B] text-slate-950 shadow-md font-extrabold'
-              : 'text-gray-400 hover:text-white hover:bg-[#1F2229]'
+              : 'text-gray-400 hover:text-white hover:bg-[#3E424A]'
           }`}
         >
           <FolderArchive className="w-4 h-4" />
@@ -1013,7 +1013,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
           className={`flex-1 py-3 px-4 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer ${
             activeSubTab === 'contactsAudit'
               ? 'bg-[#A88B4B] text-slate-950 shadow-md font-extrabold'
-              : 'text-gray-400 hover:text-white hover:bg-[#1F2229]'
+              : 'text-gray-400 hover:text-white hover:bg-[#3E424A]'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -1030,7 +1030,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
       {activeSubTab === 'contactsAudit' ? (
         <div className="space-y-6 animate-fade-in">
           {/* Informational Banner */}
-          <div className="bg-[#15181E] border border-[#1F2229] p-5 rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-[#363940] border border-[#3E424A] p-5 rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1.5 flex-1">
               <div className="flex items-center space-x-2">
                 <Users className="w-5 h-5 text-[#A88B4B]" />
@@ -1043,7 +1043,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </p>
             </div>
             <div className="flex items-center space-x-3 shrink-0">
-              <div className="bg-[#0A0C10] border border-[#1F2229] px-4 py-2.5 rounded-xl text-center">
+              <div className="bg-[#2D2F35] border border-[#3E424A] px-4 py-2.5 rounded-xl text-center">
                 <span className="text-[10px] text-gray-400 uppercase tracking-widest block">Total Contatos</span>
                 <span className="text-lg font-extrabold text-white">{auditStats.total}</span>
               </div>
@@ -1058,7 +1058,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                 auditFilter === 'all'
                   ? 'bg-[#A88B4B]/15 border-[#A88B4B] shadow-lg'
-                  : 'bg-[#15181E] border-[#1F2229] hover:border-gray-700'
+                  : 'bg-[#363940] border-[#3E424A] hover:border-gray-700'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -1074,7 +1074,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                 auditFilter === 'zero'
                   ? 'bg-rose-500/15 border-rose-500 shadow-lg'
-                  : 'bg-[#15181E] border-[#1F2229] hover:border-gray-700'
+                  : 'bg-[#363940] border-[#3E424A] hover:border-gray-700'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -1090,7 +1090,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                 auditFilter === 'one'
                   ? 'bg-emerald-500/15 border-emerald-500 shadow-lg'
-                  : 'bg-[#15181E] border-[#1F2229] hover:border-gray-700'
+                  : 'bg-[#363940] border-[#3E424A] hover:border-gray-700'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -1106,7 +1106,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                 auditFilter === 'multiple'
                   ? 'bg-amber-500/15 border-amber-500 shadow-lg'
-                  : 'bg-[#15181E] border-[#1F2229] hover:border-gray-700'
+                  : 'bg-[#363940] border-[#3E424A] hover:border-gray-700'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -1118,23 +1118,23 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
           </div>
 
           {/* Search bar */}
-          <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl shadow-lg flex items-center space-x-3">
+          <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl shadow-lg flex items-center space-x-3">
             <Search className="w-5 h-5 text-gray-400 shrink-0" />
             <input
               type="text"
               value={auditSearch}
               onChange={(e) => setAuditSearch(e.target.value)}
               placeholder="Buscar contato por nome ou telefone na auditoria..."
-              className="w-full bg-transparent text-white text-xs font-medium placeholder-gray-500 focus:outline-none"
+              className="w-full bg-transparent text-white text-xs font-medium placeholder-gray-400 focus:outline-none"
             />
           </div>
 
           {/* Contact Audit Table */}
-          <div className="bg-[#15181E] border border-[#1F2229] rounded-xl shadow-xl overflow-hidden">
+          <div className="bg-[#363940] border border-[#3E424A] rounded-xl shadow-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#1F2229] text-[11px] font-bold text-gray-400 uppercase tracking-wider bg-[#0A0C10]/60">
+                  <tr className="border-b border-[#3E424A] text-[11px] font-bold text-gray-400 uppercase tracking-wider bg-[#2D2F35]/60">
                     <th className="p-4">Contato</th>
                     <th className="p-4">Telefone</th>
                     <th className="p-4">Grupo</th>
@@ -1143,10 +1143,10 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     <th className="p-4 text-right">Status de Frequência</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1F2229] text-xs">
+                <tbody className="divide-y divide-[#3E424A] text-xs">
                   {filteredAuditData.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="p-8 text-center text-gray-500 italic">
+                      <td colSpan={6} className="p-8 text-center text-gray-400 italic">
                         Nenhum contato encontrado com os filtros selecionados.
                       </td>
                     </tr>
@@ -1154,7 +1154,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     filteredAuditData.map(({ contact, successCount, logs: contactLogs }) => {
                       const lastLog = contactLogs[contactLogs.length - 1];
                       return (
-                        <tr key={contact.id} className="hover:bg-[#1F2229]/50 transition-colors">
+                        <tr key={contact.id} className="hover:bg-[#3E424A]/50 transition-colors">
                           <td className="p-4 font-bold text-white flex items-center space-x-2">
                             <span>{contact.name || 'Sem nome'}</span>
                           </td>
@@ -1162,7 +1162,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                             {formatPhoneDisplay(contact.phone)}
                           </td>
                           <td className="p-4 text-gray-300">
-                            <span className="px-2 py-0.5 rounded bg-[#0A0C10] border border-[#1F2229] text-[10px] text-gray-300">
+                            <span className="px-2 py-0.5 rounded bg-[#2D2F35] border border-[#3E424A] text-[10px] text-gray-300">
                               {contact.group || 'Agenda de Contatos'}
                             </span>
                           </td>
@@ -1179,7 +1179,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                           </td>
                           <td className="p-4 text-gray-300">
                             {successCount === 0 ? (
-                              <span className="text-gray-500 italic">Nenhuma mensagem enviada ainda</span>
+                              <span className="text-gray-400 italic">Nenhuma mensagem enviada ainda</span>
                             ) : (
                               <div className="space-y-0.5">
                                 <div className="font-semibold text-white">
@@ -1223,7 +1223,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
       ) : activeSubTab === 'projects' ? (
         <div className="space-y-6 animate-fade-in">
           {/* Informational Banner */}
-          <div className="bg-[#15181E] border border-[#1F2229] p-5 rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-[#363940] border border-[#3E424A] p-5 rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1.5 flex-1">
               <div className="flex items-center space-x-2">
                 <FolderArchive className="w-5 h-5 text-[#A88B4B]" />
@@ -1236,21 +1236,21 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </p>
             </div>
 
-            <div className="bg-[#0A0C10] border border-[#1F2229] p-3 rounded-lg text-right shrink-0">
-              <span className="text-[10px] text-gray-500 uppercase tracking-wider block font-bold">Pastas Salvas</span>
+            <div className="bg-[#2D2F35] border border-[#3E424A] p-3 rounded-lg text-right shrink-0">
+              <span className="text-[10px] text-gray-400 uppercase tracking-wider block font-bold">Pastas Salvas</span>
               <span className="text-xl font-mono font-extrabold text-[#A88B4B]">{projectArchives.length} Projetos</span>
             </div>
           </div>
 
           {/* Current 15-Day Project Creation & Reset Form Card */}
-          <div className="bg-[#15181E] border border-[#1F2229] p-6 rounded-xl shadow-xl space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1F2229] pb-4">
+          <div className="bg-[#363940] border border-[#3E424A] p-6 rounded-xl shadow-xl space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#3E424A] pb-4">
               <div>
                 <h4 className="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
                   <FolderPlus className="w-4 h-4 text-[#A88B4B]" />
                   <span>Finalizar e Arquivar Projeto (Fechamento de Ciclo)</span>
                 </h4>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-gray-400 mt-0.5">
                   Selecione o período do ciclo, confira os números consolidados e guarde tudo com segurança.
                 </p>
               </div>
@@ -1260,28 +1260,28 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => handleSetProjectPreset(15)}
-                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1A1D24] hover:bg-[#252830] border border-[#2A2E39] text-[#A88B4B] transition-all"
+                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#3A3D45] hover:bg-[#434750] border border-[#474C57] text-[#A88B4B] transition-all"
                 >
                   ⚡ Ciclo 15 Dias
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSetProjectPreset(7)}
-                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1A1D24] hover:bg-[#252830] border border-[#2A2E39] text-gray-300 transition-all"
+                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#3A3D45] hover:bg-[#434750] border border-[#474C57] text-gray-300 transition-all"
                 >
                   7 Dias
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSetProjectPreset(30)}
-                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1A1D24] hover:bg-[#252830] border border-[#2A2E39] text-gray-300 transition-all"
+                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#3A3D45] hover:bg-[#434750] border border-[#474C57] text-gray-300 transition-all"
                 >
                   30 Dias
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSetProjectPreset('all')}
-                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1A1D24] hover:bg-[#252830] border border-[#2A2E39] text-emerald-400 transition-all"
+                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#3A3D45] hover:bg-[#434750] border border-[#474C57] text-emerald-400 transition-all"
                 >
                   Histórico Completo
                 </button>
@@ -1290,28 +1290,28 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
             {/* 15-Day Counters Summary Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div className="bg-[#0A0C10] border border-[#1F2229] p-3.5 rounded-xl space-y-1">
+              <div className="bg-[#2D2F35] border border-[#3E424A] p-3.5 rounded-xl space-y-1">
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Envios no Período</span>
                 <div className="text-xl font-mono font-extrabold text-emerald-400">
-                  {stats15Days.sent} <span className="text-xs font-normal text-gray-500">/ {stats15Days.total}</span>
+                  {stats15Days.sent} <span className="text-xs font-normal text-gray-400">/ {stats15Days.total}</span>
                 </div>
               </div>
 
-              <div className="bg-[#0A0C10] border border-[#1F2229] p-3.5 rounded-xl space-y-1">
+              <div className="bg-[#2D2F35] border border-[#3E424A] p-3.5 rounded-xl space-y-1">
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Taxa de Sucesso</span>
                 <div className="text-xl font-mono font-extrabold text-[#A88B4B]">
                   {stats15Days.successRate}%
                 </div>
               </div>
 
-              <div className="bg-[#0A0C10] border border-[#1F2229] p-3.5 rounded-xl space-y-1">
+              <div className="bg-[#2D2F35] border border-[#3E424A] p-3.5 rounded-xl space-y-1">
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Contatos Atingidos</span>
                 <div className="text-xl font-mono font-extrabold text-indigo-400">
                   {stats15Days.uniqueContactsCount}
                 </div>
               </div>
 
-              <div className="bg-[#0A0C10] border border-[#1F2229] p-3.5 rounded-xl space-y-1">
+              <div className="bg-[#2D2F35] border border-[#3E424A] p-3.5 rounded-xl space-y-1">
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Falhas / Pulados</span>
                 <div className="text-xl font-mono font-extrabold text-red-400">
                   {stats15Days.failed + stats15Days.skipped}
@@ -1321,13 +1321,13 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
             {/* Chip Breakdown in 15 Days */}
             {Object.keys(stats15Days.chipCounts).length > 0 && (
-              <div className="bg-[#0A0C10] border border-[#1F2229] p-3.5 rounded-xl space-y-2">
+              <div className="bg-[#2D2F35] border border-[#3E424A] p-3.5 rounded-xl space-y-2">
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">
                   📱 Disparos por Chip de WhatsApp no Período Selecionado:
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {Object.entries(stats15Days.chipCounts).map(([chip, count]) => (
-                    <span key={chip} className="bg-[#15181E] border border-[#1F2229] text-gray-300 text-xs px-2.5 py-1 rounded-lg font-mono">
+                    <span key={chip} className="bg-[#363940] border border-[#3E424A] text-gray-300 text-xs px-2.5 py-1 rounded-lg font-mono">
                       <strong className="text-emerald-400">{cleanChipName(chip)}:</strong> {count} msgs
                     </span>
                   ))}
@@ -1357,7 +1357,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     value={projectNameInput}
                     onChange={(e) => setProjectNameInput(e.target.value)}
                     placeholder="Ex: Campanha Especial - Turma 1"
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B]/50 focus:border-[#A88B4B] text-white text-xs font-bold rounded-lg px-3.5 py-2.5 focus:outline-none transition-all"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B]/50 focus:border-[#A88B4B] text-white text-xs font-bold rounded-lg px-3.5 py-2.5 focus:outline-none transition-all"
                   />
                 </div>
 
@@ -1369,7 +1369,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     type="date"
                     value={projectStartDate}
                     onChange={(e) => setProjectStartDate(e.target.value)}
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B]/50 focus:border-[#A88B4B] text-white text-xs font-mono font-bold rounded-lg px-3.5 py-2.5 focus:outline-none transition-all"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B]/50 focus:border-[#A88B4B] text-white text-xs font-mono font-bold rounded-lg px-3.5 py-2.5 focus:outline-none transition-all"
                   />
                 </div>
 
@@ -1381,19 +1381,19 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     type="date"
                     value={projectEndDate}
                     onChange={(e) => setProjectEndDate(e.target.value)}
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B]/50 focus:border-[#A88B4B] text-white text-xs font-mono font-bold rounded-lg px-3.5 py-2.5 focus:outline-none transition-all"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B]/50 focus:border-[#A88B4B] text-white text-xs font-mono font-bold rounded-lg px-3.5 py-2.5 focus:outline-none transition-all"
                   />
                 </div>
               </div>
 
               {/* Checkbox to reset history */}
-              <div className="bg-[#0A0C10] border border-[#1F2229] p-3.5 rounded-xl flex items-center space-x-3">
+              <div className="bg-[#2D2F35] border border-[#3E424A] p-3.5 rounded-xl flex items-center space-x-3">
                 <input
                   type="checkbox"
                   id="resetAfterArchive"
                   checked={resetAfterArchive}
                   onChange={(e) => setResetAfterArchive(e.target.checked)}
-                  className="rounded bg-[#15181E] border-gray-700 text-[#A88B4B] focus:ring-0 w-4 h-4 cursor-pointer"
+                  className="rounded bg-[#363940] border-gray-700 text-[#A88B4B] focus:ring-0 w-4 h-4 cursor-pointer"
                 />
                 <label htmlFor="resetAfterArchive" className="text-xs text-gray-300 cursor-pointer select-none">
                   <strong className="text-white font-bold">Começar tudo do zero:</strong> Salvar tudo na pasta do projeto e limpar contatos, disparos e envios ativos para iniciar o próximo projeto com o painel 100% zerado (0 contatos, 0 enviadas).
@@ -1428,14 +1428,14 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
           </div>
 
           {/* List of Saved Project Archives */}
-          <div className="bg-[#15181E] border border-[#1F2229] p-6 rounded-xl shadow-xl space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1F2229] pb-4">
+          <div className="bg-[#363940] border border-[#3E424A] p-6 rounded-xl shadow-xl space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#3E424A] pb-4">
               <div>
                 <h4 className="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
                   <FolderArchive className="w-4 h-4 text-[#A88B4B]" />
                   <span>Pastas de Histórico de Projetos ({projectArchives.length})</span>
                 </h4>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-gray-400 mt-0.5">
                   Consulte, baixe relatórios PDF/CSV e visualize todos os projetos e ciclos já concluídos.
                 </p>
               </div>
@@ -1448,17 +1448,17 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     value={archivedProjectSearch}
                     onChange={(e) => setArchivedProjectSearch(e.target.value)}
                     placeholder="Buscar pasta do projeto..."
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] text-white text-xs rounded-lg pl-8 pr-3 py-1.5 focus:outline-none focus:border-[#A88B4B]"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] text-white text-xs rounded-lg pl-8 pr-3 py-1.5 focus:outline-none focus:border-[#A88B4B]"
                   />
                 </div>
               )}
             </div>
 
             {projectArchives.length === 0 ? (
-              <div className="py-12 text-center text-gray-500 space-y-3">
-                <Folder className="w-12 h-12 mx-auto text-gray-600 stroke-[1.5]" />
+              <div className="py-12 text-center text-gray-400 space-y-3">
+                <Folder className="w-12 h-12 mx-auto text-gray-400 stroke-[1.5]" />
                 <p className="text-xs italic">Nenhum projeto arquivado ainda.</p>
-                <p className="text-[11px] text-gray-600 max-w-md mx-auto">
+                <p className="text-[11px] text-gray-400 max-w-md mx-auto">
                   Preencha o formulário acima ao concluir seus envios para consolidar tudo em uma pasta exclusiva e manter seu histórico seguro!
                 </p>
               </div>
@@ -1473,7 +1473,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     return (
                       <div
                         key={project.id}
-                        className="bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B]/50 p-4 rounded-xl transition-all space-y-3 flex flex-col justify-between"
+                        className="bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B]/50 p-4 rounded-xl transition-all space-y-3 flex flex-col justify-between"
                       >
                         <div className="space-y-2">
                           <div className="flex items-start justify-between gap-2">
@@ -1481,7 +1481,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                               <Folder className="w-5 h-5 text-[#A88B4B] shrink-0" />
                               <h5 className="text-sm font-bold text-white truncate">{project.name}</h5>
                             </div>
-                            <span className="text-[10px] font-mono text-gray-500 bg-[#15181E] border border-[#1F2229] px-2 py-0.5 rounded shrink-0">
+                            <span className="text-[10px] font-mono text-gray-400 bg-[#363940] border border-[#3E424A] px-2 py-0.5 rounded shrink-0">
                               {new Date(project.createdAt).toLocaleDateString('pt-BR')}
                             </span>
                           </div>
@@ -1504,7 +1504,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#1F2229]">
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#3E424A]">
                           <button
                             type="button"
                             onClick={() => {
@@ -1512,7 +1512,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                               setProjectLogSearch('');
                               setProjectLogFilter('all');
                             }}
-                            className="bg-[#15181E] hover:bg-[#1F2229] text-white border border-[#1F2229] px-3 py-1.5 rounded text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer"
+                            className="bg-[#363940] hover:bg-[#3E424A] text-white border border-[#3E424A] px-3 py-1.5 rounded text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer"
                           >
                             <FileText className="w-3.5 h-3.5 text-[#A88B4B]" />
                             <span>Ver Pasta / Logs</span>
@@ -1623,7 +1623,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                                 const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
                                 downloadFileSafely(blob, `relatorio_${project.name.replace(/\s+/g, '_')}.html`);
                               }}
-                              className="bg-[#15181E] hover:bg-[#1F2229] text-gray-300 hover:text-white border border-[#1F2229] p-1.5 rounded text-xs transition-all cursor-pointer"
+                              className="bg-[#363940] hover:bg-[#3E424A] text-gray-300 hover:text-white border border-[#3E424A] p-1.5 rounded text-xs transition-all cursor-pointer"
                               title="Baixar Relatório HTML / Imprimir PDF"
                             >
                               <Printer className="w-3.5 h-3.5 text-[#A88B4B]" />
@@ -1645,7 +1645,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                                 const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvContent], { type: 'text/csv;charset=utf-8' });
                                 downloadFileSafely(blob, `projeto_${project.name.replace(/\s+/g, '_')}_logs.csv`);
                               }}
-                              className="bg-[#15181E] hover:bg-[#1F2229] text-gray-300 hover:text-white border border-[#1F2229] p-1.5 rounded text-xs transition-all cursor-pointer"
+                              className="bg-[#363940] hover:bg-[#3E424A] text-gray-300 hover:text-white border border-[#3E424A] p-1.5 rounded text-xs transition-all cursor-pointer"
                               title="Baixar CSV do Projeto"
                             >
                               <Download className="w-3.5 h-3.5" />
@@ -1677,7 +1677,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
       ) : activeSubTab === 'hourly' ? (
         <div className="space-y-6 animate-fade-in">
           {/* Hourly Filter & Date Controls */}
-          <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-xl shadow-lg space-y-4">
+          <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-xl shadow-lg space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center space-x-2">
                 <Clock className="w-5 h-5 text-[#A88B4B]" />
@@ -1694,7 +1694,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     hourlyPeriod === 'today'
                       ? 'bg-[#A88B4B] text-slate-950 font-extrabold'
-                      : 'bg-[#0A0C10] text-gray-300 border border-[#1F2229] hover:border-[#A88B4B]/40'
+                      : 'bg-[#2D2F35] text-gray-300 border border-[#3E424A] hover:border-[#A88B4B]/40'
                   }`}
                 >
                   📆 Hoje
@@ -1705,7 +1705,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     hourlyPeriod === 'last24h'
                       ? 'bg-[#A88B4B] text-slate-950 font-extrabold'
-                      : 'bg-[#0A0C10] text-gray-300 border border-[#1F2229] hover:border-[#A88B4B]/40'
+                      : 'bg-[#2D2F35] text-gray-300 border border-[#3E424A] hover:border-[#A88B4B]/40'
                   }`}
                 >
                   ⏱️ Últimas 24h
@@ -1716,7 +1716,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     hourlyPeriod === 'yesterday'
                       ? 'bg-[#A88B4B] text-slate-950 font-extrabold'
-                      : 'bg-[#0A0C10] text-gray-300 border border-[#1F2229] hover:border-[#A88B4B]/40'
+                      : 'bg-[#2D2F35] text-gray-300 border border-[#3E424A] hover:border-[#A88B4B]/40'
                   }`}
                 >
                   ⏮️ Ontem
@@ -1727,7 +1727,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     hourlyPeriod === 'custom'
                       ? 'bg-[#A88B4B] text-slate-950 font-extrabold'
-                      : 'bg-[#0A0C10] text-gray-300 border border-[#1F2229] hover:border-[#A88B4B]/40'
+                      : 'bg-[#2D2F35] text-gray-300 border border-[#3E424A] hover:border-[#A88B4B]/40'
                   }`}
                 >
                   📅 Data Específica
@@ -1736,7 +1736,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
             </div>
 
             {/* Custom Date Input & Hide Empty Toggle */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#1F2229]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#3E424A]">
               {hourlyPeriod === 'custom' ? (
                 <div className="flex items-center space-x-2">
                   <span className="text-xs text-gray-400 font-semibold">Data:</span>
@@ -1744,7 +1744,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     type="date"
                     value={hourlyCustomDate}
                     onChange={(e) => setHourlyCustomDate(e.target.value)}
-                    className="bg-[#0A0C10] border border-[#1F2229] text-white text-xs font-mono font-bold rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#A88B4B]"
+                    className="bg-[#2D2F35] border border-[#3E424A] text-white text-xs font-mono font-bold rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#A88B4B]"
                   />
                 </div>
               ) : (
@@ -1754,12 +1754,12 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               )}
 
               <div className="flex flex-wrap items-center gap-2">
-                <label className="flex items-center space-x-2 cursor-pointer text-xs text-gray-300 hover:text-white bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B]/40 px-3 py-1.5 rounded-lg transition-all">
+                <label className="flex items-center space-x-2 cursor-pointer text-xs text-gray-300 hover:text-white bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B]/40 px-3 py-1.5 rounded-lg transition-all">
                   <input
                     type="checkbox"
                     checked={excludeNightHours}
                     onChange={(e) => setExcludeNightHours(e.target.checked)}
-                    className="rounded bg-[#15181E] border-gray-700 text-[#A88B4B] focus:ring-0 cursor-pointer"
+                    className="rounded bg-[#363940] border-gray-700 text-[#A88B4B] focus:ring-0 cursor-pointer"
                   />
                   <span className="flex items-center space-x-1.5">
                     <span>🌙 Excluir horário (22h às 06h)</span>
@@ -1769,12 +1769,12 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   </span>
                 </label>
 
-                <label className="flex items-center space-x-2 cursor-pointer text-xs text-gray-300 hover:text-white bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B]/40 px-3 py-1.5 rounded-lg transition-all">
+                <label className="flex items-center space-x-2 cursor-pointer text-xs text-gray-300 hover:text-white bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B]/40 px-3 py-1.5 rounded-lg transition-all">
                   <input
                     type="checkbox"
                     checked={hideEmptyHours}
                     onChange={(e) => setHideEmptyHours(e.target.checked)}
-                    className="rounded bg-[#0A0C10] border-gray-700 text-[#A88B4B] focus:ring-0 cursor-pointer"
+                    className="rounded bg-[#2D2F35] border-gray-700 text-[#A88B4B] focus:ring-0 cursor-pointer"
                   />
                   <span>Ocultar horas sem disparos</span>
                 </label>
@@ -1784,7 +1784,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
           {/* Hourly Metrics Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-4 shadow-lg space-y-1">
+            <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-4 shadow-lg space-y-1">
               <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
                 Total Enviado no Período
               </span>
@@ -1798,7 +1798,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </div>
             </div>
 
-            <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-4 shadow-lg space-y-1">
+            <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-4 shadow-lg space-y-1">
               <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
                 Pico de Envios (Hora de Ouro)
               </span>
@@ -1811,24 +1811,24 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     </span>
                   </span>
                 ) : (
-                  <span className="text-gray-500 italic text-xs">Nenhum envio</span>
+                  <span className="text-gray-400 italic text-xs">Nenhum envio</span>
                 )}
               </div>
             </div>
 
-            <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-4 shadow-lg space-y-1">
+            <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-4 shadow-lg space-y-1">
               <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
                 Horas Ativas no Dia
               </span>
               <div className="text-2xl font-mono font-extrabold text-white">
                 {hourlyData.activeHoursCount}{' '}
-                <span className="text-xs text-gray-500 font-sans">
+                <span className="text-xs text-gray-400 font-sans">
                   / {excludeNightHours ? '15' : '24'} horas
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-4 shadow-lg space-y-1">
+            <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-4 shadow-lg space-y-1">
               <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
                 Média por Hora Ativa
               </span>
@@ -1836,15 +1836,15 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 {hourlyData.activeHoursCount > 0
                   ? (hourlyData.totalSentInPeriod / hourlyData.activeHoursCount).toFixed(1)
                   : '0'}
-                <span className="text-xs text-gray-500 font-sans ml-1">msgs/hora</span>
+                <span className="text-xs text-gray-400 font-sans ml-1">msgs/hora</span>
               </div>
             </div>
           </div>
 
           {/* Hourly Exclusion Counters Strip */}
-          <div className="bg-[#15181E] border border-[#1F2229] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-[#363940] border border-[#3E424A] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center space-x-2.5">
-              <div className="p-2 bg-[#0A0C10] border border-red-500/20 text-red-400 rounded-lg">
+              <div className="p-2 bg-[#2D2F35] border border-red-500/20 text-red-400 rounded-lg">
                 <Trash2 className="w-4 h-4" />
               </div>
               <div>
@@ -1864,7 +1864,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   setExclusionModalFilter('blocked');
                   setIsExclusionModalOpen(true);
                 }}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0A0C10] hover:bg-[#1A1D23] border border-red-500/30 text-xs font-mono font-bold text-red-300 flex items-center space-x-1.5 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-[#2D2F35] hover:bg-[#3A3D45] border border-red-500/30 text-xs font-mono font-bold text-red-300 flex items-center space-x-1.5 transition-colors cursor-pointer"
               >
                 <span>🚫 Me Bloqueou:</span>
                 <strong className="text-red-400">{exclusionStats.blocked}</strong>
@@ -1876,7 +1876,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   setExclusionModalFilter('alreadyRan');
                   setIsExclusionModalOpen(true);
                 }}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0A0C10] hover:bg-[#1A1D23] border border-amber-500/30 text-xs font-mono font-bold text-amber-300 flex items-center space-x-1.5 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-[#2D2F35] hover:bg-[#3A3D45] border border-amber-500/30 text-xs font-mono font-bold text-amber-300 flex items-center space-x-1.5 transition-colors cursor-pointer"
               >
                 <span>🏃 Já Correu:</span>
                 <strong className="text-amber-400">{exclusionStats.alreadyRan}</strong>
@@ -1888,7 +1888,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   setExclusionModalFilter('noZap');
                   setIsExclusionModalOpen(true);
                 }}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0A0C10] hover:bg-[#1A1D23] border border-blue-500/30 text-xs font-mono font-bold text-blue-300 flex items-center space-x-1.5 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-[#2D2F35] hover:bg-[#3A3D45] border border-blue-500/30 text-xs font-mono font-bold text-blue-300 flex items-center space-x-1.5 transition-colors cursor-pointer"
               >
                 <span>📵 Sem Zap:</span>
                 <strong className="text-blue-400">{exclusionStats.noZap}</strong>
@@ -1897,7 +1897,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
           </div>
 
           {/* Hourly Slots Table / Cards */}
-          <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-4 shadow-lg space-y-4">
+          <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-4 shadow-lg space-y-4">
             {copiedNotice && (
               <div className="bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs font-semibold p-3 rounded-lg flex items-center justify-between animate-fade-in">
                 <span>{copiedNotice}</span>
@@ -1911,16 +1911,16 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </div>
             )}
 
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#1F2229] pb-3">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#3E424A] pb-3">
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gray-200 flex items-center space-x-2">
                   <span>📊 Detalhamento de Hora em Hora</span>
                   {excludeNightHours ? (
-                    <span className="text-[#A88B4B] font-mono normal-case text-[11px] bg-[#0A0C10] border border-[#1F2229] px-2 py-0.5 rounded">
+                    <span className="text-[#A88B4B] font-mono normal-case text-[11px] bg-[#2D2F35] border border-[#3E424A] px-2 py-0.5 rounded">
                       06:00 - 21:00
                     </span>
                   ) : (
-                    <span className="text-gray-400 font-mono normal-case text-[11px] bg-[#0A0C10] border border-[#1F2229] px-2 py-0.5 rounded">
+                    <span className="text-gray-400 font-mono normal-case text-[11px] bg-[#2D2F35] border border-[#3E424A] px-2 py-0.5 rounded">
                       24h Completo
                     </span>
                   )}
@@ -1943,7 +1943,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 <button
                   type="button"
                   onClick={handleDownloadHourlyReport}
-                  className="bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-200 hover:text-white border border-[#1F2229] hover:border-[#A88B4B]/50 font-bold px-3 py-1.5 rounded-lg text-xs transition-all flex items-center space-x-1.5 cursor-pointer"
+                  className="bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-200 hover:text-white border border-[#3E424A] hover:border-[#A88B4B]/50 font-bold px-3 py-1.5 rounded-lg text-xs transition-all flex items-center space-x-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5 text-[#A88B4B]" />
                   <span>Baixar TXT</span>
@@ -1961,10 +1961,10 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   return (
                     <div
                       key={slot.hour}
-                      className={`bg-[#0A0C10] border transition-all rounded-xl overflow-hidden ${
+                      className={`bg-[#2D2F35] border transition-all rounded-xl overflow-hidden ${
                         slot.total > 0
-                          ? 'border-[#1F2229] hover:border-[#A88B4B]/50'
-                          : 'border-[#15181E] opacity-60'
+                          ? 'border-[#3E424A] hover:border-[#A88B4B]/50'
+                          : 'border-[#363940] opacity-60'
                       }`}
                     >
                       {/* Slot Header Bar */}
@@ -1975,11 +1975,11 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                           }
                         }}
                         className={`p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                          slot.total > 0 ? 'cursor-pointer hover:bg-[#15181E]/50' : ''
+                          slot.total > 0 ? 'cursor-pointer hover:bg-[#363940]/50' : ''
                         }`}
                       >
                         <div className="flex items-center space-x-3 shrink-0">
-                          <div className="p-2 bg-[#15181E] border border-[#1F2229] rounded-lg text-[#A88B4B] font-mono text-xs font-bold">
+                          <div className="p-2 bg-[#363940] border border-[#3E424A] rounded-lg text-[#A88B4B] font-mono text-xs font-bold">
                             {slot.hour.toString().padStart(2, '0')}:00
                           </div>
                           <div>
@@ -1996,7 +1996,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                         <div className="flex-1 max-w-md mx-auto w-full px-2">
                           {slot.total > 0 ? (
                             <div className="space-y-1">
-                              <div className="w-full bg-[#15181E] h-2 rounded-full overflow-hidden flex">
+                              <div className="w-full bg-[#363940] h-2 rounded-full overflow-hidden flex">
                                 {slot.sent > 0 && (
                                   <div
                                     style={{ width: `${(slot.sent / slot.total) * barWidthPercent}%` }}
@@ -2021,7 +2021,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                               </div>
                             </div>
                           ) : (
-                            <div className="text-[10px] text-gray-600 font-mono italic text-center">
+                            <div className="text-[10px] text-gray-400 font-mono italic text-center">
                               Sem envios nesta faixa
                             </div>
                           )}
@@ -2058,14 +2058,14 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
                       {/* Expanded Contact List for this Hour */}
                       {isExpanded && slot.logs.length > 0 && (
-                        <div className="border-t border-[#1F2229] bg-[#15181E]/70 p-3 space-y-2 animate-fade-in">
+                        <div className="border-t border-[#3E424A] bg-[#363940]/70 p-3 space-y-2 animate-fade-in">
                           <span className="text-[10px] uppercase font-bold text-[#A88B4B] block tracking-wider">
                             Lista de Disparos entre {slot.hourLabel}:
                           </span>
                           <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
                               <thead>
-                                <tr className="border-b border-[#1F2229] text-[10px] uppercase font-mono text-gray-400">
+                                <tr className="border-b border-[#3E424A] text-[10px] uppercase font-mono text-gray-400">
                                   <th className="py-1.5 px-2">Contato</th>
                                   <th className="py-1.5 px-2">Telefone</th>
                                   <th className="py-1.5 px-2">Campanha</th>
@@ -2074,9 +2074,9 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                                   <th className="py-1.5 px-2 text-right">Status</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-[#1F2229]/50">
+                              <tbody className="divide-y divide-[#3E424A]/50">
                                 {slot.logs.map((item, idx) => (
-                                  <tr key={item.id || idx} className="hover:bg-[#1F2229]/40">
+                                  <tr key={item.id || idx} className="hover:bg-[#3E424A]/40">
                                     <td className="py-2 px-2 font-bold text-white">
                                       {item.contactName || 'Sem nome'}
                                     </td>
@@ -2121,161 +2121,161 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
       {/* Summary Cards: Hoje, Últimas 24h, Semana, Mês */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {/* Today Card */}
-        <div className="bg-[#15181E] border border-[#1F2229] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg transition-all space-y-3">
-          <div className="flex items-center justify-between border-b border-[#1F2229] pb-2.5">
+        <div className="bg-[#363940] border border-[#3E424A] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg transition-all space-y-3">
+          <div className="flex items-center justify-between border-b border-[#3E424A] pb-2.5">
             <div className="flex items-center space-x-2">
               <Clock className="w-4 h-4 text-[#A88B4B]" />
               <span className="text-xs font-bold text-gray-200 uppercase tracking-wider">Hoje (Dia)</span>
             </div>
-            <span className="text-xs font-mono font-bold text-[#A88B4B] bg-[#0A0C10] border border-[#1F2229] px-2 py-0.5 rounded">
+            <span className="text-xs font-mono font-bold text-[#A88B4B] bg-[#2D2F35] border border-[#3E424A] px-2 py-0.5 rounded">
               {todayStats.total} Total
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Enviadas - Hoje', status: 'enviado', logs: todayStats.sentLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-emerald-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-emerald-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-emerald-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{todayStats.sent}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-emerald-400 uppercase tracking-wider font-semibold">Enviadas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-emerald-400 uppercase tracking-wider font-semibold">Enviadas</span>
             </button>
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Puladas - Hoje', status: 'pulado', logs: todayStats.skippedLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-amber-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-amber-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-amber-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{todayStats.skipped}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-amber-400 uppercase tracking-wider font-semibold">Puladas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-amber-400 uppercase tracking-wider font-semibold">Puladas</span>
             </button>
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Canceladas - Hoje', status: 'falha', logs: todayStats.failedLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-red-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-red-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-red-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{todayStats.failed}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-red-400 uppercase tracking-wider font-semibold">Canceladas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-red-400 uppercase tracking-wider font-semibold">Canceladas</span>
             </button>
           </div>
         </div>
 
         {/* 24 Hours Card */}
-        <div className="bg-[#15181E] border border-[#1F2229] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg transition-all space-y-3">
-          <div className="flex items-center justify-between border-b border-[#1F2229] pb-2.5">
+        <div className="bg-[#363940] border border-[#3E424A] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg transition-all space-y-3">
+          <div className="flex items-center justify-between border-b border-[#3E424A] pb-2.5">
             <div className="flex items-center space-x-2">
               <Clock className="w-4 h-4 text-[#A88B4B]" />
               <span className="text-xs font-bold text-gray-200 uppercase tracking-wider">Últimas 24h</span>
             </div>
-            <span className="text-xs font-mono font-bold text-[#A88B4B] bg-[#0A0C10] border border-[#1F2229] px-2 py-0.5 rounded">
+            <span className="text-xs font-mono font-bold text-[#A88B4B] bg-[#2D2F35] border border-[#3E424A] px-2 py-0.5 rounded">
               {last24hStats.total} Total
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Enviadas - Últimas 24h', status: 'enviado', logs: last24hStats.sentLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-emerald-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-emerald-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-emerald-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{last24hStats.sent}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-emerald-400 uppercase tracking-wider font-semibold">Enviadas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-emerald-400 uppercase tracking-wider font-semibold">Enviadas</span>
             </button>
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Puladas - Últimas 24h', status: 'pulado', logs: last24hStats.skippedLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-amber-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-amber-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-amber-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{last24hStats.skipped}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-amber-400 uppercase tracking-wider font-semibold">Puladas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-amber-400 uppercase tracking-wider font-semibold">Puladas</span>
             </button>
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Canceladas - Últimas 24h', status: 'falha', logs: last24hStats.failedLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-red-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-red-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-red-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{last24hStats.failed}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-red-400 uppercase tracking-wider font-semibold">Canceladas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-red-400 uppercase tracking-wider font-semibold">Canceladas</span>
             </button>
           </div>
         </div>
 
         {/* Week Card */}
-        <div className="bg-[#15181E] border border-[#1F2229] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg transition-all space-y-3">
-          <div className="flex items-center justify-between border-b border-[#1F2229] pb-2.5">
+        <div className="bg-[#363940] border border-[#3E424A] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg transition-all space-y-3">
+          <div className="flex items-center justify-between border-b border-[#3E424A] pb-2.5">
             <div className="flex items-center space-x-2">
               <Calendar className="w-4 h-4 text-[#A88B4B]" />
               <span className="text-xs font-bold text-gray-200 uppercase tracking-wider">Acumulado Semana</span>
             </div>
-            <span className="text-xs font-mono font-bold text-[#A88B4B] bg-[#0A0C10] border border-[#1F2229] px-2 py-0.5 rounded">
+            <span className="text-xs font-mono font-bold text-[#A88B4B] bg-[#2D2F35] border border-[#3E424A] px-2 py-0.5 rounded">
               {weekStats.total} Total
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Enviadas - Semana', status: 'enviado', logs: weekStats.sentLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-emerald-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-emerald-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-emerald-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{weekStats.sent}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-emerald-400 uppercase tracking-wider font-semibold">Enviadas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-emerald-400 uppercase tracking-wider font-semibold">Enviadas</span>
             </button>
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Puladas - Semana', status: 'pulado', logs: weekStats.skippedLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-amber-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-amber-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-amber-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{weekStats.skipped}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-amber-400 uppercase tracking-wider font-semibold">Puladas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-amber-400 uppercase tracking-wider font-semibold">Puladas</span>
             </button>
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Canceladas - Semana', status: 'falha', logs: weekStats.failedLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-red-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-red-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-red-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{weekStats.failed}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-red-400 uppercase tracking-wider font-semibold">Canceladas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-red-400 uppercase tracking-wider font-semibold">Canceladas</span>
             </button>
           </div>
         </div>
 
         {/* Month Card */}
-        <div className="bg-[#15181E] border border-[#1F2229] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg transition-all space-y-3">
-          <div className="flex items-center justify-between border-b border-[#1F2229] pb-2.5">
+        <div className="bg-[#363940] border border-[#3E424A] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-lg transition-all space-y-3">
+          <div className="flex items-center justify-between border-b border-[#3E424A] pb-2.5">
             <div className="flex items-center space-x-2">
               <BarChart3 className="w-4 h-4 text-[#A88B4B]" />
               <span className="text-xs font-bold text-gray-200 uppercase tracking-wider">Acumulado Mês</span>
             </div>
-            <span className="text-xs font-mono font-bold text-[#A88B4B] bg-[#0A0C10] border border-[#1F2229] px-2 py-0.5 rounded">
+            <span className="text-xs font-mono font-bold text-[#A88B4B] bg-[#2D2F35] border border-[#3E424A] px-2 py-0.5 rounded">
               {monthStats.total} Total
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Enviadas - Mês', status: 'enviado', logs: monthStats.sentLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-emerald-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-emerald-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-emerald-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{monthStats.sent}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-emerald-400 uppercase tracking-wider font-semibold">Enviadas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-emerald-400 uppercase tracking-wider font-semibold">Enviadas</span>
             </button>
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Puladas - Mês', status: 'pulado', logs: monthStats.skippedLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-amber-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-amber-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-amber-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{monthStats.skipped}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-amber-400 uppercase tracking-wider font-semibold">Puladas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-amber-400 uppercase tracking-wider font-semibold">Puladas</span>
             </button>
             <button
               onClick={() => setDetailModal({ title: 'Mensagens Canceladas - Mês', status: 'falha', logs: monthStats.failedLogs })}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] hover:border-red-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] hover:border-red-500/50 p-2 rounded transition-all group text-left sm:text-center cursor-pointer"
             >
               <span className="block text-red-400 font-bold font-mono text-sm group-hover:scale-105 transition-transform">{monthStats.failed}</span>
-              <span className="text-[9px] text-gray-500 group-hover:text-red-400 uppercase tracking-wider font-semibold">Canceladas</span>
+              <span className="text-[9px] text-gray-400 group-hover:text-red-400 uppercase tracking-wider font-semibold">Canceladas</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Contadores de Baixas / Exclusões de Contatos */}
-      <div className="bg-[#15181E] border border-[#1F2229] hover:border-[#A88B4B]/30 rounded-xl p-5 shadow-lg space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1F2229] pb-3">
+      <div className="bg-[#363940] border border-[#3E424A] hover:border-[#A88B4B]/30 rounded-xl p-5 shadow-lg space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#3E424A] pb-3">
           <div className="flex items-center space-x-2.5">
-            <div className="p-2 bg-[#0A0C10] border border-red-500/20 text-red-400 rounded-lg">
+            <div className="p-2 bg-[#2D2F35] border border-red-500/20 text-red-400 rounded-lg">
               <Trash2 className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-white flex items-center space-x-2">
                 <span>Contadores de Baixas & Retorno de Contatos</span>
-                <span className="text-[10px] font-mono font-bold text-red-400 bg-[#0A0C10] border border-[#1F2229] px-2 py-0.5 rounded">
+                <span className="text-[10px] font-mono font-bold text-red-400 bg-[#2D2F35] border border-[#3E424A] px-2 py-0.5 rounded">
                   {exclusionStats.total} Total
                 </span>
               </h3>
@@ -2289,7 +2289,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
             <button
               type="button"
               onClick={() => setIsExclusionModalOpen(true)}
-              className="bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-200 border border-[#1F2229] hover:border-[#A88B4B]/50 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer shadow-sm"
+              className="bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-200 border border-[#3E424A] hover:border-[#A88B4B]/50 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer shadow-sm"
             >
               <Users className="w-3.5 h-3.5 text-[#A88B4B]" />
               <span>Ver Relação Completa ({exclusionStats.total})</span>
@@ -2298,7 +2298,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               <button
                 type="button"
                 onClick={handleExportExclusionsCsv}
-                className="bg-[#0A0C10] hover:bg-[#1A1D23] text-[#A88B4B] border border-[#1F2229] hover:border-[#A88B4B]/50 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer shadow-sm"
+                className="bg-[#2D2F35] hover:bg-[#3A3D45] text-[#A88B4B] border border-[#3E424A] hover:border-[#A88B4B]/50 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer shadow-sm"
                 title="Baixar lista de contatos excluídos em formato CSV"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -2316,7 +2316,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               setExclusionModalFilter('blocked');
               setIsExclusionModalOpen(true);
             }}
-            className="p-3.5 rounded-xl bg-[#0A0C10] hover:bg-[#14171E] border border-red-500/30 hover:border-red-500/60 text-left transition-all group cursor-pointer"
+            className="p-3.5 rounded-xl bg-[#2D2F35] hover:bg-[#353840] border border-red-500/30 hover:border-red-500/60 text-left transition-all group cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-red-300">Me Bloqueou</span>
@@ -2339,7 +2339,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               setExclusionModalFilter('alreadyRan');
               setIsExclusionModalOpen(true);
             }}
-            className="p-3.5 rounded-xl bg-[#0A0C10] hover:bg-[#14171E] border border-amber-500/30 hover:border-amber-500/60 text-left transition-all group cursor-pointer space-y-2"
+            className="p-3.5 rounded-xl bg-[#2D2F35] hover:bg-[#353840] border border-amber-500/30 hover:border-amber-500/60 text-left transition-all group cursor-pointer space-y-2"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Excluir já Correu</span>
@@ -2353,7 +2353,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </span>
               <span className="text-[10px] text-gray-400 group-hover:text-amber-300">Ver lista →</span>
             </div>
-            <div className="pt-2 border-t border-[#1F2229] grid grid-cols-2 gap-1 text-[10px] font-mono">
+            <div className="pt-2 border-t border-[#3E424A] grid grid-cols-2 gap-1 text-[10px] font-mono">
               <div className="text-emerald-400" title="Menos de 30 dias (R$ 30 cada)">
                 &lt;30d: <strong>{exclusionStats.lessThan30 || 0}</strong> (R$ {(exclusionStats.lessThan30 || 0) * 30})
               </div>
@@ -2370,7 +2370,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               setExclusionModalFilter('noZap');
               setIsExclusionModalOpen(true);
             }}
-            className="p-3.5 rounded-xl bg-[#0A0C10] hover:bg-[#14171E] border border-blue-500/30 hover:border-blue-500/60 text-left transition-all group cursor-pointer"
+            className="p-3.5 rounded-xl bg-[#2D2F35] hover:bg-[#353840] border border-blue-500/30 hover:border-blue-500/60 text-left transition-all group cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-blue-300">Excluir sem Zap</span>
@@ -2388,7 +2388,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
         </div>
 
         {/* Total Earnings Banner */}
-        <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 via-[#0A0C10] to-[#0A0C10] border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-inner">
+        <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 via-[#2D2F35] to-[#2D2F35] border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-inner">
           <div className="flex items-center space-x-3">
             <div className="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-mono font-bold text-sm">
               💵
@@ -2410,15 +2410,15 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
       </div>
 
       {/* Retractable Toggle Bar for Detailed List */}
-      <div className="bg-[#15181E] border border-[#1F2229] hover:border-[#A88B4B]/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg transition-all">
+      <div className="bg-[#363940] border border-[#3E424A] hover:border-[#A88B4B]/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg transition-all">
         <div className="flex items-center space-x-3">
-          <div className="p-2 bg-[#0A0C10] border border-[#1F2229] rounded-lg text-[#A88B4B]">
+          <div className="p-2 bg-[#2D2F35] border border-[#3E424A] rounded-lg text-[#A88B4B]">
             <FileText className="w-5 h-5" />
           </div>
           <div>
             <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
               <span>Lista e Relatório Detalhado de Disparos</span>
-              <span className="text-[10px] font-mono font-bold bg-[#0A0C10] text-[#A88B4B] border border-[#1F2229] px-2 py-0.5 rounded">
+              <span className="text-[10px] font-mono font-bold bg-[#2D2F35] text-[#A88B4B] border border-[#3E424A] px-2 py-0.5 rounded">
                 {filteredLogs.length} registro(s)
               </span>
             </h3>
@@ -2432,7 +2432,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
         <button
           type="button"
           onClick={() => setIsTableExpanded(!isTableExpanded)}
-          className="bg-[#0A0C10] hover:bg-[#1A1D23] text-[#A88B4B] border border-[#1F2229] hover:border-[#A88B4B]/50 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-2 transition-all shadow shrink-0 self-start sm:self-auto"
+          className="bg-[#2D2F35] hover:bg-[#3A3D45] text-[#A88B4B] border border-[#3E424A] hover:border-[#A88B4B]/50 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-2 transition-all shadow shrink-0 self-start sm:self-auto"
         >
           <span>{isTableExpanded ? 'Retrair Lista' : 'Expandir Lista Detalhada'}</span>
           {isTableExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -2442,16 +2442,16 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
       {isTableExpanded && (
         <div className="space-y-4 animate-fade-in">
           {/* Filtro Avançado: Performance & Intervalo de Datas */}
-          <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-4 md:p-5 shadow-lg space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1F2229] pb-3">
+          <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-4 md:p-5 shadow-lg space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#3E424A] pb-3">
               <div className="flex items-center space-x-2.5">
-                <div className="p-1.5 bg-[#0A0C10] border border-[#1F2229] rounded-lg text-[#A88B4B]">
+                <div className="p-1.5 bg-[#2D2F35] border border-[#3E424A] rounded-lg text-[#A88B4B]">
                   <Filter className="w-4 h-4" />
                 </div>
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center space-x-2">
                     <span>Filtro Avançado de Histórico</span>
-                    <span className="text-[10px] font-mono text-[#A88B4B] bg-[#0A0C10] border border-[#1F2229] px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-[#A88B4B] bg-[#2D2F35] border border-[#3E424A] px-2 py-0.5 rounded">
                       Performance & Intervalo de Datas
                     </span>
                   </h4>
@@ -2491,13 +2491,13 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                     statusFilter === 'all'
                       ? 'bg-[#A88B4B]/15 border-[#A88B4B] text-white shadow'
-                      : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-white hover:border-gray-700'
+                      : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-white hover:border-gray-700'
                   }`}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Todos os Status</div>
                   <div className="text-base font-extrabold font-mono text-white mt-0.5 flex items-baseline justify-between">
                     <span>{dateRangePerformanceStats.total}</span>
-                    <span className="text-[10px] text-gray-500 font-sans font-normal">100%</span>
+                    <span className="text-[10px] text-gray-400 font-sans font-normal">100%</span>
                   </div>
                 </button>
 
@@ -2511,7 +2511,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                     statusFilter === 'enviado'
                       ? 'bg-emerald-500/15 border-emerald-500 text-white shadow'
-                      : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-emerald-400 hover:border-emerald-500/30'
+                      : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-emerald-400 hover:border-emerald-500/30'
                   }`}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center space-x-1">
@@ -2536,7 +2536,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                     statusFilter === 'falha'
                       ? 'bg-red-500/15 border-red-500 text-white shadow'
-                      : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-red-400 hover:border-red-500/30'
+                      : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-red-400 hover:border-red-500/30'
                   }`}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wider text-red-400 flex items-center space-x-1">
@@ -2561,7 +2561,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                     statusFilter === 'pulado'
                       ? 'bg-amber-500/15 border-amber-500 text-white shadow'
-                      : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-amber-400 hover:border-amber-500/30'
+                      : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-amber-400 hover:border-amber-500/30'
                   }`}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400 flex items-center space-x-1">
@@ -2579,7 +2579,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
             </div>
 
             {/* Date Range Interval Filter */}
-            <div className="space-y-2 pt-2 border-t border-[#1F2229]">
+            <div className="space-y-2 pt-2 border-t border-[#3E424A]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <label className="text-[11px] font-bold uppercase tracking-wider text-gray-400 flex items-center space-x-1.5">
                   <Calendar className="w-3.5 h-3.5 text-[#A88B4B]" />
@@ -2591,42 +2591,42 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   <button
                     type="button"
                     onClick={() => handleSetDatePreset('today')}
-                    className="px-2 py-1 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 hover:text-white border border-[#1F2229] rounded text-[10px] font-bold transition-all cursor-pointer"
+                    className="px-2 py-1 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 hover:text-white border border-[#3E424A] rounded text-[10px] font-bold transition-all cursor-pointer"
                   >
                     Hoje
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetDatePreset('yesterday')}
-                    className="px-2 py-1 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 hover:text-white border border-[#1F2229] rounded text-[10px] font-bold transition-all cursor-pointer"
+                    className="px-2 py-1 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 hover:text-white border border-[#3E424A] rounded text-[10px] font-bold transition-all cursor-pointer"
                   >
                     Ontem
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetDatePreset('7days')}
-                    className="px-2 py-1 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 hover:text-white border border-[#1F2229] rounded text-[10px] font-bold transition-all cursor-pointer"
+                    className="px-2 py-1 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 hover:text-white border border-[#3E424A] rounded text-[10px] font-bold transition-all cursor-pointer"
                   >
                     7 Dias
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetDatePreset('15days')}
-                    className="px-2 py-1 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 hover:text-white border border-[#1F2229] rounded text-[10px] font-bold transition-all cursor-pointer"
+                    className="px-2 py-1 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 hover:text-white border border-[#3E424A] rounded text-[10px] font-bold transition-all cursor-pointer"
                   >
                     15 Dias
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetDatePreset('30days')}
-                    className="px-2 py-1 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 hover:text-white border border-[#1F2229] rounded text-[10px] font-bold transition-all cursor-pointer"
+                    className="px-2 py-1 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 hover:text-white border border-[#3E424A] rounded text-[10px] font-bold transition-all cursor-pointer"
                   >
                     30 Dias
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetDatePreset('thisMonth')}
-                    className="px-2 py-1 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 hover:text-white border border-[#1F2229] rounded text-[10px] font-bold transition-all cursor-pointer"
+                    className="px-2 py-1 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 hover:text-white border border-[#3E424A] rounded text-[10px] font-bold transition-all cursor-pointer"
                   >
                     Este Mês
                   </button>
@@ -2644,7 +2644,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="flex items-center space-x-2 bg-[#0A0C10] border border-[#1F2229] rounded-lg px-3 py-2">
+                <div className="flex items-center space-x-2 bg-[#2D2F35] border border-[#3E424A] rounded-lg px-3 py-2">
                   <span className="text-[11px] font-mono text-gray-400 shrink-0">De:</span>
                   <input
                     type="date"
@@ -2660,14 +2660,14 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     <button
                       type="button"
                       onClick={() => setStartDateFilter('')}
-                      className="text-gray-500 hover:text-white p-0.5 cursor-pointer"
+                      className="text-gray-400 hover:text-white p-0.5 cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-center space-x-2 bg-[#0A0C10] border border-[#1F2229] rounded-lg px-3 py-2">
+                <div className="flex items-center space-x-2 bg-[#2D2F35] border border-[#3E424A] rounded-lg px-3 py-2">
                   <span className="text-[11px] font-mono text-gray-400 shrink-0">Até:</span>
                   <input
                     type="date"
@@ -2683,7 +2683,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     <button
                       type="button"
                       onClick={() => setEndDateFilter('')}
-                      className="text-gray-500 hover:text-white p-0.5 cursor-pointer"
+                      className="text-gray-400 hover:text-white p-0.5 cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -2693,9 +2693,9 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
             </div>
 
             {/* Search Input Row */}
-            <div className="pt-2 border-t border-[#1F2229]">
+            <div className="pt-2 border-t border-[#3E424A]">
               <div className="relative">
-                <Search className="w-4 h-4 text-gray-500 absolute left-3.5 top-3" />
+                <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
                 <input
                   type="text"
                   value={searchTerm}
@@ -2707,13 +2707,13 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     if (searchTerm) setSearchTerm('');
                   }}
                   placeholder="Buscar por contato, telefone, mensagem ou campanha..."
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-lg pl-10 pr-10 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-lg pl-10 pr-10 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B]"
                 />
                 {searchTerm && (
                   <button
                     type="button"
                     onClick={() => setSearchTerm('')}
-                    className="absolute right-3 top-2.5 text-gray-500 hover:text-white cursor-pointer"
+                    className="absolute right-3 top-2.5 text-gray-400 hover:text-white cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -2723,11 +2723,11 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
             {/* Active Filters Summary Strip */}
             {hasActiveFilters && (
-              <div className="bg-[#0A0C10] border border-[#A88B4B]/30 rounded-lg p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div className="bg-[#2D2F35] border border-[#A88B4B]/30 rounded-lg p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                   <span className="font-bold text-[#A88B4B]">Filtro Ativo:</span>
                   {statusFilter !== 'all' && (
-                    <span className="bg-[#15181E] border border-[#1F2229] px-2 py-0.5 rounded text-gray-300 font-mono">
+                    <span className="bg-[#363940] border border-[#3E424A] px-2 py-0.5 rounded text-gray-300 font-mono">
                       Performance:{' '}
                       <strong className={
                         statusFilter === 'enviado' ? 'text-emerald-400' :
@@ -2738,7 +2738,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     </span>
                   )}
                   {(startDateFilter || endDateFilter) && (
-                    <span className="bg-[#15181E] border border-[#1F2229] px-2 py-0.5 rounded text-gray-300 font-mono">
+                    <span className="bg-[#363940] border border-[#3E424A] px-2 py-0.5 rounded text-gray-300 font-mono">
                       Intervalo:{' '}
                       <strong className="text-white">
                         {startDateFilter ? startDateFilter.split('-').reverse().join('/') : 'Início'}
@@ -2750,7 +2750,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     </span>
                   )}
                   {searchTerm && (
-                    <span className="bg-[#15181E] border border-[#1F2229] px-2 py-0.5 rounded text-gray-300">
+                    <span className="bg-[#363940] border border-[#3E424A] px-2 py-0.5 rounded text-gray-300">
                       Busca: <strong className="text-white font-mono">"{searchTerm}"</strong>
                     </span>
                   )}
@@ -2771,10 +2771,10 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
           </div>
 
           {/* Table */}
-          <div className="bg-[#15181E] border border-[#1F2229] rounded-xl overflow-hidden shadow-xl">
+          <div className="bg-[#363940] border border-[#3E424A] rounded-xl overflow-hidden shadow-xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#0F1115] text-gray-400 font-semibold uppercase tracking-widest border-b border-[#1F2229] text-[10px]">
+                <thead className="bg-[#313339] text-gray-400 font-semibold uppercase tracking-widest border-b border-[#3E424A] text-[10px]">
                   <tr>
                     <th className="p-4 w-10 text-center">
                       <button onClick={handleSelectAll} className="text-gray-400 hover:text-white">
@@ -2793,19 +2793,19 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     <th className="p-4 text-right">Status / Ação</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1F2229] text-gray-300">
+                <tbody className="divide-y divide-[#3E424A] text-gray-300">
                   {filteredLogs.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="p-8 text-center text-gray-400">
                         <div className="flex flex-col items-center justify-center space-y-2 py-4">
-                          <Filter className="w-8 h-8 text-gray-600 mb-1" />
+                          <Filter className="w-8 h-8 text-gray-400 mb-1" />
                           <p className="font-semibold text-gray-300">
                             {hasActiveFilters
                               ? 'Nenhum disparo encontrado para os filtros selecionados.'
                               : 'Nenhum registro de envio localizado.'}
                           </p>
                           {hasActiveFilters && (
-                            <p className="text-xs text-gray-500 max-w-sm">
+                            <p className="text-xs text-gray-400 max-w-sm">
                               Tente ajustar a performance escolhida ou ampliar o intervalo de datas.
                             </p>
                           )}
@@ -2813,7 +2813,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                             <button
                               type="button"
                               onClick={handleClearAllFilters}
-                              className="mt-2 bg-[#0A0C10] hover:bg-[#1A1D23] text-[#A88B4B] border border-[#1F2229] hover:border-[#A88B4B]/50 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+                              className="mt-2 bg-[#2D2F35] hover:bg-[#3A3D45] text-[#A88B4B] border border-[#3E424A] hover:border-[#A88B4B]/50 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                             >
                               Limpar Todos os Filtros
                             </button>
@@ -2825,7 +2825,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     paginatedLogs.map((l) => {
                       const isSelected = selectedIds.includes(l.id);
                       return (
-                        <tr key={l.id} className={`hover:bg-[#1A1D23] transition-colors ${isSelected ? 'bg-[#A88B4B]/5' : ''}`}>
+                        <tr key={l.id} className={`hover:bg-[#3A3D45] transition-colors ${isSelected ? 'bg-[#A88B4B]/5' : ''}`}>
                           <td className="p-4 text-center">
                             <button onClick={() => handleToggleSelect(l.id)} className="text-gray-400 hover:text-white">
                               {isSelected ? (
@@ -2837,7 +2837,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                           </td>
                           <td className="p-4 font-semibold text-white">
                             <div>{l.campaignTitle}</div>
-                            <div className="text-gray-500 font-mono text-[10px] font-normal md:hidden mt-0.5 mb-1">
+                            <div className="text-gray-400 font-mono text-[10px] font-normal md:hidden mt-0.5 mb-1">
                               {l.sentAt ? new Date(l.sentAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
                             </div>
                             <div className="relative mt-1 inline-block">
@@ -2850,7 +2850,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                           <td className="p-4 font-mono font-medium text-[#A88B4B]">
                             {formatPhoneDisplay(l.phone)}
                           </td>
-                          <td className="p-4 text-gray-500 font-mono text-[11px] hidden md:table-cell whitespace-nowrap">
+                          <td className="p-4 text-gray-400 font-mono text-[11px] hidden md:table-cell whitespace-nowrap">
                             {l.sentAt ? new Date(l.sentAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
                           </td>
                           <td className="p-4 max-w-xs hidden lg:table-cell">
@@ -2894,7 +2894,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                                 onClick={() => {
                                   setLogToDelete(l);
                                 }}
-                                className="text-gray-500 hover:text-red-400 p-1 rounded transition-colors"
+                                className="text-gray-400 hover:text-red-400 p-1 rounded transition-colors"
                                 title="Excluir Registro"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -2916,16 +2916,16 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
       {/* Delete Scope Modal */}
       {isDeleteModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#15181E] border border-[#1F2229] rounded-xl max-w-md w-full p-6 space-y-5 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="bg-[#363940] border border-[#3E424A] rounded-xl max-w-md w-full p-6 space-y-5 shadow-2xl relative">
             <button
               onClick={() => setIsDeleteModalOpen(false)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors"
+              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center space-x-3 border-b border-[#1F2229] pb-4">
+            <div className="flex items-center space-x-3 border-b border-[#3E424A] pb-4">
               <div className="p-2.5 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400">
                 <Trash2 className="w-5 h-5" />
               </div>
@@ -2940,10 +2940,10 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               <label
                 className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all ${
                   selectedIds.length === 0
-                    ? 'opacity-40 cursor-not-allowed border-[#1F2229] bg-[#0A0C10]'
+                    ? 'opacity-40 cursor-not-allowed border-[#3E424A] bg-[#2D2F35]'
                     : deleteScope === 'selected'
                     ? 'border-red-500 bg-red-500/10 text-white'
-                    : 'border-[#1F2229] bg-[#0A0C10] hover:border-gray-700 text-gray-300'
+                    : 'border-[#3E424A] bg-[#2D2F35] hover:border-gray-700 text-gray-300'
                 }`}
               >
                 <div className="flex items-center space-x-3">
@@ -2969,7 +2969,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all ${
                   deleteScope === 'today'
                     ? 'border-red-500 bg-red-500/10 text-white'
-                    : 'border-[#1F2229] bg-[#0A0C10] hover:border-gray-700 text-gray-300'
+                    : 'border-[#3E424A] bg-[#2D2F35] hover:border-gray-700 text-gray-300'
                 }`}
               >
                 <div className="flex items-center space-x-3">
@@ -2994,7 +2994,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all ${
                   deleteScope === 'week'
                     ? 'border-red-500 bg-red-500/10 text-white'
-                    : 'border-[#1F2229] bg-[#0A0C10] hover:border-gray-700 text-gray-300'
+                    : 'border-[#3E424A] bg-[#2D2F35] hover:border-gray-700 text-gray-300'
                 }`}
               >
                 <div className="flex items-center space-x-3">
@@ -3019,7 +3019,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all ${
                   deleteScope === 'month'
                     ? 'border-red-500 bg-red-500/10 text-white'
-                    : 'border-[#1F2229] bg-[#0A0C10] hover:border-gray-700 text-gray-300'
+                    : 'border-[#3E424A] bg-[#2D2F35] hover:border-gray-700 text-gray-300'
                 }`}
               >
                 <div className="flex items-center space-x-3">
@@ -3044,7 +3044,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all ${
                   deleteScope === 'all'
                     ? 'border-red-500 bg-red-500/10 text-white'
-                    : 'border-[#1F2229] bg-[#0A0C10] hover:border-gray-700 text-gray-300'
+                    : 'border-[#3E424A] bg-[#2D2F35] hover:border-gray-700 text-gray-300'
                 }`}
               >
                 <div className="flex items-center space-x-3">
@@ -3084,14 +3084,14 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </label>
             )}
 
-            <div className="flex items-center justify-end space-x-3 pt-3 border-t border-[#1F2229] mt-4">
+            <div className="flex items-center justify-end space-x-3 pt-3 border-t border-[#3E424A] mt-4">
               <button
                 type="button"
                 onClick={() => {
                   setIsDeleteModalOpen(false);
                   setBulkReturnToQueue(false);
                 }}
-                className="bg-[#1A1D23] hover:bg-[#252830] text-gray-400 hover:text-white px-4 py-2.5 rounded font-semibold text-xs uppercase tracking-wider transition-all border border-[#1F2229]"
+                className="bg-[#3A3D45] hover:bg-[#434750] text-gray-400 hover:text-white px-4 py-2.5 rounded font-semibold text-xs uppercase tracking-wider transition-all border border-[#3E424A]"
               >
                 Cancelar
               </button>
@@ -3110,8 +3110,8 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
       {logToDelete && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-xl w-full max-w-sm shadow-2xl p-6 text-center space-y-5 animate-scale-up">
-            <div className="w-12 h-12 bg-gray-800 text-gray-300 rounded-full flex items-center justify-center mx-auto border border-gray-700">
+          <div className="bg-[#363940] border border-[#474B54] rounded-xl w-full max-w-sm shadow-2xl p-6 text-center space-y-5 animate-scale-up">
+            <div className="w-12 h-12 bg-[#464B59] text-gray-300 rounded-full flex items-center justify-center mx-auto border border-gray-700">
               <Trash2 className="w-6 h-6" />
             </div>
             <div>
@@ -3129,7 +3129,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     setSelectedIds(selectedIds.filter((i) => i !== logToDelete.id));
                     setLogToDelete(null);
                   }}
-                  className="w-full bg-[#1A1D23] hover:bg-[#252A33] text-gray-300 border border-[#2A2D35] font-bold py-3 px-4 rounded text-xs uppercase tracking-widest transition-colors flex items-center justify-center space-x-2"
+                  className="w-full bg-[#3A3D45] hover:bg-[#434852] text-gray-300 border border-[#474B54] font-bold py-3 px-4 rounded text-xs uppercase tracking-widest transition-colors flex items-center justify-center space-x-2"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>Voltar pro agendado e apagar</span>
@@ -3148,7 +3148,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </button>
               <button
                 onClick={() => setLogToDelete(null)}
-                className="w-full mt-2 text-gray-500 hover:text-white font-bold py-2 text-xs uppercase tracking-widest transition-colors"
+                className="w-full mt-2 text-gray-400 hover:text-white font-bold py-2 text-xs uppercase tracking-widest transition-colors"
               >
                 Cancelar
               </button>
@@ -3159,16 +3159,16 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
       {/* Detail Modal for Puladas / Canceladas / Enviadas */}
       {detailModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#15181E] border border-[#1F2229] rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="bg-[#363940] border border-[#3E424A] rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[85vh] flex flex-col">
             <button
               onClick={() => setDetailModal(null)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors"
+              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center space-x-3 border-b border-[#1F2229] pb-4 shrink-0">
+            <div className="flex items-center space-x-3 border-b border-[#3E424A] pb-4 shrink-0">
               <div className={`p-2.5 rounded-lg border ${
                 detailModal.status === 'enviado' 
                   ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' 
@@ -3181,7 +3181,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               <div>
                 <h3 className="text-base font-bold text-white flex items-center space-x-2">
                   <span>{detailModal.title}</span>
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#0A0C10] border border-[#1F2229]">
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#2D2F35] border border-[#3E424A]">
                     {detailModal.logs.length}
                   </span>
                 </h3>
@@ -3193,12 +3193,12 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
             <div className="overflow-y-auto space-y-2 pr-1 flex-1 custom-scrollbar">
               {detailModal.logs.length === 0 ? (
-                <div className="p-8 text-center text-gray-500 text-xs italic">
+                <div className="p-8 text-center text-gray-400 text-xs italic">
                   Nenhuma pessoa registrada para este período.
                 </div>
               ) : (
                 detailModal.logs.map((item, idx) => (
-                  <div key={item.id || idx} className="bg-[#0A0C10] border border-[#1F2229] p-3 rounded-lg flex items-center justify-between gap-3 hover:border-gray-700 transition-colors">
+                  <div key={item.id || idx} className="bg-[#2D2F35] border border-[#3E424A] p-3 rounded-lg flex items-center justify-between gap-3 hover:border-gray-700 transition-colors">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center space-x-2">
                         <span className="text-sm font-bold text-white truncate">{item.contactName || 'Contato sem nome'}</span>
@@ -3211,7 +3211,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                       <div className="flex items-center space-x-3 text-xs text-gray-400 font-mono mt-0.5">
                         <span className="text-[#A88B4B]">{formatPhoneDisplay(item.phone)}</span>
                         <span>•</span>
-                        <span className="truncate text-gray-500 font-sans">{item.campaignTitle}</span>
+                        <span className="truncate text-gray-400 font-sans">{item.campaignTitle}</span>
                       </div>
                       {item.notes && (
                         <p className="text-[10px] text-amber-400/80 italic mt-1 bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/10 inline-block">
@@ -3221,7 +3221,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     </div>
                     <div className="flex items-center space-x-3 shrink-0">
                       <div className="text-right">
-                        <span className="text-[10px] text-gray-500 font-mono block">
+                        <span className="text-[10px] text-gray-400 font-mono block">
                           {item.sentAt 
                             ? new Date(item.sentAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
                             : item.scheduledAt
@@ -3247,11 +3247,11 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#1F2229] flex justify-end shrink-0">
+            <div className="pt-3 border-t border-[#3E424A] flex justify-end shrink-0">
               <button
                 type="button"
                 onClick={() => setDetailModal(null)}
-                className="bg-[#1A1D23] hover:bg-[#252830] text-gray-300 hover:text-white px-5 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all border border-[#1F2229]"
+                className="bg-[#3A3D45] hover:bg-[#434750] text-gray-300 hover:text-white px-5 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all border border-[#3E424A]"
               >
                 Fechar
               </button>
@@ -3262,16 +3262,16 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
       {/* Undo Prompt Modal */}
       {undoPromptItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#15181E] border border-[#1F2229] rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="bg-[#363940] border border-[#3E424A] rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
             <button
               onClick={() => setUndoPromptItem(null)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors"
+              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center space-x-3 border-b border-[#1F2229] pb-3">
+            <div className="flex items-center space-x-3 border-b border-[#3E424A] pb-3">
               <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
                 <RefreshCw className="w-5 h-5" />
               </div>
@@ -3317,7 +3317,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#1F2229]">
+              <div className="pt-2 border-t border-[#3E424A]">
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block mb-2">2. Ou remover / excluir apenas da lista:</span>
                 <button
                   type="button"
@@ -3329,7 +3329,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     } : null);
                     setUndoPromptItem(null);
                   }}
-                  className="w-full bg-[#1A1D23] hover:bg-red-950/40 border border-red-500/30 text-red-400 hover:text-red-300 font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-colors cursor-pointer"
+                  className="w-full bg-[#3A3D45] hover:bg-red-950/40 border border-red-500/30 text-red-400 hover:text-red-300 font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                   <span>Excluir apenas da lista</span>
@@ -3340,7 +3340,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setUndoPromptItem(null)}
-                  className="bg-[#1A1D23] hover:bg-[#252830] text-gray-400 hover:text-white px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all border border-[#1F2229]"
+                  className="bg-[#3A3D45] hover:bg-[#434750] text-gray-400 hover:text-white px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all border border-[#3E424A]"
                 >
                   Cancelar
                 </button>
@@ -3368,16 +3368,16 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
         });
 
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
-            <div className="bg-[#15181E] border border-[#A88B4B]/40 rounded-2xl max-w-4xl w-full p-6 space-y-5 shadow-2xl relative max-h-[92vh] flex flex-col">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
+            <div className="bg-[#363940] border border-[#A88B4B]/40 rounded-2xl max-w-4xl w-full p-6 space-y-5 shadow-2xl relative max-h-[92vh] flex flex-col">
               <button
                 onClick={() => setSelectedArchivedProject(null)}
-                className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors p-1 rounded-lg hover:bg-[#1F2229]"
+                className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-[#3E424A]"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center space-x-3 border-b border-[#1F2229] pb-4 shrink-0">
+              <div className="flex items-center space-x-3 border-b border-[#3E424A] pb-4 shrink-0">
                 <div className="p-3 bg-[#A88B4B]/10 border border-[#A88B4B]/30 rounded-xl text-[#A88B4B]">
                   <FolderArchive className="w-6 h-6" />
                 </div>
@@ -3393,12 +3393,12 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
               {/* Quick Metrics Summary */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
-                <div className="bg-[#0A0C10] border border-[#1F2229] p-3 rounded-lg space-y-0.5">
+                <div className="bg-[#2D2F35] border border-[#3E424A] p-3 rounded-lg space-y-0.5">
                   <span className="text-[10px] text-gray-400 font-bold uppercase block">Total Envios</span>
                   <span className="text-lg font-mono font-extrabold text-emerald-400">{selectedArchivedProject.totalSent}</span>
                 </div>
 
-                <div className="bg-[#0A0C10] border border-[#1F2229] p-3 rounded-lg space-y-0.5">
+                <div className="bg-[#2D2F35] border border-[#3E424A] p-3 rounded-lg space-y-0.5">
                   <span className="text-[10px] text-gray-400 font-bold uppercase block">Taxa Sucesso</span>
                   <span className="text-lg font-mono font-extrabold text-[#A88B4B]">
                     {selectedArchivedProject.totalSent + selectedArchivedProject.totalFailed + selectedArchivedProject.totalSkipped > 0
@@ -3407,12 +3407,12 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                   </span>
                 </div>
 
-                <div className="bg-[#0A0C10] border border-[#1F2229] p-3 rounded-lg space-y-0.5">
+                <div className="bg-[#2D2F35] border border-[#3E424A] p-3 rounded-lg space-y-0.5">
                   <span className="text-[10px] text-gray-400 font-bold uppercase block">Contatos Atingidos</span>
                   <span className="text-lg font-mono font-extrabold text-indigo-400">{selectedArchivedProject.totalContacts}</span>
                 </div>
 
-                <div className="bg-[#0A0C10] border border-[#1F2229] p-3 rounded-lg space-y-0.5">
+                <div className="bg-[#2D2F35] border border-[#3E424A] p-3 rounded-lg space-y-0.5">
                   <span className="text-[10px] text-gray-400 font-bold uppercase block">Falhas / Pulados</span>
                   <span className="text-lg font-mono font-extrabold text-red-400">{selectedArchivedProject.totalFailed + selectedArchivedProject.totalSkipped}</span>
                 </div>
@@ -3420,11 +3420,11 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
               {/* Chip Breakdown if present */}
               {selectedArchivedProject.chipStats && Object.keys(selectedArchivedProject.chipStats).length > 0 && (
-                <div className="bg-[#0A0C10] border border-[#1F2229] p-3 rounded-lg space-y-1.5 shrink-0">
+                <div className="bg-[#2D2F35] border border-[#3E424A] p-3 rounded-lg space-y-1.5 shrink-0">
                   <span className="text-[10px] text-gray-400 font-bold uppercase block">Chips Utilizados no Fechamento:</span>
                   <div className="flex flex-wrap gap-2">
                     {Object.entries(selectedArchivedProject.chipStats).map(([chip, count]) => (
-                      <span key={chip} className="text-xs bg-[#15181E] border border-[#1F2229] text-gray-300 px-2 py-0.5 rounded font-mono">
+                      <span key={chip} className="text-xs bg-[#363940] border border-[#3E424A] text-gray-300 px-2 py-0.5 rounded font-mono">
                         📱 <strong className="text-emerald-400">{cleanChipName(chip)}:</strong> {count} msgs
                       </span>
                     ))}
@@ -3441,7 +3441,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     value={projectLogSearch}
                     onChange={(e) => setProjectLogSearch(e.target.value)}
                     placeholder="Filtrar por nome, telefone, campanha..."
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] text-white text-xs rounded-lg pl-8 pr-3 py-2 focus:outline-none focus:border-[#A88B4B]"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] text-white text-xs rounded-lg pl-8 pr-3 py-2 focus:outline-none focus:border-[#A88B4B]"
                   />
                 </div>
 
@@ -3452,7 +3452,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       projectLogFilter === 'all'
                         ? 'bg-[#A88B4B] text-slate-950 font-extrabold'
-                        : 'bg-[#0A0C10] text-gray-400 border border-[#1F2229]'
+                        : 'bg-[#2D2F35] text-gray-400 border border-[#3E424A]'
                     }`}
                   >
                     Todos ({selectedArchivedProject.logs.length})
@@ -3463,7 +3463,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       projectLogFilter === 'enviado'
                         ? 'bg-emerald-600 text-white font-extrabold'
-                        : 'bg-[#0A0C10] text-emerald-400 border border-[#1F2229]'
+                        : 'bg-[#2D2F35] text-emerald-400 border border-[#3E424A]'
                     }`}
                   >
                     Enviados ({selectedArchivedProject.totalSent})
@@ -3474,7 +3474,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       projectLogFilter === 'falha'
                         ? 'bg-red-600 text-white font-extrabold'
-                        : 'bg-[#0A0C10] text-red-400 border border-[#1F2229]'
+                        : 'bg-[#2D2F35] text-red-400 border border-[#3E424A]'
                     }`}
                   >
                     Falhas ({selectedArchivedProject.totalFailed})
@@ -3485,7 +3485,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       projectLogFilter === 'pulado'
                         ? 'bg-amber-600 text-white font-extrabold'
-                        : 'bg-[#0A0C10] text-amber-400 border border-[#1F2229]'
+                        : 'bg-[#2D2F35] text-amber-400 border border-[#3E424A]'
                     }`}
                   >
                     Pulados ({selectedArchivedProject.totalSkipped})
@@ -3494,9 +3494,9 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </div>
 
               {/* Dispatches Table inside Archive */}
-              <div className="flex-1 overflow-y-auto custom-scrollbar border border-[#1F2229] rounded-lg">
+              <div className="flex-1 overflow-y-auto custom-scrollbar border border-[#3E424A] rounded-lg">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#0A0C10] border-b border-[#1F2229] sticky top-0 z-10 text-[10px] uppercase font-mono text-gray-400">
+                  <thead className="bg-[#2D2F35] border-b border-[#3E424A] sticky top-0 z-10 text-[10px] uppercase font-mono text-gray-400">
                     <tr>
                       <th className="py-2.5 px-3">Contato</th>
                       <th className="py-2.5 px-3">Telefone</th>
@@ -3505,16 +3505,16 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                       <th className="py-2.5 px-3 text-right">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1F2229] bg-[#15181E]">
+                  <tbody className="divide-y divide-[#3E424A] bg-[#363940]">
                     {filteredProjectLogs.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="py-8 text-center text-gray-500 italic">
+                        <td colSpan={5} className="py-8 text-center text-gray-400 italic">
                           Nenhum registro encontrado com os filtros aplicados.
                         </td>
                       </tr>
                     ) : (
                       filteredProjectLogs.map((item, idx) => (
-                        <tr key={item.id || idx} className="hover:bg-[#1F2229]/50">
+                        <tr key={item.id || idx} className="hover:bg-[#3E424A]/50">
                           <td className="py-2.5 px-3 font-bold text-white">
                             {item.contactName || 'Contato sem nome'}
                           </td>
@@ -3546,7 +3546,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </div>
 
               {/* Modal Footer */}
-              <div className="pt-3 border-t border-[#1F2229] flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <div className="pt-3 border-t border-[#3E424A] flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center space-x-2">
                   <button
                     type="button"
@@ -3652,7 +3652,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
                       downloadFileSafely(blob, `relatorio_${selectedArchivedProject.name.replace(/\s+/g, '_')}.html`);
                     }}
-                    className="bg-[#1A1D23] hover:bg-[#252830] text-gray-200 border border-[#2A2E39] font-bold text-xs uppercase px-4 py-2.5 rounded-lg transition-all flex items-center space-x-1.5 cursor-pointer"
+                    className="bg-[#3A3D45] hover:bg-[#434750] text-gray-200 border border-[#474C57] font-bold text-xs uppercase px-4 py-2.5 rounded-lg transition-all flex items-center space-x-1.5 cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5 text-[#A88B4B]" />
                     <span>Relatório HTML / PDF</span>
@@ -3684,7 +3684,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setSelectedArchivedProject(null)}
-                  className="bg-[#1A1D23] hover:bg-[#252830] text-gray-300 hover:text-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all border border-[#1F2229]"
+                  className="bg-[#3A3D45] hover:bg-[#434750] text-gray-300 hover:text-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all border border-[#3E424A]"
                 >
                   Fechar
                 </button>
@@ -3711,23 +3711,23 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
         });
 
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-            <div className="bg-[#15181E] border border-[#1F2229] rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl relative max-h-[90vh] flex flex-col">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+            <div className="bg-[#363940] border border-[#3E424A] rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl relative max-h-[90vh] flex flex-col">
               <button
                 onClick={() => setIsExclusionModalOpen(false)}
-                className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors cursor-pointer p-1 rounded-lg hover:bg-[#1A1D23]"
+                className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors cursor-pointer p-1 rounded-lg hover:bg-[#3A3D45]"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center space-x-3 border-b border-[#1F2229] pb-4 shrink-0">
+              <div className="flex items-center space-x-3 border-b border-[#3E424A] pb-4 shrink-0">
                 <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400">
                   <Trash2 className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-white flex items-center space-x-2">
                     <span>Relatório de Baixas de Contatos</span>
-                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#0A0C10] border border-[#1F2229] text-red-400">
+                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#2D2F35] border border-[#3E424A] text-red-400">
                       {exclusionStats.total} total
                     </span>
                   </h3>
@@ -3746,7 +3746,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                       exclusionModalFilter === 'all'
                         ? 'bg-[#A88B4B]/20 border-[#A88B4B] text-white'
-                        : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-white'
+                        : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-white'
                     }`}
                   >
                     Todos ({exclusionStats.total})
@@ -3757,7 +3757,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                       exclusionModalFilter === 'blocked'
                         ? 'bg-red-500/20 border-red-500 text-red-200'
-                        : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-red-300'
+                        : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-red-300'
                     }`}
                   >
                     🚫 Bloqueou ({exclusionStats.blocked})
@@ -3768,7 +3768,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                       exclusionModalFilter === 'alreadyRan'
                         ? 'bg-amber-500/20 border-amber-500 text-amber-200'
-                        : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-amber-300'
+                        : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-amber-300'
                     }`}
                   >
                     🏃 Já Correu ({exclusionStats.alreadyRan})
@@ -3779,7 +3779,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                       exclusionModalFilter === 'noZap'
                         ? 'bg-blue-500/20 border-blue-500 text-blue-200'
-                        : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-blue-300'
+                        : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-blue-300'
                     }`}
                   >
                     📵 Sem Zap ({exclusionStats.noZap})
@@ -3790,7 +3790,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     className={`p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                       exclusionModalFilter === 'deleted'
                         ? 'bg-purple-500/20 border-purple-500 text-purple-200'
-                        : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-purple-300'
+                        : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-purple-300'
                     }`}
                   >
                     🗑️ Excluídos ({exclusionStats.deleted || 0})
@@ -3804,7 +3804,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                     value={exclusionSearch}
                     onChange={(e) => setExclusionSearch(e.target.value)}
                     placeholder="Filtrar por nome, telefone ou grupo..."
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] text-white text-xs rounded-xl pl-8 pr-3 py-2 focus:outline-none focus:border-[#A88B4B]"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] text-white text-xs rounded-xl pl-8 pr-3 py-2 focus:outline-none focus:border-[#A88B4B]"
                   />
                 </div>
               </div>
@@ -3812,14 +3812,14 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               {/* Records List */}
               <div className="overflow-y-auto space-y-2 pr-1 flex-1 custom-scrollbar">
                 {filteredRecords.length === 0 ? (
-                  <div className="py-10 text-center text-gray-500 text-xs italic">
+                  <div className="py-10 text-center text-gray-400 text-xs italic">
                     Nenhum contato encontrado para esta seleção.
                   </div>
                 ) : (
                   filteredRecords.map((item) => (
                     <div
                       key={item.id}
-                      className="bg-[#0A0C10] border border-[#1F2229] p-3 rounded-xl flex items-center justify-between gap-3 hover:border-gray-700 transition-colors"
+                      className="bg-[#2D2F35] border border-[#3E424A] p-3 rounded-xl flex items-center justify-between gap-3 hover:border-gray-700 transition-colors"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center space-x-2">
@@ -3845,7 +3845,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                           {item.group && (
                             <>
                               <span>•</span>
-                              <span className="text-gray-500 font-sans truncate">{item.group}</span>
+                              <span className="text-gray-400 font-sans truncate">{item.group}</span>
                             </>
                           )}
                         </div>
@@ -3853,7 +3853,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
 
                       <div className="flex items-center space-x-3 shrink-0">
                         {item.reason === 'alreadyRan' && (
-                          <div className="flex items-center space-x-1.5 bg-[#15181E] border border-[#1F2229] p-1 rounded-lg">
+                          <div className="flex items-center space-x-1.5 bg-[#363940] border border-[#3E424A] p-1 rounded-lg">
                             <button
                               type="button"
                               onClick={() => {
@@ -3887,10 +3887,10 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                           </div>
                         )}
                         <div className="text-right shrink-0">
-                          <span className="text-[10px] text-gray-500 font-mono block">
+                          <span className="text-[10px] text-gray-400 font-mono block">
                             {new Date(item.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}
                           </span>
-                          <span className="text-[10px] text-gray-600 font-mono block">
+                          <span className="text-[10px] text-gray-400 font-mono block">
                             {new Date(item.date).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
@@ -3903,7 +3903,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                               setExclusionStats(updated);
                             }
                           }}
-                          className="p-2 rounded-xl text-gray-500 hover:text-red-400 hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-all cursor-pointer shrink-0 ml-1"
+                          className="p-2 rounded-xl text-gray-400 hover:text-red-400 hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-all cursor-pointer shrink-0 ml-1"
                           title="Excluir este contato da lista de baixas"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -3915,7 +3915,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
               </div>
 
               {/* Modal Footer */}
-              <div className="pt-3 border-t border-[#1F2229] flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <div className="pt-3 border-t border-[#3E424A] flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center space-x-2">
                   {exclusionStats.records.length > 0 && (
                     <button
@@ -3948,7 +3948,7 @@ export const HistoryView: React.FC<HistoryViewProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setIsExclusionModalOpen(false)}
-                  className="bg-[#1A1D23] hover:bg-[#252830] text-gray-300 hover:text-white px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all border border-[#1F2229] cursor-pointer"
+                  className="bg-[#3A3D45] hover:bg-[#434750] text-gray-300 hover:text-white px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all border border-[#3E424A] cursor-pointer"
                 >
                   Fechar
                 </button>

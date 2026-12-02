@@ -139,7 +139,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
   return (
     <div className="space-y-6">
       {/* Real Time Counter for Chips */}
-      <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-4 shadow-xl">
+      <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-4 shadow-xl">
         <div className="flex items-center space-x-2 mb-4">
           <Activity className="w-4 h-4 text-[#A88B4B]" />
           <h3 className="text-xs font-black text-white uppercase tracking-widest">Contador de Disparos em Tempo Real</h3>
@@ -156,8 +156,8 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
       </div>
 
       {activeCampaigns.length === 0 && (
-        <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-8 text-center space-y-3">
-          <div className="w-12 h-12 bg-[#0A0C10] text-[#A88B4B] border border-[#A88B4B]/30 rounded-full flex items-center justify-center mx-auto">
+        <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-8 text-center space-y-3">
+          <div className="w-12 h-12 bg-[#2D2F35] text-[#A88B4B] border border-[#A88B4B]/30 rounded-full flex items-center justify-center mx-auto">
             <Calendar className="w-6 h-6" />
           </div>
           <h3 className="text-lg font-serif italic text-white">Nenhum envio agendado pendente</h3>
@@ -178,66 +178,66 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div 
           onClick={() => onNavigate('contacts')}
-          className="bg-[#15181E] border border-[#1F2229] rounded-xl p-5 hover:border-[#A88B4B]/40 transition-all cursor-pointer group"
+          className="bg-[#363940] border border-[#3E424A] rounded-xl p-5 hover:border-[#A88B4B]/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-widest">Total Contatos</span>
-            <div className="p-2 rounded bg-[#0A0C10] text-[#A88B4B] border border-[#1F2229] group-hover:border-[#A88B4B]/40 transition-colors">
+            <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Total Contatos</span>
+            <div className="p-2 rounded bg-[#2D2F35] text-[#A88B4B] border border-[#3E424A] group-hover:border-[#A88B4B]/40 transition-colors">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <p className="text-3xl font-serif italic text-white mt-2">{contacts.length}</p>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-gray-400 mt-1">
             <span className="text-[#A88B4B] font-medium">{vcfContactsCount}</span> via importação rápida
           </p>
         </div>
 
         <div 
           onClick={() => onNavigate('templates')}
-          className="bg-[#15181E] border border-[#1F2229] rounded-xl p-5 hover:border-[#A88B4B]/40 transition-all cursor-pointer group"
+          className="bg-[#363940] border border-[#3E424A] rounded-xl p-5 hover:border-[#A88B4B]/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-widest">Modelos Prontos</span>
-            <div className="p-2 rounded bg-[#0A0C10] text-[#A88B4B] border border-[#1F2229] group-hover:border-[#A88B4B]/40 transition-colors">
+            <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Modelos Prontos</span>
+            <div className="p-2 rounded bg-[#2D2F35] text-[#A88B4B] border border-[#3E424A] group-hover:border-[#A88B4B]/40 transition-colors">
               <MessageSquare className="w-4 h-4" />
             </div>
           </div>
           <p className="text-3xl font-serif italic text-white mt-2">{templates.length}</p>
-          <p className="text-xs text-gray-500 mt-1">Mensagens personalizáveis</p>
+          <p className="text-xs text-gray-400 mt-1">Mensagens personalizáveis</p>
         </div>
 
         <div 
           onClick={() => onNavigate('campaigns')}
-          className="bg-[#15181E] border border-[#1F2229] rounded-xl p-5 hover:border-[#A88B4B]/40 transition-all cursor-pointer group"
+          className="bg-[#363940] border border-[#3E424A] rounded-xl p-5 hover:border-[#A88B4B]/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-widest">Agendados</span>
-            <div className="p-2 rounded bg-[#0A0C10] text-[#A88B4B] border border-[#1F2229] group-hover:border-[#A88B4B]/40 transition-colors">
+            <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Agendados</span>
+            <div className="p-2 rounded bg-[#2D2F35] text-[#A88B4B] border border-[#3E424A] group-hover:border-[#A88B4B]/40 transition-colors">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <p className="text-3xl font-serif italic text-white mt-2">{activeCampaigns.length}</p>
-          <p className="text-xs text-gray-500 mt-1">Campanhas ativas</p>
+          <p className="text-xs text-gray-400 mt-1">Campanhas ativas</p>
         </div>
 
         <div 
           onClick={() => onNavigate('history')}
-          className="bg-[#15181E] border border-[#1F2229] rounded-xl p-5 hover:border-[#A88B4B]/40 transition-all cursor-pointer group"
+          className="bg-[#363940] border border-[#3E424A] rounded-xl p-5 hover:border-[#A88B4B]/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-widest">Enviadas</span>
-            <div className="p-2 rounded bg-[#0A0C10] text-emerald-400 border border-[#1F2229] group-hover:border-emerald-500/40 transition-colors">
+            <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Enviadas</span>
+            <div className="p-2 rounded bg-[#2D2F35] text-emerald-400 border border-[#3E424A] group-hover:border-emerald-500/40 transition-colors">
               <Send className="w-4 h-4" />
             </div>
           </div>
           <p className="text-3xl font-serif italic text-white mt-2">{totalSent}</p>
-          <p className="text-xs text-gray-500 mt-1">Total disparado com sucesso</p>
+          <p className="text-xs text-gray-400 mt-1">Total disparado com sucesso</p>
         </div>
       </div>
 
       {/* Contador de Baixas e Exclusões para Relatórios */}
-      <div className="bg-[#15181E] border border-[#1F2229] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-xl transition-all">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1F2229] pb-3 mb-3">
+      <div className="bg-[#363940] border border-[#3E424A] hover:border-[#A88B4B]/30 rounded-xl p-4 shadow-xl transition-all">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#3E424A] pb-3 mb-3">
           <div className="flex items-center space-x-2">
             <Trash2 className="w-4 h-4 text-red-400" />
             <h3 className="text-xs font-black text-white uppercase tracking-widest">
@@ -256,7 +256,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div 
             onClick={() => onNavigate('history')}
-            className="bg-[#0A0C10] border border-red-500/20 hover:border-red-500/50 p-3 rounded-lg flex items-center justify-between cursor-pointer transition-colors group"
+            className="bg-[#2D2F35] border border-red-500/20 hover:border-red-500/50 p-3 rounded-lg flex items-center justify-between cursor-pointer transition-colors group"
           >
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block group-hover:text-red-300">Me Bloqueou</span>
@@ -267,7 +267,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
 
           <div 
             onClick={() => onNavigate('history')}
-            className="bg-[#0A0C10] border border-amber-500/20 hover:border-amber-500/50 p-3 rounded-lg flex flex-col justify-between cursor-pointer transition-colors group space-y-2"
+            className="bg-[#2D2F35] border border-amber-500/20 hover:border-amber-500/50 p-3 rounded-lg flex flex-col justify-between cursor-pointer transition-colors group space-y-2"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -276,7 +276,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
               </div>
               <span className="text-sm">🏃</span>
             </div>
-            <div className="pt-2 border-t border-[#1F2229] grid grid-cols-2 gap-1 text-[10px] font-mono">
+            <div className="pt-2 border-t border-[#3E424A] grid grid-cols-2 gap-1 text-[10px] font-mono">
               <div className="text-emerald-400">&lt;30d: <strong>{exclusionStats.lessThan30 || 0}</strong> (R$ {(exclusionStats.lessThan30 || 0) * 30})</div>
               <div className="text-amber-300 text-right">&gt;30d: <strong>{exclusionStats.moreThan30 || 0}</strong> (R$ {(exclusionStats.moreThan30 || 0) * 50})</div>
             </div>
@@ -284,7 +284,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
 
           <div 
             onClick={() => onNavigate('history')}
-            className="bg-[#0A0C10] border border-blue-500/20 hover:border-blue-500/50 p-3 rounded-lg flex items-center justify-between cursor-pointer transition-colors group"
+            className="bg-[#2D2F35] border border-blue-500/20 hover:border-blue-500/50 p-3 rounded-lg flex items-center justify-between cursor-pointer transition-colors group"
           >
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block group-hover:text-blue-300">Excluir sem Zap</span>
@@ -297,7 +297,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
         {/* Total Earnings Banner */}
         <div 
           onClick={() => onNavigate('history')}
-          className="mt-3 p-3 rounded-lg bg-gradient-to-r from-emerald-950/40 via-[#0A0C10] to-[#0A0C10] border border-emerald-500/30 flex items-center justify-between cursor-pointer hover:border-emerald-500/60 transition-all"
+          className="mt-3 p-3 rounded-lg bg-gradient-to-r from-emerald-950/40 via-[#2D2F35] to-[#2D2F35] border border-emerald-500/30 flex items-center justify-between cursor-pointer hover:border-emerald-500/60 transition-all"
         >
           <div className="flex items-center space-x-2.5">
             <span className="text-base">💵</span>
@@ -315,15 +315,15 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
         </div>
       </div>
 
-      <div className="bg-[#15181E] border border-[#1F2229] rounded-xl overflow-hidden shadow-xl">
-        <div className="p-5 border-b border-[#1F2229] flex items-center justify-between bg-[#0F1115]">
+      <div className="bg-[#363940] border border-[#3E424A] rounded-xl overflow-hidden shadow-xl">
+        <div className="p-5 border-b border-[#3E424A] flex items-center justify-between bg-[#313339]">
           <div className="flex items-center space-x-2">
             <Calendar className="w-4 h-4 text-[#A88B4B]" />
             <h3 className="font-serif italic text-white text-lg">Todos os Agendamentos ({campaigns.length})</h3>
           </div>
           <button
             onClick={() => onNavigate('campaigns')}
-            className="text-xs text-[#A88B4B] hover:text-[#C5A968] font-bold uppercase tracking-wider flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B]/40 transition-all cursor-pointer shadow-sm"
+            className="text-xs text-[#A88B4B] hover:text-[#C5A968] font-bold uppercase tracking-wider flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B]/40 transition-all cursor-pointer shadow-sm"
           >
             <span>Ver Todos</span>
             <ArrowRight className="w-4 h-4" />
@@ -331,11 +331,11 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
         </div>
 
         {sortedCampaigns.length === 0 ? (
-          <div className="p-8 text-center text-gray-500 text-xs">
+          <div className="p-8 text-center text-gray-400 text-xs">
             Nenhuma campanha cadastrada até o momento.
           </div>
         ) : (
-          <div className="p-5 flex flex-col gap-5 bg-[#0F1115]/40">
+          <div className="p-5 flex flex-col gap-5 bg-[#313339]/40">
             {sortedCampaigns.map((camp, index) => {
               const total = camp.contactIds.length;
               const sent = camp.progress?.sent || 0;
@@ -347,13 +347,13 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
                   key={camp.id} 
                   onDoubleClick={() => onEditCampaign(camp)}
                   title="Clique 2 vezes para editar este agendamento"
-                  className="p-5 bg-[#15181E] border border-[#1F2229] hover:border-opacity-100 rounded-2xl transition-all duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-5 cursor-pointer select-none group shadow-lg"
+                  className="p-5 bg-[#363940] border border-[#3E424A] hover:border-opacity-100 rounded-2xl transition-all duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-5 cursor-pointer select-none group shadow-lg"
                   style={{ borderLeft: `6px solid ${chipColor}` }}
                 >
                   <div className="space-y-2 flex-1">
                     <div className="flex items-center space-x-2.5 flex-wrap gap-y-1">
                       <span 
-                        className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0A0C10] border text-xs font-mono"
+                        className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#2D2F35] border text-xs font-mono"
                         style={{ borderColor: `${chipColor}33`, color: chipColor }}
                       >
                         #{index + 1}
@@ -377,11 +377,11 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
                       </span>
                     </div>
 
-                    <p className="text-xs text-gray-400 line-clamp-1 italic bg-[#0A0C10]/40 p-2.5 rounded-lg border border-[#1F2229]/40">
+                    <p className="text-xs text-gray-400 line-clamp-1 italic bg-[#2D2F35]/40 p-2.5 rounded-lg border border-[#3E424A]/40">
                       "{camp.templateContent}"
                     </p>
 
-                    <div className="flex items-center space-x-4 text-[11px] text-gray-500 pt-1 flex-wrap gap-y-1">
+                    <div className="flex items-center space-x-4 text-[11px] text-gray-400 pt-1 flex-wrap gap-y-1">
                       <span>Horário: <strong className="text-gray-300 font-mono">{new Date(camp.scheduledAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</strong></span>
                       <span>Destinatários: <strong className="text-gray-300">{total} contatos</strong></span>
                       <span>Enviadas: <strong className="text-emerald-400">{sent}</strong></span>
@@ -407,7 +407,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
                                 onDeleteCampaign(camp.id, false); // Only campaign
                                 setDeletingId(null);
                               }}
-                              className="h-10 bg-[#1A1D23] hover:bg-[#2A2E39] text-gray-200 border border-[#2A2E39] rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center justify-center shadow"
+                              className="h-10 bg-[#3A3D45] hover:bg-[#474C57] text-gray-200 border border-[#474C57] rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center justify-center shadow"
                             >
                               Excluir apenas agendamento
                             </button>
@@ -426,7 +426,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
                                 e.stopPropagation();
                                 setDeletingId(null);
                               }}
-                              className="h-10 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-400 border border-[#2A2E39] rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center justify-center shadow"
+                              className="h-10 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-400 border border-[#474C57] rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center justify-center shadow"
                             >
                               Não, cancelar
                             </button>
@@ -439,7 +439,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
                             <span>Progresso</span>
                             <span className="font-bold" style={{ color: chipColor }}>{sent}/{total} ({percent}%)</span>
                           </div>
-                          <div className="w-full bg-[#0A0C10] h-2.5 rounded-full overflow-hidden border border-[#1F2229]">
+                          <div className="w-full bg-[#2D2F35] h-2.5 rounded-full overflow-hidden border border-[#3E424A]">
                             <div
                               className="h-full transition-all duration-300 rounded-full"
                               style={{ width: `${percent}%`, backgroundColor: chipColor }}
@@ -454,7 +454,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
                                 e.stopPropagation();
                                 onAdvanceCampaign(camp.id, 60);
                               }}
-                              className="h-11 px-3 bg-[#0A0C10] hover:bg-[#1A1D23] border border-[#1F2229] rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 cursor-pointer"
+                              className="h-11 px-3 bg-[#2D2F35] hover:bg-[#3A3D45] border border-[#3E424A] rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 cursor-pointer"
                               style={{ borderColor: `${chipColor}33`, color: chipColor }}
                               title="Adiantar envio em 1 hora (este e agendamentos subsequentes)"
                             >
@@ -465,7 +465,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
 
                           <button
                             onClick={() => onEditCampaign(camp)}
-                            className="h-11 px-3 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-200 border border-[#1F2229] rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 cursor-pointer"
+                            className="h-11 px-3 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-200 border border-[#3E424A] rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 cursor-pointer"
                             title="Editar Agendamento (ou clique 2 vezes no item)"
                           >
                             <Edit3 className="w-4 h-4 text-gray-400" />
@@ -488,7 +488,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo(({
                               e.stopPropagation(); 
                               setDeletingId(camp.id); 
                             }}
-                            className="h-11 px-3 text-gray-400 hover:text-red-400 bg-[#0A0C10] hover:bg-red-950/30 border border-[#1F2229] hover:border-red-500/40 rounded-xl transition-all flex items-center justify-center shadow-sm active:scale-95 cursor-pointer"
+                            className="h-11 px-3 text-gray-400 hover:text-red-400 bg-[#2D2F35] hover:bg-red-950/30 border border-[#3E424A] hover:border-red-500/40 rounded-xl transition-all flex items-center justify-center shadow-sm active:scale-95 cursor-pointer"
                             title="Excluir Agendamento"
                           >
                             <Trash2 className="w-4 h-4 text-red-400" />

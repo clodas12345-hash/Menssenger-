@@ -164,13 +164,13 @@ export const BackupDownloadModal: React.FC<BackupDownloadModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="bg-[#111318] border border-[#A88B4B]/40 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-gray-100 relative overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/65 backdrop-blur-md animate-fade-in">
+      <div className="bg-[#32353B] border border-[#A88B4B]/40 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-gray-100 relative overflow-hidden flex flex-col">
         {/* Glow Header */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-600 via-[#D4AF37] to-amber-500" />
 
         {/* Modal Top */}
-        <div className="flex items-start justify-between pb-3 border-b border-[#1F2229]">
+        <div className="flex items-start justify-between pb-3 border-b border-[#3E424A]">
           <div className="flex items-center space-x-3">
             <div className="p-3 bg-[#A88B4B]/15 border border-[#A88B4B]/40 rounded-xl text-[#D4AF37]">
               <Download className="w-6 h-6" />
@@ -186,7 +186,7 @@ export const BackupDownloadModal: React.FC<BackupDownloadModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#1F2229] transition-colors"
+            className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#3E424A] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -200,28 +200,28 @@ export const BackupDownloadModal: React.FC<BackupDownloadModalProps> = ({
         )}
 
         {/* Resumo do Conteúdo do Backup */}
-        <div className="bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 space-y-2.5">
+        <div className="bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-semibold text-gray-300">
             <span className="flex items-center space-x-1.5 text-[#D4AF37]">
               <ShieldCheck className="w-4 h-4" />
               <span>Itens Inclusos no Backup:</span>
             </span>
-            <span className="text-[10px] bg-[#1F2229] px-2 py-0.5 rounded text-gray-400">Versão 2.0-full</span>
+            <span className="text-[10px] bg-[#3E424A] px-2 py-0.5 rounded text-gray-400">Versão 2.0-full</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-            <div className="bg-[#15181E] border border-[#232732] p-2 rounded-lg">
+            <div className="bg-[#363940] border border-[#424651] p-2 rounded-lg">
               <div className="text-[#D4AF37] font-bold text-sm">{contactsCount}</div>
               <div className="text-[11px] text-gray-400">Contatos</div>
             </div>
-            <div className="bg-[#15181E] border border-[#232732] p-2 rounded-lg">
+            <div className="bg-[#363940] border border-[#424651] p-2 rounded-lg">
               <div className="text-[#D4AF37] font-bold text-sm">{logsCount}</div>
               <div className="text-[11px] text-gray-400">Histórico</div>
             </div>
-            <div className="bg-[#15181E] border border-[#232732] p-2 rounded-lg">
+            <div className="bg-[#363940] border border-[#424651] p-2 rounded-lg">
               <div className="text-[#D4AF37] font-bold text-sm">{campaignsCount}</div>
               <div className="text-[11px] text-gray-400">Campanhas</div>
             </div>
-            <div className="bg-[#15181E] border border-[#232732] p-2 rounded-lg">
+            <div className="bg-[#363940] border border-[#424651] p-2 rounded-lg">
               <div className="text-[#D4AF37] font-bold text-sm">{templatesCount}</div>
               <div className="text-[11px] text-gray-400">Modelos</div>
             </div>
@@ -239,7 +239,7 @@ export const BackupDownloadModal: React.FC<BackupDownloadModalProps> = ({
               type="text"
               value={fileName}
               onChange={(e) => setFileName(e.target.value)}
-              className="w-full bg-[#0A0C10] border border-[#2A2E39] focus:border-[#D4AF37] rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none transition-colors"
+              className="w-full bg-[#2D2F35] border border-[#474C57] focus:border-[#D4AF37] rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none transition-colors"
               placeholder="Backup_Mensseger_DD_MM_AAAA.json"
             />
           </div>
@@ -259,10 +259,10 @@ export const BackupDownloadModal: React.FC<BackupDownloadModalProps> = ({
                   className={`flex items-start space-x-3 p-3 rounded-xl border text-left transition-all ${
                     saveLocation === 'prompt'
                       ? 'bg-[#A88B4B]/15 border-[#D4AF37] text-white shadow-sm'
-                      : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-gray-200 hover:border-[#2A2E39]'
+                      : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-gray-200 hover:border-[#474C57]'
                   }`}
                 >
-                  <FolderDown className={`w-5 h-5 shrink-0 mt-0.5 ${saveLocation === 'prompt' ? 'text-[#D4AF37]' : 'text-gray-500'}`} />
+                  <FolderDown className={`w-5 h-5 shrink-0 mt-0.5 ${saveLocation === 'prompt' ? 'text-[#D4AF37]' : 'text-gray-400'}`} />
                   <div>
                     <div className="text-xs font-bold text-white flex items-center space-x-1.5">
                       <span>Escolher Pasta no Computador (Salvar Como...)</span>
@@ -280,10 +280,10 @@ export const BackupDownloadModal: React.FC<BackupDownloadModalProps> = ({
                   className={`flex items-start space-x-3 p-3 rounded-xl border text-left transition-all ${
                     saveLocation === 'downloads'
                       ? 'bg-[#A88B4B]/15 border-[#D4AF37] text-white shadow-sm'
-                      : 'bg-[#0A0C10] border-[#1F2229] text-gray-400 hover:text-gray-200 hover:border-[#2A2E39]'
+                      : 'bg-[#2D2F35] border-[#3E424A] text-gray-400 hover:text-gray-200 hover:border-[#474C57]'
                   }`}
                 >
-                  <HardDrive className={`w-5 h-5 shrink-0 mt-0.5 ${saveLocation === 'downloads' ? 'text-[#D4AF37]' : 'text-gray-500'}`} />
+                  <HardDrive className={`w-5 h-5 shrink-0 mt-0.5 ${saveLocation === 'downloads' ? 'text-[#D4AF37]' : 'text-gray-400'}`} />
                   <div>
                     <div className="text-xs font-bold text-white flex items-center space-x-1.5">
                       <span>Pasta Padrão de Downloads</span>
@@ -317,7 +317,7 @@ export const BackupDownloadModal: React.FC<BackupDownloadModalProps> = ({
             type="button"
             onClick={onClose}
             disabled={isProcessing}
-            className="flex-1 py-2.5 px-4 rounded-xl border border-[#232732] hover:bg-[#1A1D25] text-xs font-bold text-gray-300 transition-colors cursor-pointer"
+            className="flex-1 py-2.5 px-4 rounded-xl border border-[#424651] hover:bg-[#3A3D46] text-xs font-bold text-gray-300 transition-colors cursor-pointer"
           >
             Cancelar
           </button>

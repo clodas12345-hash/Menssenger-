@@ -30,8 +30,8 @@ export const RuleViolationModal: React.FC<RuleViolationModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-[#12151C] border border-[#A88B4B]/40 rounded-xl max-w-lg max-h-[90vh] overflow-y-auto w-full p-4 sm:p-6 shadow-2xl relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4 animate-in fade-in duration-200">
+      <div className="bg-[#33373F] border border-[#A88B4B]/40 rounded-xl max-w-lg max-h-[90vh] overflow-y-auto w-full p-4 sm:p-6 shadow-2xl relative">
         
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-[#A88B4B] to-amber-600" />
 
@@ -42,20 +42,20 @@ export const RuleViolationModal: React.FC<RuleViolationModalProps> = ({
           <div className="flex-1">
             <h3 className="text-base font-bold text-white tracking-wide mb-1 flex items-center justify-between">
               <span>{title}</span>
-              <button onClick={handleCancel} className="text-gray-500 hover:text-white transition-colors">
+              <button onClick={handleCancel} className="text-gray-400 hover:text-white transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </h3>
-            <div className="text-xs sm:text-sm text-gray-300 mt-2 space-y-2 whitespace-pre-line leading-relaxed bg-[#181B22] p-3.5 rounded-lg border border-[#1F2229]">
+            <div className="text-xs sm:text-sm text-gray-300 mt-2 space-y-2 whitespace-pre-line leading-relaxed bg-[#383C44] p-3.5 rounded-lg border border-[#3E424A]">
               {message}
             </div>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-3 pt-3 border-t border-[#1F2229]">
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-3 pt-3 border-t border-[#3E424A]">
           <button
             onClick={handleCancel}
-            className="w-full sm:w-auto bg-[#1A1D23] hover:bg-[#252830] text-gray-400 hover:text-white px-4 py-2.5 rounded font-semibold text-xs uppercase tracking-wider transition-all border border-[#1F2229]"
+            className="w-full sm:w-auto bg-[#3A3D45] hover:bg-[#434750] text-gray-400 hover:text-white px-4 py-2.5 rounded font-semibold text-xs uppercase tracking-wider transition-all border border-[#3E424A]"
           >
             Cancelar Envio
           </button>

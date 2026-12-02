@@ -6,7 +6,7 @@
     max-width: 100%;
     overflow-x: hidden;
     overflow-y: auto;
-    background-color: #1E283F;
+    background-color: #3A496B;
     color: #F3F4F6;
     color-scheme: dark;
     margin: 0;
@@ -20,7 +20,7 @@
     max-width: 100%;
     min-height: 100vh;
     overflow-x: hidden;
-    background-color: #1E283F;
+    background-color: #3A496B;
     color: #F3F4F6;
     color-scheme: dark;
     margin: 0;
@@ -34,7 +34,7 @@
   #root {
     width: 100%;
     min-height: 100vh;
-    background-color: #1E283F;
+    background-color: #3A496B;
     margin: 0;
     padding: 0;
     display: flex;

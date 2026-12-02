@@ -83,12 +83,12 @@ const TemplateCard: React.FC<TemplateCardProps> = React.memo(({
   return (
     <div
       id={`template-card-${tmpl.id}`}
-      className={`bg-[#15181E] border rounded-xl p-5 transition-all flex flex-col justify-between space-y-4 shadow-xl group ${
+      className={`bg-[#363940] border rounded-xl p-5 transition-all flex flex-col justify-between space-y-4 shadow-xl group ${
         isHighlighted
           ? 'border-purple-400 ring-2 ring-purple-400 shadow-2xl shadow-purple-500/40 animate-pulse'
           : isSelected
-          ? 'border-amber-500/80 ring-1 ring-amber-500/50 bg-[#15181E]/90'
-          : 'border-[#1F2229] hover:border-[#A88B4B]/40'
+          ? 'border-amber-500/80 ring-1 ring-amber-500/50 bg-[#363940]/90'
+          : 'border-[#3E424A] hover:border-[#A88B4B]/40'
       }`}
     >
       <div className="space-y-3">
@@ -103,7 +103,7 @@ const TemplateCard: React.FC<TemplateCardProps> = React.memo(({
           </div>
         </div>
 
-        <div className="bg-[#0A0C10] p-3.5 rounded-lg border border-[#1F2229] group-hover:border-[#1F2229]/80 transition-all">
+        <div className="bg-[#2D2F35] p-3.5 rounded-lg border border-[#3E424A] group-hover:border-[#3E424A]/80 transition-all">
           <p className="text-xs text-gray-300 font-mono whitespace-pre-wrap leading-relaxed">
             {tmpl.content}
           </p>
@@ -120,7 +120,7 @@ const TemplateCard: React.FC<TemplateCardProps> = React.memo(({
         </div>
 
         {tmpl.variations && tmpl.variations.length > 0 ? (
-          <div className="bg-[#0A0C10] border border-purple-500/30 rounded-xl p-3 space-y-2.5">
+          <div className="bg-[#2D2F35] border border-purple-500/30 rounded-xl p-3 space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-1.5">
                 <span className="bg-purple-500/10 text-purple-400 text-[10px] px-2 py-0.5 rounded font-bold border border-purple-500/30 flex items-center space-x-1">
@@ -158,7 +158,7 @@ const TemplateCard: React.FC<TemplateCardProps> = React.memo(({
                   const renderedVar = replaceTemplateVariables(vText, sampleContact);
                   const varCopyId = `${tmpl.id}_var_${vIdx}`;
                   return (
-                    <div key={vIdx} className="bg-[#15181E] border border-[#1F2229] p-3 rounded-lg space-y-2">
+                    <div key={vIdx} className="bg-[#363940] border border-[#3E424A] p-3 rounded-lg space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] text-purple-400 font-bold uppercase tracking-wider">
                           Variação {vIdx + 1}
@@ -182,7 +182,7 @@ const TemplateCard: React.FC<TemplateCardProps> = React.memo(({
                               const newVars = tmpl.variations!.filter((_, i) => i !== vIdx);
                               onUpdateTemplate({ ...tmpl, variations: newVars });
                             }}
-                            className="text-gray-500 hover:text-red-400 p-0.5"
+                            className="text-gray-400 hover:text-red-400 p-0.5"
                             title="Excluir esta variação"
                           >
                             <Trash2 className="w-3 h-3" />
@@ -202,7 +202,7 @@ const TemplateCard: React.FC<TemplateCardProps> = React.memo(({
             )}
           </div>
         ) : (
-          <div className="flex items-center justify-between text-[10px] text-gray-500 pt-1">
+          <div className="flex items-center justify-between text-[10px] text-gray-400 pt-1">
             <span>Sem variações extras cadastradas</span>
             <button
               type="button"
@@ -216,14 +216,14 @@ const TemplateCard: React.FC<TemplateCardProps> = React.memo(({
         )}
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-[#1F2229]">
+      <div className="flex items-center justify-between pt-2 border-t border-[#3E424A]">
         <div className="flex items-center space-x-2">
-          <label className="flex items-center space-x-1.5 cursor-pointer bg-[#0A0C10] px-2 py-1 rounded-lg border border-[#1F2229] hover:border-amber-400/50">
+          <label className="flex items-center space-x-1.5 cursor-pointer bg-[#2D2F35] px-2 py-1 rounded-lg border border-[#3E424A] hover:border-amber-400/50">
             <input
               type="checkbox"
               checked={isSelected}
               onChange={() => onToggleSelect(tmpl.id)}
-              className="w-3.5 h-3.5 rounded text-amber-500 focus:ring-amber-400 bg-[#0A0C10] border-[#1F2229]"
+              className="w-3.5 h-3.5 rounded text-amber-500 focus:ring-amber-400 bg-[#2D2F35] border-[#3E424A]"
             />
             <span className="text-[10px] text-amber-400 font-bold" title="Selecionar mensagem para envio combinado ou sorteio aleatório">Selecionar</span>
           </label>
@@ -267,7 +267,7 @@ const TemplateCard: React.FC<TemplateCardProps> = React.memo(({
               <button
                 type="button"
                 onClick={() => setIsDeleting(false)}
-                className="px-3.5 py-1.5 min-h-[36px] bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-200 rounded-lg text-xs font-bold border border-[#1F2229] transition-all cursor-pointer active:scale-95"
+                className="px-3.5 py-1.5 min-h-[36px] bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-200 rounded-lg text-xs font-bold border border-[#3E424A] transition-all cursor-pointer active:scale-95"
               >
                 Não
               </button>
@@ -864,7 +864,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
   return (
     <div className="space-y-6">
       {/* Top Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#15181E] border border-[#1F2229] p-6 rounded-xl shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#363940] border border-[#3E424A] p-6 rounded-xl shadow-xl">
         <div>
           <h2 className="text-2xl font-serif italic text-white flex items-center space-x-2">
             <MessageSquare className="w-6 h-6 text-[#A88B4B]" />
@@ -878,7 +878,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => handleSelectRandomTemplate()}
-            className="bg-[#0A0C10] hover:bg-purple-950/50 text-purple-300 hover:text-white border border-purple-500/40 px-3.5 py-2 rounded-xl font-bold text-xs uppercase tracking-widest transition-all flex items-center space-x-2 shadow-md cursor-pointer"
+            className="bg-[#2D2F35] hover:bg-purple-950/50 text-purple-300 hover:text-white border border-purple-500/40 px-3.5 py-2 rounded-xl font-bold text-xs uppercase tracking-widest transition-all flex items-center space-x-2 shadow-md cursor-pointer"
             title="Sortear e selecionar uma mensagem aleatória dentre as criadas"
           >
             <Sparkles className="w-4 h-4 text-purple-400" />
@@ -895,7 +895,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
 
           <button
             onClick={onOpenAiModal}
-            className="bg-[#0A0C10] hover:bg-[#1A1D23] text-purple-400 border border-purple-500/30 px-3.5 py-2 rounded font-bold text-xs uppercase tracking-widest transition-all flex items-center space-x-2"
+            className="bg-[#2D2F35] hover:bg-[#3A3D45] text-purple-400 border border-purple-500/30 px-3.5 py-2 rounded font-bold text-xs uppercase tracking-widest transition-all flex items-center space-x-2"
           >
             <Sparkles className="w-4 h-4 text-purple-400" />
             <span>Gerar com IA</span>
@@ -914,8 +914,8 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* SIDEBAR: TOPICS LIST */}
         <div className="lg:col-span-3 space-y-4">
-          <div className="bg-[#15181E] border border-[#1F2229] rounded-xl overflow-hidden shadow-xl">
-            <div className="bg-[#0A0C10] border-b border-[#1F2229] px-4 py-3 flex items-center justify-between">
+          <div className="bg-[#363940] border border-[#3E424A] rounded-xl overflow-hidden shadow-xl">
+            <div className="bg-[#2D2F35] border-b border-[#3E424A] px-4 py-3 flex items-center justify-between">
               <span className="text-[10px] font-black text-[#A88B4B] uppercase tracking-widest flex items-center space-x-2">
                 <ListFilter className="w-3.5 h-3.5" />
                 <span>Tópicos</span>
@@ -931,14 +931,14 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs transition-all ${
                   activeTopic === null
                     ? 'bg-[#A88B4B] text-[#0A0C10] font-bold shadow-lg shadow-[#A88B4B]/10'
-                    : 'text-gray-400 hover:bg-[#1A1D23] hover:text-white'
+                    : 'text-gray-400 hover:bg-[#3A3D45] hover:text-white'
                 }`}
               >
                 <div className="flex items-center space-x-2">
                   <MessageSquare className={`w-3.5 h-3.5 ${activeTopic === null ? 'text-[#0A0C10]' : 'text-[#A88B4B]'}`} />
                   <span>Todos os Modelos</span>
                 </div>
-                <span className={`text-[10px] ${activeTopic === null ? 'bg-[#0A0C10]/20' : 'bg-[#0A0C10]'} px-1.5 py-0.5 rounded min-w-[20px] text-center`}>
+                <span className={`text-[10px] ${activeTopic === null ? 'bg-[#2D2F35]/20' : 'bg-[#2D2F35]'} px-1.5 py-0.5 rounded min-w-[20px] text-center`}>
                   {vehicleFilteredTemplates.length}
                 </span>
               </button>
@@ -952,7 +952,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                     className={`group/topic flex items-center justify-between rounded-lg transition-all p-1 ${
                       isActive
                         ? 'bg-[#A88B4B] shadow-md shadow-[#A88B4B]/10'
-                        : 'hover:bg-[#1A1D23] bg-[#111318] border border-[#1F2229]/60'
+                        : 'hover:bg-[#3A3D45] bg-[#32353B] border border-[#3E424A]/60'
                     }`}
                   >
                     <button
@@ -963,7 +963,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                       <div className="flex items-center space-x-2 min-w-0 mr-1.5">
                         <div
                           className={`w-2 h-2 rounded-full shrink-0 ${
-                            isActive ? 'bg-[#0A0C10]' : 'bg-[#A88B4B]'
+                            isActive ? 'bg-[#2D2F35]' : 'bg-[#A88B4B]'
                           }`}
                         />
                         <span
@@ -976,7 +976,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                       </div>
                       <span
                         className={`text-[10px] font-bold ${
-                          isActive ? 'bg-[#0A0C10]/25 text-[#0A0C10]' : 'bg-[#0A0C10] text-gray-400 border border-[#1F2229]'
+                          isActive ? 'bg-[#2D2F35]/25 text-[#0A0C10]' : 'bg-[#2D2F35] text-gray-400 border border-[#3E424A]'
                         } px-1.5 py-0.5 rounded shrink-0 min-w-[20px] text-center`}
                       >
                         {count}
@@ -996,7 +996,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                         }}
                         className={`p-2 rounded-md transition-all flex items-center justify-center cursor-pointer ${
                           isActive
-                            ? 'text-[#0A0C10] hover:bg-[#0A0C10]/20'
+                            ? 'text-[#0A0C10] hover:bg-[#2D2F35]/20'
                             : 'text-amber-400 hover:text-white hover:bg-amber-500/30 bg-amber-500/10 border border-amber-500/20'
                         }`}
                         title={`Agendar campanha "${cat}" com escolha aleatória`}
@@ -1015,7 +1015,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                         }}
                         className={`p-2 rounded-md transition-all flex items-center justify-center cursor-pointer ${
                           isActive
-                            ? 'text-[#0A0C10] hover:bg-[#0A0C10]/20'
+                            ? 'text-[#0A0C10] hover:bg-[#2D2F35]/20'
                             : 'text-blue-400 hover:text-white hover:bg-blue-500/30 bg-blue-500/10 border border-blue-500/20'
                         }`}
                         title={`Editar nome do tópico "${cat}"`}
@@ -1034,7 +1034,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                               e.stopPropagation();
                               setTopicToDeleteInline(null);
                             }}
-                            className="px-2 py-1 bg-[#0A0C10] hover:bg-[#1A1D23] text-gray-300 rounded text-xs font-bold cursor-pointer"
+                            className="px-2 py-1 bg-[#2D2F35] hover:bg-[#3A3D45] text-gray-300 rounded text-xs font-bold cursor-pointer"
                           >
                             Não
                           </button>
@@ -1080,9 +1080,9 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
         {/* MAIN CONTENT: TEMPLATES LIST */}
         <div className="lg:col-span-9 space-y-6">
           {/* Navigation & Search Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#15181E] border border-[#1F2229] p-3 rounded-xl shadow-lg">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#363940] border border-[#3E424A] p-3 rounded-xl shadow-lg">
             <div className="flex items-center space-x-2 flex-wrap gap-2">
-              <div className="bg-[#0A0C10] border border-[#1F2229] px-4 py-2 rounded text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center space-x-2">
+              <div className="bg-[#2D2F35] border border-[#3E424A] px-4 py-2 rounded text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center space-x-2">
                 <Star className="w-4 h-4 text-[#A88B4B]" />
                 <span>{activeTopic || 'Todas as Mensagens'}</span>
               </div>
@@ -1118,14 +1118,14 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Pesquisar por título ou conteúdo..."
-                className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-lg pl-10 pr-4 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] placeholder-gray-500 font-medium"
+                className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-lg pl-10 pr-4 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#A88B4B] placeholder-gray-400 font-medium"
               />
             </div>
           </div>
 
           {/* MULTI-SELECT FLOATING ACTION BAR FOR COMBINED SENDING OR RANDOM DISPATCH */}
           {selectedTemplateIds.length > 0 && (
-            <div className="bg-gradient-to-r from-amber-500/20 via-[#15181E] to-purple-500/20 border-2 border-amber-500/60 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 sticky top-4 z-40 shadow-2xl backdrop-blur-md">
+            <div className="bg-gradient-to-r from-amber-500/20 via-[#363940] to-purple-500/20 border-2 border-amber-500/60 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 sticky top-4 z-40 shadow-2xl backdrop-blur-md">
               <div className="flex items-center space-x-2">
                 <span className="bg-amber-500 text-[#0A0C10] font-black text-xs px-2.5 py-1 rounded-lg">
                   {selectedTemplateIds.length} selecionada(s)
@@ -1189,7 +1189,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                     setCopiedId('combined');
                     setTimeout(() => setCopiedId(null), 2000);
                   }}
-                  className="bg-[#0A0C10] hover:bg-[#1F2229] text-amber-400 border border-amber-500/30 px-3 py-2 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                  className="bg-[#2D2F35] hover:bg-[#3E424A] text-amber-400 border border-amber-500/30 px-3 py-2 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
                 >
                   {copiedId === 'combined' ? 'Copiadas Combinadas!' : 'Copiar Juntas'}
                 </button>
@@ -1197,7 +1197,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setSelectedTemplateIds([])}
-                  className="bg-[#0A0C10] hover:bg-red-500/20 text-gray-300 hover:text-red-300 px-3 py-2 rounded-xl font-bold text-xs border border-[#1F2229] cursor-pointer"
+                  className="bg-[#2D2F35] hover:bg-red-500/20 text-gray-300 hover:text-red-300 px-3 py-2 rounded-xl font-bold text-xs border border-[#3E424A] cursor-pointer"
                 >
                   Limpar
                 </button>
@@ -1212,7 +1212,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                 <div className="flex items-center space-x-3 px-1">
                   <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#A88B4B]/30 to-transparent" />
                   {editingTopic && editingTopic.oldName.trim().toLowerCase() === category.trim().toLowerCase() ? (
-                    <div className="flex items-center space-x-2 px-3 py-1.5 bg-[#15181E] border border-[#A88B4B] rounded-xl shadow-lg">
+                    <div className="flex items-center space-x-2 px-3 py-1.5 bg-[#363940] border border-[#A88B4B] rounded-xl shadow-lg">
                       <input
                         type="text"
                         value={editingTopic.currentName}
@@ -1227,7 +1227,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                         }}
                         autoFocus
                         placeholder="Nome do tópico..."
-                        className="bg-[#0A0C10] border border-[#2A2D35] rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-[#A88B4B] min-w-[200px]"
+                        className="bg-[#2D2F35] border border-[#474B54] rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-[#A88B4B] min-w-[200px]"
                       />
                       <button
                         type="button"
@@ -1241,7 +1241,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                       <button
                         type="button"
                         onClick={() => setEditingTopic(null)}
-                        className="p-1.5 bg-[#1F2229] hover:bg-[#2A2D35] text-gray-400 hover:text-white rounded-lg transition-all"
+                        className="p-1.5 bg-[#3E424A] hover:bg-[#474B54] text-gray-400 hover:text-white rounded-lg transition-all"
                         title="Cancelar"
                       >
                         <X className="w-4 h-4" />
@@ -1327,8 +1327,8 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
             ))}
 
             {groupedTemplates.length === 0 && (
-              <div className="bg-[#15181E] border border-[#1F2229] p-12 text-center rounded-xl text-gray-400 flex flex-col items-center space-y-3">
-                <MessageSquare className="w-10 h-10 text-gray-600" />
+              <div className="bg-[#363940] border border-[#3E424A] p-12 text-center rounded-xl text-gray-400 flex flex-col items-center space-y-3">
+                <MessageSquare className="w-10 h-10 text-gray-400" />
                 <p className="text-sm text-gray-300 font-medium">Nenhuma mensagem encontrada para esta seleção.</p>
                 {activeTopic && (
                   <button
@@ -1347,15 +1347,15 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
 
       {/* Create / Edit Modal */}
       {isCreating && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0C10]/95 backdrop-blur-md p-4 overflow-y-auto">
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-2xl text-gray-100 shadow-2xl overflow-hidden my-auto flex flex-col">
-            <div className="px-6 py-4 border-b border-[#1F2229] flex items-center justify-between bg-[#0F1115] shrink-0">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2D2F35]/95 backdrop-blur-md p-4 overflow-y-auto">
+          <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-2xl text-gray-100 shadow-2xl overflow-hidden my-auto flex flex-col">
+            <div className="px-6 py-4 border-b border-[#3E424A] flex items-center justify-between bg-[#313339] shrink-0">
               <h3 className="font-bold text-white text-lg">
                 {editingTemplate ? 'Editar Modelo' : 'Novo Modelo'}
               </h3>
               <button
                 onClick={() => setIsCreating(false)}
-                className="text-gray-500 hover:text-white p-2 rounded-lg hover:bg-[#1F2229] transition-colors"
+                className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#3E424A] transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -1373,7 +1373,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Ex: Mensagem Início de Semana"
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
                   />
                 </div>
 
@@ -1387,7 +1387,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
                     placeholder="Digite o tópico (ex: Promoção, Novidades...)"
-                    className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
+                    className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500 transition-all"
                   />
                   <datalist id="category-suggestions">
                     {allCategories.map((c) => (
@@ -1409,7 +1409,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                     className={`py-2 px-3 rounded-lg text-xs font-bold transition-all border flex items-center justify-center space-x-1.5 ${
                       vehicleType === 'carro'
                         ? 'bg-amber-500 text-[#0A0C10] border-amber-400 shadow-md'
-                        : 'bg-[#0A0C10] text-gray-400 border-[#1F2229] hover:text-white'
+                        : 'bg-[#2D2F35] text-gray-400 border-[#3E424A] hover:text-white'
                     }`}
                   >
                     <span>🚗</span>
@@ -1422,7 +1422,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                     className={`py-2 px-3 rounded-lg text-xs font-bold transition-all border flex items-center justify-center space-x-1.5 ${
                       vehicleType === 'moto'
                         ? 'bg-amber-500 text-[#0A0C10] border-amber-400 shadow-md'
-                        : 'bg-[#0A0C10] text-gray-400 border-[#1F2229] hover:text-white'
+                        : 'bg-[#2D2F35] text-gray-400 border-[#3E424A] hover:text-white'
                     }`}
                   >
                     <span>🏍️</span>
@@ -1435,7 +1435,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                     className={`py-2 px-3 rounded-lg text-xs font-bold transition-all border flex items-center justify-center space-x-1.5 ${
                       vehicleType === 'ambos'
                         ? 'bg-amber-500 text-[#0A0C10] border-amber-400 shadow-md'
-                        : 'bg-[#0A0C10] text-gray-400 border-[#1F2229] hover:text-white'
+                        : 'bg-[#2D2F35] text-gray-400 border-[#3E424A] hover:text-white'
                     }`}
                   >
                     <span>🚗🏍️</span>
@@ -1450,13 +1450,13 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                   <span>Inserir Variável Dinâmica:</span>
                   <span className="text-[10px] text-[#A88B4B]">Clique para adicionar</span>
                 </label>
-                <div className="flex flex-wrap gap-1.5 bg-[#0A0C10] p-3 rounded border border-[#1F2229]">
+                <div className="flex flex-wrap gap-1.5 bg-[#2D2F35] p-3 rounded border border-[#3E424A]">
                   {AVAILABLE_VARIABLES.map((v) => (
                     <button
                       key={v.key}
                       type="button"
                       onClick={() => handleInsertVariable(v.key)}
-                      className="bg-[#15181E] hover:bg-[#A88B4B]/20 text-[#A88B4B] border border-[#A88B4B]/30 hover:border-[#A88B4B] px-2.5 py-1 rounded text-xs font-mono transition-colors"
+                      className="bg-[#363940] hover:bg-[#A88B4B]/20 text-[#A88B4B] border border-[#A88B4B]/30 hover:border-[#A88B4B] px-2.5 py-1 rounded text-xs font-mono transition-colors"
                       title={v.example}
                     >
                       + {v.key}
@@ -1476,12 +1476,12 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Escreva sua mensagem original personalizada..."
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3.5 sm:p-4 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 leading-relaxed font-sans min-h-[140px] resize-y"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3.5 sm:p-4 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 leading-relaxed font-sans min-h-[140px] resize-y"
                 />
               </div>
 
               {/* Anti-spam variations AI tool (OPCIONAL) */}
-              <div className="bg-[#0A0C10] p-4 rounded-xl border border-[#1F2229] space-y-3">
+              <div className="bg-[#2D2F35] p-4 rounded-xl border border-[#3E424A] space-y-3">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div>
                     <h4 className="text-[10px] font-bold text-purple-400 flex items-center space-x-1 uppercase tracking-widest">
@@ -1515,7 +1515,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                 </div>
 
                 {variations.length > 0 ? (
-                  <div className="space-y-3 pt-2 border-t border-[#1F2229]">
+                  <div className="space-y-3 pt-2 border-t border-[#3E424A]">
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-purple-300 font-bold uppercase tracking-wider block">
                         {variations.length} Variação(ões) Cadastrada(s):
@@ -1530,7 +1530,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                       </button>
                     </div>
                     {variations.map((varText, idx) => (
-                      <div key={idx} className="bg-[#15181E] p-3.5 sm:p-4 rounded-xl border border-purple-500/20 space-y-2">
+                      <div key={idx} className="bg-[#363940] p-3.5 sm:p-4 rounded-xl border border-purple-500/20 space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-xs text-purple-400 font-bold uppercase tracking-wider">
                             Variação {idx + 1}
@@ -1538,7 +1538,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                           <button
                             type="button"
                             onClick={() => setVariations(variations.filter((_, i) => i !== idx))}
-                            className="text-gray-500 hover:text-red-400 p-1 flex items-center space-x-1 text-xs"
+                            className="text-gray-400 hover:text-red-400 p-1 flex items-center space-x-1 text-xs"
                             title="Remover esta variação"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1554,14 +1554,14 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                             setVariations(newVars);
                           }}
                           placeholder="Texto da variação..."
-                          className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl p-3 sm:p-3.5 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 font-sans leading-relaxed min-h-[100px] resize-y"
+                          className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl p-3 sm:p-3.5 text-sm sm:text-base text-gray-100 focus:outline-none focus:border-purple-500 font-sans leading-relaxed min-h-[100px] resize-y"
                         />
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="pt-2 border-t border-[#1F2229] flex items-center justify-between">
-                    <span className="text-[10px] text-gray-500">Nenhuma variação extra adicionada (envio usará apenas o texto original).</span>
+                  <div className="pt-2 border-t border-[#3E424A] flex items-center justify-between">
+                    <span className="text-[10px] text-gray-400">Nenhuma variação extra adicionada (envio usará apenas o texto original).</span>
                     <button
                       type="button"
                       onClick={() => setVariations([''])}
@@ -1574,7 +1574,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                 )}
               </div>
 
-              <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-[#1F2229] mt-auto pb-4">
+              <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-[#3E424A] mt-auto pb-4">
                 <button
                   type="button"
                   onClick={async () => {
@@ -1583,7 +1583,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                       setEditingTemplate(null);
                     }
                   }}
-                  className="px-4 py-3 sm:py-2 rounded-xl text-gray-400 text-[10px] hover:bg-[#0A0C10] font-bold uppercase tracking-widest border border-[#1F2229] sm:border-none cursor-pointer"
+                  className="px-4 py-3 sm:py-2 rounded-xl text-gray-400 text-[10px] hover:bg-[#2D2F35] font-bold uppercase tracking-widest border border-[#3E424A] sm:border-none cursor-pointer"
                 >
                   {isMobile ? 'Voltar para o App' : 'Cancelar'}
                 </button>
@@ -1617,8 +1617,8 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
 
       {/* Confirmation Modal to Delete All Templates */}
       {confirmDeleteAllModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#15181E] border border-red-500/40 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#363940] border border-red-500/40 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-start space-x-3">
               <div className="p-3 bg-red-500/20 text-red-400 rounded-xl">
                 <Trash2 className="w-6 h-6" />
@@ -1635,7 +1635,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
               <button
                 type="button"
                 onClick={() => setConfirmDeleteAllModal(false)}
-                className="px-4 py-2 rounded-lg text-gray-400 text-xs hover:bg-[#1A1D23] font-medium uppercase tracking-wider"
+                className="px-4 py-2 rounded-lg text-gray-400 text-xs hover:bg-[#3A3D45] font-medium uppercase tracking-wider"
               >
                 Cancelar
               </button>
@@ -1658,9 +1658,9 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
 
       {/* Contact Picker Modal for Instant Single Message Send */}
       {showContactPickerModal && dispatchingTemplate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fadeIn">
-          <div className="bg-[#15181E] border border-[#2A2D35] rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="p-5 border-b border-[#1F2229] bg-[#0A0C10] flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 animate-fadeIn">
+          <div className="bg-[#363940] border border-[#474B54] rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="p-5 border-b border-[#3E424A] bg-[#2D2F35] flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="p-2.5 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/30">
                   <Send className="w-5 h-5" />
@@ -1676,7 +1676,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                   setDispatchingTemplate(null);
                   setDispatchingRandomCandidates([]);
                 }}
-                className="p-2 text-gray-400 hover:text-white hover:bg-[#1A1D23] rounded-lg transition-colors"
+                className="p-2 text-gray-400 hover:text-white hover:bg-[#3A3D45] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1691,7 +1691,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
               </div>
             )}
 
-            <div className="p-4 bg-[#0A0C10]/60 border-b border-[#1F2229]">
+            <div className="p-4 bg-[#2D2F35]/60 border-b border-[#3E424A]">
               <div className="relative">
                 <Search className="w-4 h-4 text-emerald-400 absolute left-3.5 top-3" />
                 <input
@@ -1699,7 +1699,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                   value={contactSearchTermModal}
                   onChange={(e) => setContactSearchTermModal(e.target.value)}
                   placeholder="Pesquisar contato por nome, telefone ou empresa..."
-                  className="w-full bg-[#0A0C10] border border-[#1F2229] rounded-xl pl-10 pr-4 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-emerald-500 font-medium placeholder-gray-500"
+                  className="w-full bg-[#2D2F35] border border-[#3E424A] rounded-xl pl-10 pr-4 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-emerald-500 font-medium placeholder-gray-400"
                 />
               </div>
             </div>
@@ -1724,10 +1724,10 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                         setDispatchingTemplate(null);
                         setDispatchingRandomCandidates([]);
                       }}
-                      className="bg-[#0A0C10] hover:bg-emerald-500/10 border border-[#1F2229] hover:border-emerald-500/40 p-3.5 rounded-xl flex items-center justify-between cursor-pointer transition-all group"
+                      className="bg-[#2D2F35] hover:bg-emerald-500/10 border border-[#3E424A] hover:border-emerald-500/40 p-3.5 rounded-xl flex items-center justify-between cursor-pointer transition-all group"
                     >
                       <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 rounded-full bg-[#15181E] border border-[#2A2D35] flex items-center justify-center font-bold text-emerald-400 text-sm group-hover:border-emerald-500">
+                        <div className="w-10 h-10 rounded-full bg-[#363940] border border-[#474B54] flex items-center justify-center font-bold text-emerald-400 text-sm group-hover:border-emerald-500">
                           {contact.name.charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -1745,13 +1745,13 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                 })}
 
               {contacts.length === 0 && (
-                <div className="text-center py-12 text-gray-500">
+                <div className="text-center py-12 text-gray-400">
                   <p className="text-sm">Nenhum contato cadastrado no sistema.</p>
                 </div>
               )}
             </div>
 
-            <div className="p-4 bg-[#0A0C10] border-t border-[#1F2229] flex items-center justify-between text-xs text-gray-400">
+            <div className="p-4 bg-[#2D2F35] border-t border-[#3E424A] flex items-center justify-between text-xs text-gray-400">
               <span>Total de contatos: <strong className="text-white">{contacts.length}</strong></span>
               <button
                 type="button"
@@ -1759,7 +1759,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
                   setShowContactPickerModal(false);
                   setDispatchingTemplate(null);
                 }}
-                className="px-4 py-2 bg-[#1A1D23] hover:bg-[#2A2D35] text-gray-300 rounded-lg font-bold uppercase text-xs"
+                className="px-4 py-2 bg-[#3A3D45] hover:bg-[#474B54] text-gray-300 rounded-lg font-bold uppercase text-xs"
               >
                 Cancelar
               </button>
@@ -1771,11 +1771,11 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
       {/* MODAL DE CONFIRMAÇÃO DE EXCLUSÃO DEFINITIVA DE TÓPICO */}
       {topicToDelete && (
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
           onClick={() => setTopicToDelete(null)}
         >
           <div
-            className="relative my-auto w-full max-w-md bg-[#15181E] border-2 border-red-500/50 rounded-2xl p-6 text-gray-100 shadow-2xl space-y-5"
+            className="relative my-auto w-full max-w-md bg-[#363940] border-2 border-red-500/50 rounded-2xl p-6 text-gray-100 shadow-2xl space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between">
@@ -1791,16 +1791,16 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
               <button
                 type="button"
                 onClick={() => setTopicToDelete(null)}
-                className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-[#1F2229] transition-colors"
+                className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-[#3E424A] transition-colors"
                 aria-label="Fechar"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="bg-[#0A0C10] border border-[#1F2229] p-4 rounded-xl space-y-2">
+            <div className="bg-[#2D2F35] border border-[#3E424A] p-4 rounded-xl space-y-2">
               <div className="text-xs text-gray-300">
-                <span className="text-gray-500">Tópico selecionado:</span>{' '}
+                <span className="text-gray-400">Tópico selecionado:</span>{' '}
                 <strong className="text-amber-400 font-bold">{topicToDelete.category}</strong>
               </div>
               <div className="text-xs text-gray-400">
@@ -1825,7 +1825,7 @@ export const TemplatesView: React.FC<TemplatesViewProps> = React.memo(({
               <button
                 type="button"
                 onClick={() => setTopicToDelete(null)}
-                className="flex-1 bg-[#1F2229] hover:bg-[#2A2D35] text-gray-300 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-all border border-[#2A2D35]"
+                className="flex-1 bg-[#3E424A] hover:bg-[#474B54] text-gray-300 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-all border border-[#474B54]"
               >
                 Cancelar
               </button>

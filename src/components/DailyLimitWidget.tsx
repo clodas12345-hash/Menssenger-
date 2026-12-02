@@ -87,7 +87,7 @@ export const DailyLimitWidget: React.FC<DailyLimitWidgetProps> = ({
         ? 'bg-red-950/80 border border-red-600/80 text-red-100 animate-pulse'
         : isLimitReached 
         ? 'bg-red-950/40 border border-red-500/40 text-red-200' 
-        : 'bg-[#15181E] border border-transparent text-gray-200'
+        : 'bg-[#363940] border border-transparent text-gray-200'
     }`}>
       {/* 24h Block Active Alert Banner */}
       {isBlocked24h && (
@@ -147,14 +147,14 @@ export const DailyLimitWidget: React.FC<DailyLimitWidgetProps> = ({
           </div>
         </div>
         
-        <div className="text-gray-500 group-hover:text-[#A88B4B] transition-colors bg-[#0A0C10] p-1.5 rounded-md">
+        <div className="text-gray-400 group-hover:text-[#A88B4B] transition-colors bg-[#2D2F35] p-1.5 rounded-md">
           {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </div>
       </div>
 
       {/* Expanded Content */}
       {isExpanded && (
-        <div className="mt-4 pt-4 border-t border-[#1F2229] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mt-4 pt-4 border-t border-[#3E424A] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="text-xs text-gray-400 max-w-lg">
             {isBlocked24h
               ? `🚫 A rotina de disparos está pausada por 24 horas para proteção do chip. Libera em ${blockedDateStr} às ${blockedTimeStr}.`
@@ -190,7 +190,7 @@ export const DailyLimitWidget: React.FC<DailyLimitWidgetProps> = ({
                 value={maxLimit}
                 onClick={(e) => e.stopPropagation()}
                 onChange={handleLimitChange}
-                className="bg-[#0A0C10] border border-[#1F2229] hover:border-[#A88B4B] rounded px-3 py-1.5 text-xs text-[#A88B4B] font-mono font-bold focus:outline-none transition-all cursor-pointer"
+                className="bg-[#2D2F35] border border-[#3E424A] hover:border-[#A88B4B] rounded px-3 py-1.5 text-xs text-[#A88B4B] font-mono font-bold focus:outline-none transition-all cursor-pointer"
               >
                 {options.map((opt) => (
                   <option key={opt} value={opt}>
@@ -203,7 +203,7 @@ export const DailyLimitWidget: React.FC<DailyLimitWidgetProps> = ({
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); handleToggleHide(); }}
-              className="bg-[#0A0C10] hover:bg-[#1F2229] text-gray-400 hover:text-white border border-[#1F2229] px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer"
+              className="bg-[#2D2F35] hover:bg-[#3E424A] text-gray-400 hover:text-white border border-[#3E424A] px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer"
               title="Ocultar este aviso (continuará aplicando o limite em segundo plano)"
             >
               <EyeOff className="w-3.5 h-3.5" />

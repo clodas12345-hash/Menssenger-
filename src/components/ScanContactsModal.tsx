@@ -321,11 +321,11 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))] bg-black/85 backdrop-blur-sm">
-      <div className="bg-[#0F1115] border border-[#2A2D35] rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 text-gray-200 relative overflow-hidden max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))] bg-black/70 backdrop-blur-sm">
+      <div className="bg-[#313339] border border-[#474B54] rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 text-gray-200 relative overflow-hidden max-h-[92vh] flex flex-col">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#1F2229] pb-3.5 gap-2">
+        <div className="flex items-center justify-between border-b border-[#3E424A] pb-3.5 gap-2">
           <div className="flex items-center space-x-3">
             <div className="p-2.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-xl">
               <ShieldCheck className="w-6 h-6" />
@@ -338,7 +338,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
           <button 
             type="button"
             onClick={onClose} 
-            className="bg-[#1A1D23] hover:bg-[#252830] text-gray-200 border border-[#2A2E39] font-bold text-xs uppercase px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 cursor-pointer shrink-0 shadow-sm active:scale-95"
+            className="bg-[#3A3D45] hover:bg-[#434750] text-gray-200 border border-[#474C57] font-bold text-xs uppercase px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 cursor-pointer shrink-0 shadow-sm active:scale-95"
             title="Fechar Varredura"
           >
             <X className="w-4 h-4 text-red-400" />
@@ -347,14 +347,14 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-[#1F2229] pb-3">
+        <div className="flex items-center gap-2 border-b border-[#3E424A] pb-3">
           <button
             type="button"
             onClick={() => setActiveTab('contacts')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'contacts'
                 ? 'bg-[#A88B4B] text-black shadow-md'
-                : 'bg-[#15181E] text-gray-400 hover:text-white border border-[#1F2229]'
+                : 'bg-[#363940] text-gray-400 hover:text-white border border-[#3E424A]'
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
@@ -367,7 +367,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'sent_audit'
                 ? 'bg-[#A88B4B] text-black shadow-md'
-                : 'bg-[#15181E] text-gray-400 hover:text-white border border-[#1F2229]'
+                : 'bg-[#363940] text-gray-400 hover:text-white border border-[#3E424A]'
             }`}
           >
             <Send className="w-4 h-4" />
@@ -391,7 +391,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
           {activeTab === 'sent_audit' ? (
             /* SENT LOGS REAL NUMBERS AUDIT TAB */
             <div className="space-y-5">
-              <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-5 space-y-4">
+              <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Taxa de Números Reais (Enviados)</span>
@@ -409,7 +409,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
                     <button
                       type="button"
                       onClick={handleExportRealSentCsv}
-                      className="bg-[#1F2229] hover:bg-[#2A2D35] text-emerald-400 border border-emerald-500/30 px-3 py-2 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer"
+                      className="bg-[#3E424A] hover:bg-[#474B54] text-emerald-400 border border-emerald-500/30 px-3 py-2 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 cursor-pointer"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>Exportar CSV Reais</span>
@@ -418,12 +418,12 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="bg-[#0A0C10] p-3 rounded-lg border border-[#1F2229]">
+                  <div className="bg-[#2D2F35] p-3 rounded-lg border border-[#3E424A]">
                     <p className="text-[10px] text-gray-400 uppercase">Números Reais / Válidos</p>
                     <p className="text-lg font-bold text-emerald-400 mt-0.5">{sentAuditAnalysis.realNumbers.length}</p>
                   </div>
 
-                  <div className="bg-[#0A0C10] p-3 rounded-lg border border-[#1F2229]">
+                  <div className="bg-[#2D2F35] p-3 rounded-lg border border-[#3E424A]">
                     <p className="text-[10px] text-gray-400 uppercase">Números Suspeitos / Testes</p>
                     <p className={`text-lg font-bold mt-0.5 ${sentAuditAnalysis.suspiciousNumbers.length > 0 ? 'text-red-400' : 'text-gray-400'}`}>
                       {sentAuditAnalysis.suspiciousNumbers.length}
@@ -469,7 +469,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
             /* CONTACTS AUDIT TAB */
             <div className="space-y-6">
               {/* Health Gauge & Trigger */}
-              <div className="bg-[#15181E] border border-[#1F2229] rounded-xl p-5 space-y-4">
+              <div className="bg-[#363940] border border-[#3E424A] rounded-xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Índice de Saúde da Lista</span>
@@ -486,7 +486,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
                   <button
                     onClick={handleRunScanAnimation}
                     disabled={isScanning}
-                    className="bg-[#1F2229] hover:bg-[#2A2D35] text-gray-200 border border-[#3A3D45] px-4 py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-2 cursor-pointer"
+                    className="bg-[#3E424A] hover:bg-[#474B54] text-gray-200 border border-[#555861] px-4 py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-2 cursor-pointer"
                   >
                     <RefreshCw className={`w-4 h-4 text-[#A88B4B] ${isScanning ? 'animate-spin' : ''}`} />
                     <span>{isScanning ? 'Varrendo...' : 'Refazer Varredura'}</span>
@@ -500,7 +500,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
                       <span>Analisando telefones e duplicados...</span>
                       <span>{scanProgress}%</span>
                     </div>
-                    <div className="w-full bg-[#0A0C10] h-2 rounded-full overflow-hidden border border-[#2A2D35]">
+                    <div className="w-full bg-[#2D2F35] h-2 rounded-full overflow-hidden border border-[#474B54]">
                       <div 
                         className="bg-gradient-to-r from-[#A88B4B] to-emerald-400 h-full transition-all duration-200"
                         style={{ width: `${scanProgress}%` }}
@@ -511,26 +511,26 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
 
                 {/* Metrics Overview */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                  <div className="bg-[#0A0C10] p-3 rounded-lg border border-[#1F2229]">
+                  <div className="bg-[#2D2F35] p-3 rounded-lg border border-[#3E424A]">
                     <p className="text-[10px] text-gray-400 uppercase">Total Auditado</p>
                     <p className="text-lg font-bold text-white mt-0.5">{contacts.length}</p>
                   </div>
 
-                  <div className="bg-[#0A0C10] p-3 rounded-lg border border-[#1F2229]">
+                  <div className="bg-[#2D2F35] p-3 rounded-lg border border-[#3E424A]">
                     <p className="text-[10px] text-gray-400 uppercase">Sem DDI (55)</p>
                     <p className={`text-lg font-bold mt-0.5 ${analysis.missingCountryCode.length > 0 ? 'text-amber-400' : 'text-gray-400'}`}>
                       {analysis.missingCountryCode.length}
                     </p>
                   </div>
 
-                  <div className="bg-[#0A0C10] p-3 rounded-lg border border-[#1F2229]">
+                  <div className="bg-[#2D2F35] p-3 rounded-lg border border-[#3E424A]">
                     <p className="text-[10px] text-gray-400 uppercase">Duplicados</p>
                     <p className={`text-lg font-bold mt-0.5 ${analysis.duplicates.length > 0 ? 'text-amber-400' : 'text-gray-400'}`}>
                       {analysis.duplicates.length}
                     </p>
                   </div>
 
-                  <div className="bg-[#0A0C10] p-3 rounded-lg border border-[#1F2229]">
+                  <div className="bg-[#2D2F35] p-3 rounded-lg border border-[#3E424A]">
                     <p className="text-[10px] text-gray-400 uppercase">Inválidos</p>
                     <p className={`text-lg font-bold mt-0.5 ${analysis.invalidFormat.length > 0 ? 'text-red-400' : 'text-gray-400'}`}>
                       {analysis.invalidFormat.length}
@@ -547,7 +547,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
                 </h4>
 
                 {/* Item 1: Missing Country Code */}
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start space-x-3">
                     <PhoneCall className={`w-5 h-5 mt-0.5 shrink-0 ${analysis.missingCountryCode.length > 0 ? 'text-amber-400' : 'text-emerald-400'}`} />
                     <div>
@@ -570,7 +570,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
                 </div>
 
                 {/* Item 2: Duplicates */}
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start space-x-3">
                     <Copy className={`w-5 h-5 mt-0.5 shrink-0 ${analysis.duplicates.length > 0 ? 'text-amber-400' : 'text-emerald-400'}`} />
                     <div>
@@ -593,7 +593,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
                 </div>
 
                 {/* Item 3: Invalid Format */}
-                <div className="bg-[#15181E] border border-[#1F2229] p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#363940] border border-[#3E424A] p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start space-x-3">
                     <AlertTriangle className={`w-5 h-5 mt-0.5 shrink-0 ${analysis.invalidFormat.length > 0 ? 'text-red-400' : 'text-emerald-400'}`} />
                     <div>
@@ -621,7 +621,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="pt-4 border-t border-[#1F2229] flex items-center justify-between">
+        <div className="pt-4 border-t border-[#3E424A] flex items-center justify-between">
           <button
             onClick={handleSanitizeAll}
             disabled={analysis.totalProblems === 0}
@@ -633,7 +633,7 @@ export const ScanContactsModal: React.FC<ScanContactsModalProps> = ({
 
           <button
             onClick={onClose}
-            className="bg-[#1F2229] hover:bg-[#2A2D35] text-gray-300 font-bold px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            className="bg-[#3E424A] hover:bg-[#474B54] text-gray-300 font-bold px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider transition-colors cursor-pointer"
           >
             Fechar
           </button>

@@ -102,11 +102,11 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-      <div className="w-full max-w-2xl bg-[#0E0E10] border-2 rounded-2xl shadow-2xl p-5 sm:p-6 space-y-5 my-auto animate-scale-in" style={{ borderColor: chip.color || '#A88B4B' }}>
+    <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+      <div className="w-full max-w-2xl bg-[#303135] border-2 rounded-2xl shadow-2xl p-5 sm:p-6 space-y-5 my-auto animate-scale-in" style={{ borderColor: chip.color || '#A88B4B' }}>
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#262629] pb-4">
+        <div className="flex items-center justify-between border-b border-[#44454A] pb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-white shadow-inner" style={{ backgroundColor: `${chip.color || '#A88B4B'}33`, border: `1px solid ${chip.color || '#A88B4B'}66` }}>
               <Smartphone className="w-5 h-5" style={{ color: chip.color || '#A88B4B' }} />
@@ -123,7 +123,7 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
 
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-2 rounded-xl bg-[#161619] border border-[#262629] transition-colors"
+            className="text-gray-400 hover:text-white p-2 rounded-xl bg-[#37383C] border border-[#44454A] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -132,20 +132,20 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
         {/* Toolbar: Search & Select All */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar contato por nome ou telefone..."
-              className="w-full bg-[#161619] border border-[#262629] rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
+              className="w-full bg-[#37383C] border border-[#44454A] rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-[#A88B4B]"
             />
           </div>
 
           <button
             type="button"
             onClick={handleSelectAll}
-            className="px-3 py-2 bg-[#161619] hover:bg-[#222226] text-gray-300 hover:text-white border border-[#262629] rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+            className="px-3 py-2 bg-[#37383C] hover:bg-[#414247] text-gray-300 hover:text-white border border-[#44454A] rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
           >
             {selectedContactIds.length === filteredContacts.length && filteredContacts.length > 0 ? (
               <CheckSquare className="w-4 h-4 text-emerald-400" />
@@ -158,7 +158,7 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
 
         {/* Batch Chip Change Action Bar (when items selected) */}
         {selectedContactIds.length > 0 && (
-          <div className="bg-[#1C1F26] border border-[#A88B4B]/40 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3 animate-fade-in">
+          <div className="bg-[#3C3F47] border border-[#A88B4B]/40 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3 animate-fade-in">
             <span className="text-xs text-amber-300 font-bold">
               {selectedContactIds.length} {selectedContactIds.length === 1 ? 'contato selecionado' : 'contatos selecionados'}
             </span>
@@ -167,7 +167,7 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
               <select
                 value={targetChipId}
                 onChange={(e) => setTargetChipId(e.target.value)}
-                className="bg-[#121214] border border-[#262629] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#A88B4B] flex-1 sm:w-48"
+                className="bg-[#333438] border border-[#44454A] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#A88B4B] flex-1 sm:w-48"
               >
                 <option value="">Mudar para outro chip...</option>
                 {(settings.chips || []).map(c => (
@@ -189,7 +189,7 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
         )}
 
         {/* Contacts List */}
-        <div className="bg-[#121214] border border-[#262629] rounded-xl overflow-hidden max-h-80 overflow-y-auto divide-y divide-[#1C1C20]">
+        <div className="bg-[#333438] border border-[#44454A] rounded-xl overflow-hidden max-h-80 overflow-y-auto divide-y divide-[#3C3D42]">
           {filteredContacts.length > 0 ? (
             filteredContacts.map(({ contact, lastSentAt, count }) => {
               const isSelected = selectedContactIds.includes(contact.id);
@@ -200,7 +200,7 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
                   key={contact.id}
                   onClick={() => handleToggleSelect(contact.id)}
                   className={`p-3.5 flex items-center justify-between gap-3 cursor-pointer transition-all ${
-                    isSelected ? 'bg-[#A88B4B]/15 border-l-4 border-l-[#A88B4B]' : 'hover:bg-[#161619]'
+                    isSelected ? 'bg-[#A88B4B]/15 border-l-4 border-l-[#A88B4B]' : 'hover:bg-[#37383C]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -208,10 +208,10 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => {}} // Handled by parent div
-                      className="w-4 h-4 rounded border-[#333336] bg-[#161619] text-[#A88B4B] focus:ring-0 cursor-pointer shrink-0"
+                      className="w-4 h-4 rounded border-[#4F5055] bg-[#37383C] text-[#A88B4B] focus:ring-0 cursor-pointer shrink-0"
                     />
 
-                    <div className="w-8 h-8 rounded-lg bg-[#1E222B] text-gray-300 font-bold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#3D424B] text-gray-300 font-bold text-xs flex items-center justify-center shrink-0">
                       {contact.name.charAt(0).toUpperCase()}
                     </div>
 
@@ -226,7 +226,7 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0 text-right">
-                    <span className="bg-[#1A1D24] border border-[#2A2E39] text-gray-300 text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                    <span className="bg-[#3A3D45] border border-[#474C57] text-gray-300 text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
                       Chip: {cleanChipName(chipName)}
                     </span>
                     {count > 1 && (
@@ -239,8 +239,8 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
               );
             })
           ) : (
-            <div className="p-12 text-center text-gray-500 text-xs space-y-2">
-              <Send className="w-8 h-8 text-gray-600 mx-auto" />
+            <div className="p-12 text-center text-gray-400 text-xs space-y-2">
+              <Send className="w-8 h-8 text-gray-400 mx-auto" />
               <p className="text-white font-medium">Nenhum contato encontrado para este chip</p>
               <p className="text-gray-400 text-[11px]">Os contatos para quem você enviar mensagens aparecerão aqui automaticamente.</p>
             </div>
@@ -248,11 +248,11 @@ export const ChipSentContactsModal: React.FC<ChipSentContactsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end pt-2 border-t border-[#262629]">
+        <div className="flex items-center justify-end pt-2 border-t border-[#44454A]">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-[#161619] hover:bg-[#222226] text-gray-300 hover:text-white border border-[#262629] rounded-xl text-xs font-semibold transition-colors"
+            className="px-4 py-2 bg-[#37383C] hover:bg-[#414247] text-gray-300 hover:text-white border border-[#44454A] rounded-xl text-xs font-semibold transition-colors"
           >
             Fechar
           </button>
